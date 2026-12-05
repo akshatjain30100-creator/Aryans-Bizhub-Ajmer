@@ -519,152 +519,6 @@
             <h3 class="font-display font-bold text-2xl text-white mt-1 mb-1">Pitch Your Startup Idea</h3>
             <p class="text-xs text-gray-400 mb-5">Submit your venture for Underrated Startup Hunt or 1-on-1 BizHub Mentorship.</p>
 
-            <form id="pitch-form" onsubmit="submitPitchForm(event)" class="space-y-3.5">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-medium text-gray-300 mb-1">WhatsApp Number *</label>
-                            <input type="tel" id="rec-phone" required placeholder="+91 98XXX XXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-pink-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-gray-300 mb-1">Email ID *</label>
-                            <input type="email" id="rec-email" required placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-pink-500">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-medium text-gray-300 mb-1">Preferred Department *</label>
-                        <select id="rec-dept" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#11121d] border border-white/10 text-sm text-white focus:outline-none focus:border-pink-500">
-                            <option value="HR Department">HR Department (People, Onboarding & Culture)</option>
-                            <option value="IT & Tech">IT & Tech (Web Dev, Automations & Portals)</option>
-                            <option value="R&D / PR & Content">R&D / PR & Content (Blogs, Research & Outreach)</option>
-                            <option value="Operations & Events">Operations & Events (Logistics & Execution)</option>
-                            <option value="Multimedia & Design">Multimedia & Design (Graphics, Reels & Video)</option>
-                            <option value="MUN & Debate">MUN & Debate (Public Speaking & Diplomacy)</option>
-                            <option value="Networking & Sponsorship">Networking & Sponsorship (Corporate Relations)</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-medium text-gray-300 mb-1">Why do you want to join BizHub? *</label>
-                        <textarea id="rec-why" rows="2" required placeholder="Share your skills, startup interest, or prior experience..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:outline-none focus:border-pink-500"></textarea>
-                    </div>
-
-                    <button type="submit" id="rec-submit-btn" class="w-full py-3 rounded-xl font-semibold text-sm text-white btn-neon flex items-center justify-center gap-2">
-                        <span>Submit Application to Sheet</span>
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                    </button>
-                </form>
-            </div>
-
-            <!-- Instant Confirmation Receipt View -->
-            <div id="recruitment-receipt-view" class="hidden text-center py-4 space-y-4">
-                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
-                    <i class="fa-solid fa-check"></i>
-                </div>
-                <h4 id="recruitment-receipt-heading" class="font-display font-bold text-2xl text-white">Application Recorded!</h4>
-                <p id="recruitment-receipt-subtext" class="text-xs text-gray-300"></p>
-                <div id="recruitment-receipt-box" class="text-left p-4 rounded-2xl bg-white/5 border border-white/10 text-xs space-y-1.5 text-gray-300"></div>
-                <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-                    <button type="button" onclick="openModal('apps-script-guide-modal')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-cyan-300 transition">
-                        <i class="fa-solid fa-code mr-1"></i> Apps Script Guide
-                    </button>
-                    <button type="button" onclick="resetRecruitmentModal()" class="px-5 py-2.5 rounded-xl text-xs font-semibold btn-cyan-outline text-cyan-300">
-                        Submit Another Response
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 3B: GOOGLE APPS SCRIPT SETUP & READY-TO-PASTE CODE MODAL -->
-    <div id="apps-script-guide-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-        <div class="glass-strong rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-cyan-500/35 relative max-h-[92vh] overflow-y-auto">
-            <button onclick="closeModal('apps-script-guide-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <div class="inline-flex items-center gap-2 text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-1">
-                <i class="fa-solid fa-table"></i> Google Sheets Backend Integration
-            </div>
-            <h3 class="font-display font-bold text-2xl text-white">Apps Script Setup &amp; Code</h3>
-            <p class="text-xs text-gray-400 mt-1 mb-5">Connect the Recruitment Portal directly to a Google Sheet in under 3 minutes.</p>
-
-            <ol class="space-y-2.5 text-xs text-gray-300 list-decimal list-inside bg-white/[0.03] p-4 rounded-2xl border border-white/10 mb-5">
-                <li>Create a new <strong class="text-white">Google Sheet</strong> (e.g., <span class="font-mono text-cyan-300">BizHub Recruitment 2026</span>) and open <strong class="text-white">Extensions &rarr; Apps Script</strong>.</li>
-                <li>Replace the default code with the snippet below, save, and click <strong class="text-white">Deploy &rarr; New deployment &rarr; Web app</strong>.</li>
-                <li>Set <strong class="text-white">Execute as: Me</strong> and <strong class="text-white">Who has access: Anyone</strong>, then copy the generated <span class="font-mono text-cyan-300">/exec</span> Web App URL.</li>
-                <li>Paste the URL into the <strong class="text-white">Google Apps Script Web App URL</strong> field inside the Recruitment Portal.</li>
-            </ol>
-
-            <div class="relative rounded-2xl bg-[#06070d] border border-white/15 overflow-hidden">
-                <div class="flex items-center justify-between px-4 py-2.5 bg-white/[0.04] border-b border-white/10">
-                    <span class="text-[11px] font-mono text-pink-300">Code.gs — Google Apps Script</span>
-                    <button type="button" onclick="copyAppsScriptCode()" class="px-3 py-1 rounded-lg text-[11px] font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition flex items-center gap-1.5">
-                        <i class="fa-regular fa-copy"></i>
-                        <span id="copy-script-label">Copy Code</span>
-                    </button>
-                </div>
-                <pre id="apps-script-code-block" class="p-4 text-[11px] leading-relaxed font-mono text-gray-200 overflow-x-auto">function doPost(e) {
-  try {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    if (sheet.getLastRow() === 0) {
-      sheet.appendRow([
-        "Timestamp",
-        "Application ID",
-        "Full Name",
-        "Course & Semester",
-        "WhatsApp Number",
-        "Email ID",
-        "Preferred Department",
-        "Motivation / Why Join"
-      ]);
-    }
-
-    var data = {};
-    if (e.postData && e.postData.contents) {
-      try {
-        data = JSON.parse(e.postData.contents);
-      } catch (parseErr) {
-        data = e.parameter || {};
-      }
-    } else {
-      data = e.parameter || {};
-    }
-
-    sheet.appendRow([
-      data.timestamp || new Date().toISOString(),
-      data.applicationId || "",
-      data.fullName || "",
-      data.courseSemester || "",
-      data.phone || "",
-      data.email || "",
-      data.department || "",
-      data.motivation || ""
-    ]);
-
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: "success", applicationId: data.applicationId || "" }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService
-      .createTextOutput(JSON.stringify({ status: "error", message: err.message }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}</pre>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 4: STARTUP IDEA PITCH MODAL -->
-    <div id="pitch-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
-        <div class="glass-strong rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-amber-500/30 relative max-h-[90vh] overflow-y-auto">
-            <button onclick="closeModal('pitch-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-gray-300">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Campus Incubation Desk</span>
-            <h3 class="font-display font-bold text-2xl text-white mt-1 mb-1">Pitch Your Startup Idea</h3>
-            <p class="text-xs text-gray-400 mb-5">Submit your venture for Underrated Startup Hunt or 1-on-1 BizHub Mentorship.</p>
-
             <form onsubmit="submitPitchForm(event)" class="space-y-3.5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -738,7 +592,7 @@
         const coreTeamData = [
             { name: 'Vanshika Khandelwal', role: 'Chief Executive Officer (CEO)', dept: 'Leadership', initials: 'VK', photo: 'assets/team/vanshika.jpg', gradient: 'from-red-600 to-pink-600', linkedin: 'https://linkedin.com' },
             { name: 'Jitisha Golani', role: 'Vice President (VP)', dept: 'Leadership', initials: 'JG', photo: 'assets/team/jitisha.jpg', gradient: 'from-pink-600 to-purple-600', linkedin: 'https://linkedin.com' },
-            { name: 'Akshat Nahar Jain', role: 'HR Head & Weekly Blogs Lead', dept: 'HR', initials: 'AN', photo: 'assets/team/akshat.jpg', gradient: 'from-cyan-500 to-blue-600', linkedin: 'https://linkedin.com', externalUrl: 'https://akshatjain30100-creator.github.io/HR-Dept-Aryans-Bizhub/', externalLabel: 'HR Dept Site' },
+            { name: 'Akshat Nahar Jain', role: 'HR Head', dept: 'HR', initials: 'AN', photo: 'anj.jpg', gradient: 'from-cyan-500 to-blue-600', linkedin: 'https://linkedin.com', externalUrl: 'https://akshatjain30100-creator.github.io/HR-Dept-Aryans-Bizhub/', externalLabel: 'HR Dept Site' },
             { name: 'Varun Mangwani', role: 'IT & Tech Head', dept: 'IT', initials: 'VM', photo: 'assets/team/varun.jpg', gradient: 'from-emerald-500 to-cyan-600', linkedin: 'https://linkedin.com' },
             { name: 'Kavya Sharma', role: 'R&D & PR Head', dept: 'R&D / PR', initials: 'KS', photo: 'assets/team/kavya.jpg', gradient: 'from-amber-500 to-red-600', linkedin: 'https://linkedin.com' },
             { name: 'Bhavya Jain', role: 'Operations Head', dept: 'Operations', initials: 'BJ', photo: 'assets/team/bhavya.jpg', gradient: 'from-purple-500 to-pink-600', linkedin: 'https://linkedin.com' },
@@ -838,7 +692,16 @@
             grid.innerHTML = list.map(m => `
                 <div class="glass rounded-2xl p-5 glass-card-hover border border-white/10 flex flex-col justify-between">
                     <div class="flex items-start justify-between gap-3 mb-4">
-                        <img src="bizlogo.png" alt="Aryan's BizHub Logo" class="w-12 h-12 object-contain shrink-0">
+                        <div class="relative w-14 h-14 rounded-2xl overflow-hidden border border-white/15 bg-gradient-to-br ${m.gradient} flex items-center justify-center shrink-0 shadow-lg">
+                            <span class="font-display font-bold text-base text-white tracking-wide">${m.initials}</span>
+                            <img
+                                src="${m.photo}"
+                                alt="${m.name}"
+                                loading="lazy"
+                                onerror="this.classList.add('hidden')"
+                                class="absolute inset-0 w-full h-full object-cover object-top"
+                            >
+                        </div>
                         <div class="flex items-center gap-2">
                             ${m.externalUrl ? `
                                 <a href="${m.externalUrl}" target="_blank" rel="noopener noreferrer" aria-label="${m.externalLabel}" class="px-2.5 h-9 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 flex items-center gap-1.5 text-[11px] font-semibold text-cyan-300 transition">
