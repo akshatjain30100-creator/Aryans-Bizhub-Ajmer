@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aryan's BizHub Ajmer| Entrepreneurship Cell</title>
+  <!-- Favicon Photo / Logo in Head -->
+  <link rel="icon" type="image/png" href="bizlogo.png">
     <!-- Google Fonts: Inter & Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -690,10 +692,10 @@
             const list = dept === 'All' ? coreTeamData : coreTeamData.filter(m => m.dept === dept);
 
             grid.innerHTML = list.map(m => `
-                <div class="glass rounded-2xl p-5 glass-card-hover border border-white/10 flex flex-col justify-between">
-                    <div class="flex items-start justify-between gap-3 mb-4">
-                        <div class="relative w-14 h-14 rounded-2xl overflow-hidden border border-white/15 bg-gradient-to-br ${m.gradient} flex items-center justify-center shrink-0 shadow-lg">
-                            <span class="font-display font-bold text-base text-white tracking-wide">${m.initials}</span>
+                <div class="glass rounded-2xl overflow-hidden glass-card-hover border border-white/10 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-gradient-to-br ${m.gradient} flex items-center justify-center">
+                            <span class="font-display font-bold text-3xl text-white tracking-wider">${m.initials}</span>
                             <img
                                 src="${m.photo}"
                                 alt="${m.name}"
@@ -701,25 +703,28 @@
                                 onerror="this.classList.add('hidden')"
                                 class="absolute inset-0 w-full h-full object-cover object-top"
                             >
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0d0e18] via-transparent to-transparent"></div>
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-black/60 backdrop-blur-md text-pink-300 border border-white/15">
+                                ${m.dept}
+                            </span>
                         </div>
-                        <div class="flex items-center gap-2">
-                            ${m.externalUrl ? `
-                                <a href="${m.externalUrl}" target="_blank" rel="noopener noreferrer" aria-label="${m.externalLabel}" class="px-2.5 h-9 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 flex items-center gap-1.5 text-[11px] font-semibold text-cyan-300 transition">
-                                    <span>${m.externalLabel}</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                                </a>
-                            ` : ''}
-                            <a href="${m.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="${m.name} LinkedIn" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 flex items-center justify-center text-gray-300 hover:text-cyan-300 transition">
-                                <i class="fa-brands fa-linkedin-in text-sm"></i>
-                            </a>
+
+                        <div class="p-5 pb-3">
+                            <h3 class="font-display font-bold text-lg text-white leading-snug">${m.name}</h3>
+                            <p class="text-xs text-gray-400 mt-1">${m.role}</p>
                         </div>
                     </div>
-                    <div>
-                        <span class="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-semibold bg-white/5 text-pink-300 border border-white/10 mb-1.5">
-                            ${m.dept}
-                        </span>
-                        <h3 class="font-display font-bold text-base text-white">${m.name}</h3>
-                        <p class="text-xs text-gray-400 mt-0.5">${m.role}</p>
+
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+                        ${m.externalUrl ? `
+                            <a href="${m.externalUrl}" target="_blank" rel="noopener noreferrer" aria-label="${m.externalLabel}" class="px-3 h-9 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 flex items-center gap-1.5 text-[11px] font-semibold text-cyan-300 transition">
+                                <span>${m.externalLabel}</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        ` : '<span></span>'}
+                        <a href="${m.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="${m.name} LinkedIn" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 flex items-center justify-center text-gray-300 hover:text-cyan-300 transition">
+                            <i class="fa-brands fa-linkedin-in text-sm"></i>
+                        </a>
                     </div>
                 </div>
             `).join('');
