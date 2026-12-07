@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aryan's BizHub Ajmer | Entrepreneurship Cell</title>
-    <!-- Favicon Photo / Logo in Head -->
-    <link rel="icon" type="image/png" href="bizlogo.png">
+    <!-- Favicon Logo -->
+    <link rel="icon" type="image/png" href="216d4ad4-b409-4a6e-9fa1-a888b780223a.png">
     <!-- Google Fonts: Inter & Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,7 @@
 
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -26,6 +27,7 @@
                     colors: {
                         brand: {
                             dark: '#09090b',
+                            card: 'rgba(20, 20, 25, 0.78)',
                             yellow: '#facc15',
                             amber: '#eab308',
                             white: '#ffffff',
@@ -40,63 +42,67 @@
     </script>
 
     <style>
-        /* Balanced 40% White • 40% Yellow • 20% Dark Theme */
         body {
-            background-color: #f8fafc;
-            color: #09090b;
+            background-color: #09090b;
+            color: #ffffff;
             overflow-x: hidden;
         }
 
-        .white-surface {
-            background: #ffffff;
-            border: 1px solid #e4e4e7;
-            box-shadow: 0 10px 30px -12px rgba(9, 9, 11, 0.08);
+        .glass {
+            background: rgba(20, 20, 25, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
 
-        .yellow-surface {
-            background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
-            border: 1px solid rgba(234, 179, 8, 0.45);
-        }
-
-        .dark-surface {
-            background: #09090b;
-            color: #ffffff;
+        .glass-strong {
+            background: rgba(14, 14, 18, 0.95);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border: 1px solid rgba(250, 204, 21, 0.25);
         }
 
-        .card-hover {
-            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        .glass-card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .card-hover:hover {
+        .glass-card-hover:hover {
             transform: translateY(-4px);
-            border-color: #eab308;
-            box-shadow: 0 16px 32px -10px rgba(234, 179, 8, 0.28);
+            border-color: rgba(250, 204, 21, 0.65);
+            box-shadow: 0 12px 35px -10px rgba(250, 204, 21, 0.22), 0 0 20px rgba(255, 255, 255, 0.08);
         }
 
-        .btn-yellow {
+        .gradient-text-yellow {
+            background: linear-gradient(135deg, #facc15 0%, #fde047 55%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-yellow-solid {
             background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
             color: #09090b;
-            box-shadow: 0 6px 20px rgba(234, 179, 8, 0.35);
+            box-shadow: 0 4px 20px rgba(250, 204, 21, 0.35);
             transition: all 0.25s ease;
         }
 
-        .btn-yellow:hover {
-            background: linear-gradient(135deg, #fde047 0%, #facc15 100%);
+        .btn-yellow-solid:hover {
+            background: linear-gradient(135deg, #fef08a 0%, #facc15 100%);
+            box-shadow: 0 6px 28px rgba(250, 204, 21, 0.55);
             transform: translateY(-1px);
-            box-shadow: 0 8px 26px rgba(234, 179, 8, 0.5);
         }
 
-        .btn-white-dark {
-            background: #ffffff;
-            color: #09090b;
-            border: 1px solid #d4d4d8;
+        .btn-white-outline {
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
             transition: all 0.25s ease;
         }
 
-        .btn-white-dark:hover {
-            border-color: #eab308;
-            background: #fefce8;
+        .btn-white-outline:hover {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: #facc15;
+            color: #fde047;
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.2);
         }
 
         ::-webkit-scrollbar {
@@ -104,54 +110,85 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #09090b;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #27272a;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #eab308;
+            background: #facc15;
+        }
+
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-yellow-300 selection:text-zinc-950">
+<body class="font-sans antialiased selection:bg-yellow-400 selection:text-zinc-950 bg-grid-pattern">
+
+    <!-- Ambient Background Glow Orbs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-yellow-400/15 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-32 w-96 h-96 bg-white/10 rounded-full blur-[130px] animate-pulse-slow"></div>
+        <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-amber-400/15 rounded-full blur-[130px]"></div>
+    </div>
 
     <!-- Toast Notification Banner -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- ==================== NAVIGATION BAR (20% DARK ACCENT) ==================== -->
-    <header class="sticky top-0 z-50 bg-[#09090b]/95 backdrop-blur-xl border-b border-yellow-400/20 text-white">
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-50 glass-strong border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20">
-                <!-- Brand Logo -->
+                <!-- Brand & College Logos -->
                 <a href="#hero" class="flex items-center gap-3">
-                    <img src="bizlogo.png" alt="Aryan's BizHub Logo" class="w-10 h-10 object-contain shrink-0">
+                    <div class="w-11 h-11 rounded-xl bg-white p-1 border border-yellow-400/50 shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
+                        <img src="216d4ad4-b409-4a6e-9fa1-a888b780223a.png" alt="Aryan's BizHub Logo" class="w-full h-full object-contain">
+                    </div>
                     <div>
                         <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white block leading-none">
-                            Aryan's <span class="text-yellow-400">BizHub</span>
+                            Aryan's <span class="gradient-text-yellow">BizHub</span>
                         </span>
                         <span class="text-[11px] text-zinc-400 tracking-wider uppercase font-medium">E-Cell • Aryan College, Ajmer</span>
                     </div>
+                    <img src="Aryannewlogo1-1.png" alt="Aryan College Logo" class="hidden sm:block w-10 h-10 rounded-full bg-white p-0.5 border border-white/20 object-contain shrink-0 ml-1">
                 </a>
 
                 <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-zinc-200">
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-200">
                     <a href="#vision" class="hover:text-yellow-400 transition">Vision</a>
-                    <a href="#events" class="text-yellow-400 font-semibold transition">Events Gallery</a>
+                    <a href="#events" class="hover:text-yellow-400 transition">Events Gallery</a>
                     <a href="#team" class="hover:text-yellow-400 transition">Core Team</a>
                     <a href="#initiatives" class="hover:text-yellow-400 transition">Initiatives</a>
                 </nav>
 
+                <!-- Desktop Quick Action -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <button onclick="openModal('recruitment-modal')" class="px-4 py-2 rounded-xl text-xs font-bold btn-yellow-solid flex items-center gap-2">
+                        <i class="fa-solid fa-rocket"></i>
+                        <span>Join Club</span>
+                    </button>
+                </div>
+
                 <!-- Mobile Hamburger Toggle -->
-                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-white/10 border border-white/15 text-white hover:border-yellow-400">
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/15 text-white hover:border-yellow-400">
                     <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Slide-Down Drawer -->
-        <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#09090b] px-4 pt-3 pb-5 space-y-3">
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#0d0d10]/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-3">
             <div class="grid grid-cols-2 gap-2 text-sm font-medium text-zinc-200">
                 <a href="#vision" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-white/10 hover:text-yellow-400">Vision &amp; Mission</a>
                 <a href="#events" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-white/10 hover:text-yellow-400">Events Gallery</a>
@@ -161,93 +198,90 @@
         </div>
     </header>
 
-    <!-- ==================== 1. HERO SECTION (DARK + YELLOW + WHITE) ==================== -->
-    <section id="hero" class="relative bg-[#09090b] text-white pt-12 pb-20 md:pt-20 md:pb-24 px-4 sm:px-6 lg:px-8 border-b border-zinc-200">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center max-w-4xl mx-auto">
-                <!-- Top Badge -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-400/15 border border-yellow-400/40 text-xs sm:text-sm font-semibold text-yellow-300 mb-6">
-                    <span class="w-2 h-2 rounded-full bg-yellow-400 animate-ping"></span>
-                    <span>Official Entrepreneurship Cell • Aryan College, Ajmer</span>
+    <!-- ==================== 1. HERO SECTION & CLUB VISION ==================== -->
+    <section id="hero" class="relative pt-12 pb-20 md:pt-20 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-4xl mx-auto">
+            <!-- Top Badge with Aryan College Emblem -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass border border-yellow-400/40 text-xs sm:text-sm font-medium text-yellow-300 mb-6">
+                <img src="Aryannewlogo1-1.png" alt="Aryan College Emblem" class="w-5 h-5 rounded-full bg-white p-0.5 object-contain">
+                <span class="w-2 h-2 rounded-full bg-yellow-400 animate-ping"></span>
+                <span>Official Entrepreneurship Cell • Aryan College, Ajmer</span>
+            </div>
+
+            <!-- Bold Tagline -->
+            <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white leading-[1.1] mb-6">
+                Where Campus Ideas Become <span class="gradient-text-yellow">Scalable Ventures</span>
+            </h1>
+
+            <p class="text-base sm:text-lg md:text-xl text-zinc-200 max-w-2xl mx-auto leading-relaxed mb-9">
+                Igniting Entrepreneurial Spirit at Aryan College, Ajmer. We empower student founders, innovators, and leaders through startup incubation, national competitions, debates, and real-world execution.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+                <button onclick="openModal('recruitment-modal')" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold btn-yellow-solid flex items-center justify-center gap-2.5 text-base">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span>Join the Club</span>
+                </button>
+                <a href="#events" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold btn-white-outline flex items-center justify-center gap-2.5 text-base">
+                    <i class="fa-regular fa-images text-yellow-400"></i>
+                    <span>Events Gallery</span>
+                </a>
+                <button onclick="openModal('pitch-modal')" class="w-full sm:w-auto px-6 py-4 rounded-2xl font-semibold text-white glass hover:border-yellow-400/50 hover:bg-white/10 transition flex items-center justify-center gap-2 text-base">
+                    <i class="fa-solid fa-lightbulb text-yellow-400"></i>
+                    <span>Pitch Idea</span>
+                </button>
+            </div>
+
+            <!-- Live Stats Bar (Matching Screenshot Contrast) -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="bg-white text-zinc-950 rounded-2xl p-5 shadow-lg">
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">120+</div>
+                    <div class="text-xs sm:text-sm text-zinc-600 font-medium mt-1">Active Student Members</div>
                 </div>
-
-                <!-- Bold Tagline -->
-                <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-white leading-[1.1] mb-6">
-                    Where Campus Ideas Become <span class="text-yellow-400">Scalable Ventures</span>
-                </h1>
-
-                <p class="text-base sm:text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto leading-relaxed mb-9">
-                    Igniting Entrepreneurial Spirit at Aryan College, Ajmer. We empower student founders, innovators, and leaders through startup incubation, national competitions, debates, and real-world execution.
-                </p>
-
-                <!-- Primary CTA Buttons -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-                    <button onclick="openModal('recruitment-modal')" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold btn-yellow flex items-center justify-center gap-2.5 text-base">
-                        <i class="fa-solid fa-rocket"></i>
-                        <span>Join the Club</span>
-                    </button>
-                    <a href="#events" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold bg-white text-zinc-950 hover:bg-yellow-300 transition flex items-center justify-center gap-2.5 text-base">
-                        <i class="fa-regular fa-images"></i>
-                        <span>Events Gallery</span>
-                    </a>
-                    <button onclick="openModal('pitch-modal')" class="w-full sm:w-auto px-6 py-4 rounded-2xl font-semibold text-white bg-zinc-900 border border-yellow-400/35 hover:border-yellow-400 transition flex items-center justify-center gap-2 text-base">
-                        <i class="fa-solid fa-lightbulb text-yellow-400"></i>
-                        <span>Pitch Idea</span>
-                    </button>
+                <div class="bg-yellow-400 text-zinc-950 rounded-2xl p-5 shadow-lg shadow-yellow-400/20">
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">18+</div>
+                    <div class="text-xs sm:text-sm text-zinc-900 font-semibold mt-1">Campus Startups Incubated</div>
                 </div>
-
-                <!-- Live Stats Bar (40% White Cards + Yellow Accents) -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-zinc-950">
-                    <div class="bg-white rounded-2xl p-5 shadow-lg">
-                        <div class="font-display font-bold text-2xl sm:text-3xl text-zinc-950">120+</div>
-                        <div class="text-xs sm:text-sm text-zinc-600 mt-1 font-medium">Active Student Members</div>
-                    </div>
-                    <div class="bg-yellow-400 rounded-2xl p-5 shadow-lg">
-                        <div class="font-display font-bold text-2xl sm:text-3xl text-zinc-950">18+</div>
-                        <div class="text-xs sm:text-sm text-zinc-900 mt-1 font-semibold">Campus Startups Incubated</div>
-                    </div>
-                    <div class="bg-white rounded-2xl p-5 shadow-lg">
-                        <div class="font-display font-bold text-2xl sm:text-3xl text-zinc-950">35+</div>
-                        <div class="text-xs sm:text-sm text-zinc-600 mt-1 font-medium">Events, GDs &amp; Workshops</div>
-                    </div>
-                    <div class="bg-yellow-400 rounded-2xl p-5 shadow-lg">
-                        <div class="font-display font-bold text-2xl sm:text-3xl text-zinc-950">NEC</div>
-                        <div class="text-xs sm:text-sm text-zinc-900 mt-1 font-semibold">E-Cell IIT Bombay Track</div>
-                    </div>
+                <div class="bg-white text-zinc-950 rounded-2xl p-5 shadow-lg">
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">35+</div>
+                    <div class="text-xs sm:text-sm text-zinc-600 font-medium mt-1">Events, GDs &amp; Workshops</div>
+                </div>
+                <div class="bg-yellow-400 text-zinc-950 rounded-2xl p-5 shadow-lg shadow-yellow-400/20">
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">NEC</div>
+                    <div class="text-xs sm:text-sm text-zinc-900 font-semibold mt-1">E-Cell IIT Bombay Track</div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- ==================== VISION & MISSION (40% WHITE SECTION) ==================== -->
-    <section id="vision" class="py-16 md:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="white-surface rounded-3xl p-7 card-hover">
-                <div class="w-12 h-12 rounded-2xl bg-yellow-400 flex items-center justify-center text-zinc-950 text-xl mb-5 shadow-sm">
+        <!-- Mission & Vision Cards -->
+        <div id="vision" class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass rounded-3xl p-7 glass-card-hover relative overflow-hidden">
+                <div class="w-12 h-12 rounded-2xl bg-yellow-400/15 border border-yellow-400/35 flex items-center justify-center text-yellow-400 text-xl mb-5">
                     <i class="fa-solid fa-bullseye"></i>
                 </div>
-                <h3 class="font-display font-bold text-xl text-zinc-950 mb-2.5">Our Mission</h3>
-                <p class="text-sm text-zinc-600 leading-relaxed">
+                <h3 class="font-display font-bold text-xl text-white mb-2.5">Our Mission</h3>
+                <p class="text-sm text-zinc-300 leading-relaxed">
                     To cultivate a fearless startup culture at Aryan College, Ajmer by bridging classroom theory with hands-on venture building, mentorship, and business acumen.
                 </p>
             </div>
 
-            <div class="yellow-surface rounded-3xl p-7 card-hover">
-                <div class="w-12 h-12 rounded-2xl bg-zinc-950 flex items-center justify-center text-yellow-400 text-xl mb-5">
+            <div class="glass rounded-3xl p-7 glass-card-hover relative overflow-hidden">
+                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/25 flex items-center justify-center text-white text-xl mb-5">
                     <i class="fa-solid fa-eye"></i>
                 </div>
-                <h3 class="font-display font-bold text-xl text-zinc-950 mb-2.5">Our Vision</h3>
-                <p class="text-sm text-zinc-800 leading-relaxed">
+                <h3 class="font-display font-bold text-xl text-white mb-2.5">Our Vision</h3>
+                <p class="text-sm text-zinc-300 leading-relaxed">
                     To establish Ajmer's premier student-led entrepreneurial ecosystem that nurtures job creators, ethical leaders, and nationally competitive founders.
                 </p>
             </div>
 
-            <div class="white-surface rounded-3xl p-7 card-hover">
-                <div class="w-12 h-12 rounded-2xl bg-yellow-400 flex items-center justify-center text-zinc-950 text-xl mb-5 shadow-sm">
+            <div class="glass rounded-3xl p-7 glass-card-hover relative overflow-hidden">
+                <div class="w-12 h-12 rounded-2xl bg-yellow-400/15 border border-yellow-400/35 flex items-center justify-center text-yellow-400 text-xl mb-5">
                     <i class="fa-solid fa-network-wired"></i>
                 </div>
-                <h3 class="font-display font-bold text-xl text-zinc-950 mb-2.5">Execution First</h3>
-                <p class="text-sm text-zinc-600 leading-relaxed">
+                <h3 class="font-display font-bold text-xl text-white mb-2.5">Execution First</h3>
+                <p class="text-sm text-zinc-300 leading-relaxed">
                     Structured like a real startup with specialized departments—HR, IT, R&amp;D/PR, Operations, Multimedia, MUN &amp; Networking—giving every member real leadership ownership.
                 </p>
             </div>
@@ -255,73 +289,68 @@
     </section>
 
     <!-- ==================== 2. EVENTS & COMPETITIONS HUB (PHOTO GALLERY) ==================== -->
-    <section id="events" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white border-y border-zinc-200">
-        <div class="max-w-7xl mx-auto">
-            <!-- Centered Header Matching Visual Experience UI -->
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-yellow-400 text-zinc-950 text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] mb-3">
-                    Action &amp; Arena
-                </span>
-                <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-zinc-950 tracking-tight">
-                    Events &amp; <span class="text-amber-500">Competitions Hub</span>
-                </h2>
-                <p class="text-zinc-600 text-xs sm:text-sm md:text-base mt-3 leading-relaxed">
-                    Explore highlights from our startup pitch battles, simple debates, speaker sessions, and national entrepreneurship challenges.
-                </p>
-            </div>
+    <section id="events" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-yellow-400 block mb-2">
+                Action &amp; Arena
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
+                Events &amp; <span class="gradient-text-yellow">Competitions Hub</span>
+            </h2>
+            <p class="text-zinc-300 text-xs sm:text-sm md:text-base mt-3 leading-relaxed">
+                Explore highlights from our startup pitch battles, simple debates, speaker sessions, and national entrepreneurship challenges.
+            </p>
+        </div>
 
-            <!-- Underline Tab Navigation Bar -->
-            <div class="border-b border-zinc-200 mb-9 overflow-x-auto no-scrollbar">
-                <div class="flex items-center justify-start sm:justify-center gap-6 sm:gap-9 min-w-max px-2">
-                    <button onclick="filterEventsGallery('All')" data-cat="All" class="event-gallery-tab pb-3.5 text-xs sm:text-sm font-bold text-zinc-950 border-b-2 border-yellow-400 flex items-center gap-2 transition">
-                        <i class="fa-regular fa-images text-amber-500"></i>
-                        <span>All Event Photos</span>
-                    </button>
-                    <button onclick="filterEventsGallery('Competitions')" data-cat="Competitions" class="event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-zinc-500 hover:text-zinc-950 border-b-2 border-transparent flex items-center gap-2 transition">
-                        <i class="fa-solid fa-trophy"></i>
-                        <span>Competitions &amp; Debates</span>
-                    </button>
-                    <button onclick="filterEventsGallery('Workshops')" data-cat="Workshops" class="event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-zinc-500 hover:text-zinc-950 border-b-2 border-transparent flex items-center gap-2 transition">
-                        <i class="fa-solid fa-chalkboard-user"></i>
-                        <span>Workshops &amp; Sessions</span>
-                    </button>
-                    <button onclick="filterEventsGallery('Flagship')" data-cat="Flagship" class="event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-zinc-500 hover:text-zinc-950 border-b-2 border-transparent flex items-center gap-2 transition">
-                        <i class="fa-solid fa-award"></i>
-                        <span>Flagship &amp; Ceremonies</span>
-                    </button>
-                </div>
+        <!-- Underline Tab Navigation Bar -->
+        <div class="border-b border-white/15 mb-9 overflow-x-auto no-scrollbar">
+            <div class="flex items-center justify-start sm:justify-center gap-6 sm:gap-9 min-w-max px-2">
+                <button onclick="filterEventsGallery('All')" data-cat="All" class="event-gallery-tab pb-3.5 text-xs sm:text-sm font-semibold text-yellow-400 border-b-2 border-yellow-400 flex items-center gap-2 transition">
+                    <i class="fa-regular fa-images"></i>
+                    <span>All Event Photos</span>
+                </button>
+                <button onclick="filterEventsGallery('Competitions')" data-cat="Competitions" class="event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white border-b-2 border-transparent flex items-center gap-2 transition">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Competitions &amp; Debates</span>
+                </button>
+                <button onclick="filterEventsGallery('Workshops')" data-cat="Workshops" class="event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white border-b-2 border-transparent flex items-center gap-2 transition">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Workshops &amp; Sessions</span>
+                </button>
+                <button onclick="filterEventsGallery('Flagship')" data-cat="Flagship" class="event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white border-b-2 border-transparent flex items-center gap-2 transition">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Flagship &amp; Ceremonies</span>
+                </button>
             </div>
+        </div>
 
-            <!-- 4-Column Photo Cards Grid -->
-            <div id="events-photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <!-- Populated dynamically via JS -->
-            </div>
+        <!-- 4-Column Photo Cards Grid -->
+        <div id="events-photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Populated dynamically via JS -->
         </div>
     </section>
 
     <!-- ==================== 3. CORE TEAM & DEPARTMENT SHOWCASE ==================== -->
-    <section id="team" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <section id="team" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10">
         <div class="text-center max-w-3xl mx-auto mb-10">
-            <span class="inline-block px-3 py-1 rounded-full bg-yellow-400/25 text-zinc-950 text-xs font-bold uppercase tracking-widest mb-2">
-                The Builders Behind BizHub
-            </span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-zinc-950 mt-1">Core Team &amp; Departments</h2>
-            <p class="text-zinc-600 text-sm sm:text-base mt-2">
+            <span class="text-xs font-bold uppercase tracking-widest text-yellow-400">The Builders Behind BizHub</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">Core Team &amp; Departments</h2>
+            <p class="text-zinc-300 text-sm sm:text-base mt-2">
                 Meet the student executives and department leads steering Aryan's BizHub at Aryan College, Ajmer.
             </p>
         </div>
 
         <!-- Department Filter Tabs -->
         <div class="flex items-center justify-start sm:justify-center overflow-x-auto pb-3 mb-8 gap-2 no-scrollbar">
-            <button onclick="filterTeam('All')" class="team-tab active whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold bg-yellow-400 text-zinc-950 shadow-sm transition" data-dept="All">All Core Leads</button>
-            <button onclick="filterTeam('Leadership')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-700 border border-zinc-200 hover:border-yellow-400 transition" data-dept="Leadership">Leadership</button>
-            <button onclick="filterTeam('HR')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-700 border border-zinc-200 hover:border-yellow-400 transition" data-dept="HR">HR Dept</button>
-            <button onclick="filterTeam('IT')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-700 border border-zinc-200 hover:border-yellow-400 transition" data-dept="IT">IT &amp; Tech</button>
-            <button onclick="filterTeam('R&D / PR')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-700 border border-zinc-200 hover:border-yellow-400 transition" data-dept="R&D / PR">R&amp;D / PR</button>
-            <button onclick="filterTeam('Operations')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-700 border border-zinc-200 hover:border-yellow-400 transition" data-dept="Operations">Operations</button>
-            <button onclick="filterTeam('Multimedia')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-700 border border-zinc-200 hover:border-yellow-400 transition" data-dept="Multimedia">Multimedia</button>
-            <button onclick="filterTeam('MUN & Communication')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-700 border border-zinc-200 hover:border-yellow-400 transition" data-dept="MUN & Communication">MUN &amp; Comm</button>
-            <button onclick="filterTeam('Networking & Discipline')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-700 border border-zinc-200 hover:border-yellow-400 transition" data-dept="Networking & Discipline">Networking &amp; Discipline</button>
+            <button onclick="filterTeam('All')" class="team-tab active whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold bg-yellow-400 text-zinc-950 transition" data-dept="All">All Core Leads</button>
+            <button onclick="filterTeam('Leadership')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold glass text-zinc-200 hover:text-yellow-300 transition" data-dept="Leadership">Leadership</button>
+            <button onclick="filterTeam('HR')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold glass text-zinc-200 hover:text-yellow-300 transition" data-dept="HR">HR Dept</button>
+            <button onclick="filterTeam('IT')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold glass text-zinc-200 hover:text-yellow-300 transition" data-dept="IT">IT &amp; Tech</button>
+            <button onclick="filterTeam('R&D / PR')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold glass text-zinc-200 hover:text-yellow-300 transition" data-dept="R&D / PR">R&amp;D / PR</button>
+            <button onclick="filterTeam('Operations')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold glass text-zinc-200 hover:text-yellow-300 transition" data-dept="Operations">Operations</button>
+            <button onclick="filterTeam('Multimedia')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold glass text-zinc-200 hover:text-yellow-300 transition" data-dept="Multimedia">Multimedia</button>
+            <button onclick="filterTeam('MUN & Communication')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold glass text-zinc-200 hover:text-yellow-300 transition" data-dept="MUN & Communication">MUN &amp; Comm</button>
+            <button onclick="filterTeam('Networking & Discipline')" class="team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold glass text-zinc-200 hover:text-yellow-300 transition" data-dept="Networking & Discipline">Networking &amp; Discipline</button>
         </div>
 
         <!-- Core Leadership & Department Heads Grid -->
@@ -331,120 +360,115 @@
     </section>
 
     <!-- ==================== 4. INITIATIVES & STARTUP SHOWCASE ==================== -->
-    <section id="initiatives" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-zinc-200">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <section id="initiatives" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-yellow-400">Flagship Programs</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">Initiatives &amp; Startup Showcase</h2>
+                <p class="text-zinc-300 text-sm sm:text-base mt-2 max-w-2xl">
+                    Building real products, competing on national stages, and uncovering hidden student ventures across Rajasthan.
+                </p>
+            </div>
+            <button onclick="openModal('pitch-modal')" class="px-6 py-3 rounded-2xl text-sm font-bold btn-yellow-solid flex items-center gap-2 self-start">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Pitch Your Startup Idea</span>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass rounded-3xl p-7 glass-card-hover border border-white/15 flex flex-col justify-between">
                 <div>
-                    <span class="inline-block px-3 py-1 rounded-full bg-yellow-400 text-zinc-950 text-xs font-bold uppercase tracking-widest mb-2">
-                        Flagship Programs
-                    </span>
-                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-zinc-950 mt-1">Initiatives &amp; Startup Showcase</h2>
-                    <p class="text-zinc-600 text-sm sm:text-base mt-2 max-w-2xl">
-                        Building real products, competing on national stages, and uncovering hidden student ventures across Rajasthan.
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-400/15 text-yellow-300 border border-yellow-400/35">National Flagship</span>
+                        <i class="fa-solid fa-trophy text-yellow-400 text-xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-2">National Entrepreneurship Challenge (NEC)</h3>
+                    <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+                        Representing Aryan College, Ajmer in <span class="text-white font-semibold">E-Cell IIT Bombay's</span> prestigious nationwide E-Cell championship. Executing multi-stage startup tasks, market research, and campus-wide entrepreneurial drives.
                     </p>
                 </div>
-                <button onclick="openModal('pitch-modal')" class="px-6 py-3 rounded-2xl text-sm font-bold btn-yellow flex items-center gap-2 self-start">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    <span>Pitch Your Startup Idea</span>
-                </button>
+                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                    <span>In association with E-Cell IIT Bombay</span>
+                    <span class="text-yellow-400 font-semibold">Active Cohort 2026</span>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Initiative 1 -->
-                <div class="bg-[#f8fafc] rounded-3xl p-7 card-hover border border-zinc-200 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-yellow-400 text-zinc-950">National Flagship</span>
-                            <i class="fa-solid fa-trophy text-amber-500 text-xl"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-2xl text-zinc-950 mb-2">National Entrepreneurship Challenge (NEC)</h3>
-                        <p class="text-sm text-zinc-600 leading-relaxed mb-4">
-                            Representing Aryan College, Ajmer in <span class="text-zinc-950 font-semibold">E-Cell IIT Bombay's</span> prestigious nationwide E-Cell championship. Executing multi-stage startup tasks, market research, and campus-wide entrepreneurial drives.
-                        </p>
+            <div class="glass rounded-3xl p-7 glass-card-hover border border-white/15 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/25">Discovery Drive</span>
+                        <i class="fa-solid fa-magnifying-glass-chart text-yellow-400 text-xl"></i>
                     </div>
-                    <div class="pt-4 border-t border-zinc-200 flex items-center justify-between text-xs text-zinc-500">
-                        <span>In association with E-Cell IIT Bombay</span>
-                        <span class="text-zinc-950 font-bold bg-yellow-300/70 px-2.5 py-0.5 rounded-full">Active Cohort 2026</span>
-                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-2">Underrated Startup Hunt</h3>
+                    <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+                        Our signature scouting initiative uncovering bootstrapped student side-hustles, D2C brands, and local grassroots innovators in Ajmer that deserve spotlight, mentorship, and seed visibility.
+                    </p>
                 </div>
-
-                <!-- Initiative 2 -->
-                <div class="yellow-surface rounded-3xl p-7 card-hover flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-zinc-950 text-yellow-400">Discovery Drive</span>
-                            <i class="fa-solid fa-magnifying-glass-chart text-zinc-950 text-xl"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-2xl text-zinc-950 mb-2">Underrated Startup Hunt</h3>
-                        <p class="text-sm text-zinc-800 leading-relaxed mb-4">
-                            Our signature scouting initiative uncovering bootstrapped student side-hustles, D2C brands, and local grassroots innovators in Ajmer that deserve spotlight, mentorship, and seed visibility.
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-yellow-600/25 flex items-center justify-between text-xs text-zinc-800">
-                        <span>15+ Local Ventures Featured</span>
-                        <button onclick="openModal('pitch-modal')" class="text-zinc-950 font-bold hover:underline">Nominate a Startup →</button>
-                    </div>
+                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                    <span>15+ Local Ventures Featured</span>
+                    <button onclick="openModal('pitch-modal')" class="text-yellow-400 font-semibold hover:underline">Nominate a Startup →</button>
                 </div>
+            </div>
 
-                <!-- Initiative 3 -->
-                <div class="yellow-surface rounded-3xl p-7 card-hover flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-zinc-950 text-yellow-400">Incubation</span>
-                            <i class="fa-solid fa-seedling text-zinc-950 text-xl"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-2xl text-zinc-950 mb-2">Campus Startup Incubation &amp; Mentorship</h3>
-                        <p class="text-sm text-zinc-800 leading-relaxed mb-4">
-                            Zero-to-one launchpad providing student founders with co-founder matchmaking, pitch deck clinics, legal/registration guidance, and 1-on-1 alumni &amp; founder office hours.
-                        </p>
+            <div class="glass rounded-3xl p-7 glass-card-hover border border-white/15 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-400/15 text-yellow-300 border border-yellow-400/35">Incubation</span>
+                        <i class="fa-solid fa-seedling text-white text-xl"></i>
                     </div>
-                    <div class="pt-4 border-t border-yellow-600/25 flex items-center justify-between text-xs text-zinc-800">
-                        <span>Idea to MVP in 8 Weeks</span>
-                        <button onclick="openModal('pitch-modal')" class="text-zinc-950 font-bold hover:underline">Apply for Mentorship →</button>
-                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-2">Campus Startup Incubation &amp; Mentorship</h3>
+                    <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+                        Zero-to-one launchpad providing student founders with co-founder matchmaking, pitch deck clinics, legal/registration guidance, and 1-on-1 alumni &amp; founder office hours.
+                    </p>
                 </div>
+                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                    <span>Idea to MVP in 8 Weeks</span>
+                    <button onclick="openModal('pitch-modal')" class="text-yellow-400 font-semibold hover:underline">Apply for Mentorship →</button>
+                </div>
+            </div>
 
-                <!-- Initiative 4 -->
-                <div class="bg-[#f8fafc] rounded-3xl p-7 card-hover border border-zinc-200 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-yellow-400 text-zinc-950">Editorial &amp; Insights</span>
-                            <i class="fa-solid fa-newspaper text-amber-500 text-xl"></i>
-                        </div>
-                        <h3 class="font-display font-bold text-2xl text-zinc-950 mb-2">BizHub Weekly Blog Series</h3>
-                        <p class="text-sm text-zinc-600 leading-relaxed mb-4">
-                            Curated weekly deep-dives dissecting Indian startup case studies, brand turnarounds, funding trends, and student founder stories published on our official WordPress &amp; digital hub.
-                        </p>
+            <div class="glass rounded-3xl p-7 glass-card-hover border border-white/15 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/25">Editorial &amp; Insights</span>
+                        <i class="fa-solid fa-newspaper text-yellow-400 text-xl"></i>
                     </div>
-                    <div class="pt-4 border-t border-zinc-200 flex items-center justify-between text-xs text-zinc-500">
-                        <span>Published Every Sunday</span>
-                        <span class="text-zinc-950 font-bold bg-yellow-300/70 px-2.5 py-0.5 rounded-full">BizHub Editorial Desk</span>
-                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-2">BizHub Weekly Blog Series</h3>
+                    <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+                        Curated weekly deep-dives dissecting Indian startup case studies, brand turnarounds, funding trends, and student founder stories published on our official WordPress &amp; digital hub.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                    <span>Published Every Sunday</span>
+                    <span class="text-yellow-400 font-semibold">BizHub Editorial Desk</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== FOOTER (20% DARK ACCENT) ==================== -->
-    <footer class="bg-[#09090b] text-white border-t border-yellow-400/20 py-10 px-4 sm:px-6 lg:px-8">
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-white/15 bg-[#09090b]/95 backdrop-blur-xl py-10 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3 text-center sm:text-left">
-                <img src="bizlogo.png" alt="Aryan's BizHub Logo" class="w-9 h-9 object-contain shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-white p-1 border border-yellow-400/40 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img src="216d4ad4-b409-4a6e-9fa1-a888b780223a.png" alt="Aryan's BizHub Logo" class="w-full h-full object-contain">
+                </div>
+                <img src="Aryannewlogo1-1.png" alt="Aryan College Logo" class="w-10 h-10 rounded-full bg-white p-0.5 border border-white/20 object-contain shrink-0">
                 <div>
                     <div class="font-display font-bold text-base text-white">
-                        Aryan's <span class="text-yellow-400">BizHub</span>
+                        Aryan's <span class="gradient-text-yellow">BizHub</span>
                     </div>
                     <div class="text-xs text-zinc-400">Entrepreneurship Cell • Aryan College, Ajmer</div>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-3">
-                <a href="https://www.instagram.com/aryansbizhub?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-yellow-400 text-zinc-950 hover:bg-yellow-300 transition flex items-center gap-2">
+                <a href="https://www.instagram.com/aryansbizhub?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-yellow-300 bg-yellow-400/10 hover:bg-yellow-400/20 border border-yellow-400/35 transition flex items-center gap-2">
                     <i class="fa-brands fa-instagram text-sm"></i>
                     <span>Instagram</span>
                 </a>
-                <a href="mailto:bizhubaryan@gmail.com" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-100 transition flex items-center gap-2">
-                    <i class="fa-solid fa-envelope text-sm text-amber-600"></i>
+                <a href="mailto:bizhubaryan@gmail.com" class="px-4 py-2.5 rounded-xl text-xs font-semibold btn-white-outline flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-sm text-yellow-400"></i>
                     <span>bizhubaryan@gmail.com</span>
                 </a>
             </div>
@@ -456,22 +480,22 @@
     <!-- ===================================================================== -->
 
     <!-- EVENT PHOTO LIGHTBOX MODAL -->
-    <div id="event-lightbox-modal" onclick="if(event.target === this) closeModal('event-lightbox-modal')" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
-        <div class="bg-white text-zinc-950 rounded-3xl max-w-3xl w-full overflow-hidden border-2 border-yellow-400 shadow-2xl relative">
-            <button onclick="closeModal('event-lightbox-modal')" aria-label="Close Preview" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-zinc-950 hover:bg-yellow-400 hover:text-zinc-950 flex items-center justify-center text-white transition">
+    <div id="event-lightbox-modal" onclick="if(event.target === this) closeModal('event-lightbox-modal')" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="glass-strong rounded-3xl max-w-3xl w-full overflow-hidden border border-yellow-400/40 relative">
+            <button onclick="closeModal('event-lightbox-modal')" aria-label="Close Preview" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/75 hover:bg-yellow-400 hover:text-zinc-950 flex items-center justify-center text-white border border-white/20 transition">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <div class="bg-zinc-950 flex items-center justify-center max-h-[65vh] overflow-hidden">
+            <div class="bg-black/60 flex items-center justify-center max-h-[65vh] overflow-hidden">
                 <img id="lightbox-img" src="" alt="Event Highlight" class="w-full h-full max-h-[65vh] object-contain">
             </div>
-            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-zinc-200 bg-white">
+            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/15">
                 <div>
-                    <span id="lightbox-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-yellow-400 text-zinc-950 mb-1.5"></span>
-                    <h3 id="lightbox-title" class="font-display font-bold text-xl text-zinc-950"></h3>
-                    <p id="lightbox-desc" class="text-xs sm:text-sm text-zinc-600 mt-1"></p>
+                    <span id="lightbox-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-yellow-400/15 text-yellow-300 border border-yellow-400/35 mb-1.5"></span>
+                    <h3 id="lightbox-title" class="font-display font-bold text-xl text-white"></h3>
+                    <p id="lightbox-desc" class="text-xs sm:text-sm text-zinc-300 mt-1"></p>
                 </div>
-                <div class="text-xs text-zinc-700 font-medium shrink-0 bg-yellow-100 px-3 py-1.5 rounded-xl border border-yellow-300">
-                    <i class="fa-regular fa-calendar text-amber-600 mr-1.5"></i>
+                <div class="text-xs text-zinc-300 shrink-0">
+                    <i class="fa-regular fa-calendar text-yellow-400 mr-1.5"></i>
                     <span id="lightbox-date"></span>
                 </div>
             </div>
@@ -479,50 +503,50 @@
     </div>
 
     <!-- MODAL 3: MEMBER ONBOARDING & RECRUITMENT PORTAL -->
-    <div id="recruitment-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="bg-white text-zinc-950 rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-yellow-400 shadow-2xl relative max-h-[92vh] overflow-y-auto">
-            <button onclick="closeModal('recruitment-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-zinc-100 hover:bg-yellow-400 flex items-center justify-center text-zinc-800 transition">
+    <div id="recruitment-modal" onclick="if(event.target === this) closeModal('recruitment-modal')" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="glass-strong rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-yellow-400/40 relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal('recruitment-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
             <div id="join" class="space-y-4">
-                <div class="inline-flex items-center gap-2 text-xs font-bold text-amber-600 uppercase tracking-wider">
+                <div class="inline-flex items-center gap-2 text-xs font-semibold text-yellow-400 uppercase tracking-wider">
                     <i class="fa-solid fa-rocket"></i> Member Onboarding &amp; Recruitment
                 </div>
                 <div>
-                    <h3 class="font-display font-bold text-2xl text-zinc-950">Join Aryan's BizHub</h3>
-                    <p class="text-xs text-zinc-600 mt-1">
+                    <h3 class="font-display font-bold text-2xl text-white">Join Aryan's BizHub</h3>
+                    <p class="text-xs text-zinc-400 mt-1">
                         Apply to join Aryan's BizHub at Aryan College, Ajmer. Or reach us at
-                        <a href="https://www.instagram.com/aryans.bizhub/" target="_blank" rel="noopener noreferrer" class="text-amber-600 font-semibold hover:underline">@aryans.bizhub</a> &bull;
-                        <a href="mailto:bizhubaryan@gmail.com" class="text-zinc-950 font-semibold hover:underline">bizhubaryan@gmail.com</a>
+                        <a href="https://www.instagram.com/aryans.bizhub/" target="_blank" rel="noopener noreferrer" class="text-yellow-400 hover:underline">@aryans.bizhub</a> &bull;
+                        <a href="mailto:bizhubaryan@gmail.com" class="text-white hover:underline">bizhubaryan@gmail.com</a>
                     </p>
                 </div>
 
                 <form id="join-club-form" onsubmit="submitJoinClubForm(event)" class="space-y-3.5 pt-1">
                     <div>
-                        <label for="join-full-name" class="block text-xs font-semibold text-zinc-800 mb-1">Full Name *</label>
-                        <input type="text" id="join-full-name" name="fullName" required placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-zinc-950 focus:outline-none focus:border-yellow-500">
+                        <label for="join-full-name" class="block text-xs font-medium text-zinc-200 mb-1">Full Name *</label>
+                        <input type="text" id="join-full-name" name="fullName" required placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label for="join-email" class="block text-xs font-semibold text-zinc-800 mb-1">Email *</label>
-                            <input type="email" id="join-email" name="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-zinc-950 focus:outline-none focus:border-yellow-500">
+                            <label for="join-email" class="block text-xs font-medium text-zinc-200 mb-1">Email *</label>
+                            <input type="email" id="join-email" name="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
                         </div>
                         <div>
-                            <label for="join-phone" class="block text-xs font-semibold text-zinc-800 mb-1">Phone / WhatsApp *</label>
-                            <input type="tel" id="join-phone" name="phone" required placeholder="+91 98XXX XXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-zinc-950 focus:outline-none focus:border-yellow-500">
+                            <label for="join-phone" class="block text-xs font-medium text-zinc-200 mb-1">Phone / WhatsApp *</label>
+                            <input type="tel" id="join-phone" name="phone" required placeholder="+91 98XXX XXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label for="join-course" class="block text-xs font-semibold text-zinc-800 mb-1">Course &amp; Semester *</label>
-                            <input type="text" id="join-course" name="course" required placeholder="e.g., BBA 3rd Sem" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-zinc-950 focus:outline-none focus:border-yellow-500">
+                            <label for="join-course" class="block text-xs font-medium text-zinc-200 mb-1">Course &amp; Semester *</label>
+                            <input type="text" id="join-course" name="course" required placeholder="e.g., BBA 3rd Sem" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
                         </div>
                         <div>
-                            <label for="join-department" class="block text-xs font-semibold text-zinc-800 mb-1">Preferred Department *</label>
-                            <select id="join-department" name="department" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-zinc-950 focus:outline-none focus:border-yellow-500">
+                            <label for="join-department" class="block text-xs font-medium text-zinc-200 mb-1">Preferred Department *</label>
+                            <select id="join-department" name="department" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#141418] border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
                                 <option value="" disabled selected>Select department</option>
                                 <option value="HR Department">HR Department</option>
                                 <option value="IT & Tech">IT &amp; Tech</option>
@@ -536,11 +560,11 @@
                     </div>
 
                     <div>
-                        <label for="join-reason" class="block text-xs font-semibold text-zinc-800 mb-1">Why Join BizHub *</label>
-                        <textarea id="join-reason" name="reason" rows="3" required placeholder="Tell us what excites you about entrepreneurship and how you'd like to contribute..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-zinc-950 focus:outline-none focus:border-yellow-500"></textarea>
+                        <label for="join-reason" class="block text-xs font-medium text-zinc-200 mb-1">Why Join BizHub *</label>
+                        <textarea id="join-reason" name="reason" rows="3" required placeholder="Tell us what excites you about entrepreneurship and how you'd like to contribute..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400"></textarea>
                     </div>
 
-                    <button type="submit" id="join-submit-btn" class="w-full py-3 rounded-xl font-bold text-sm btn-yellow flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                    <button type="submit" id="join-submit-btn" class="w-full py-3 rounded-xl font-bold text-sm btn-yellow-solid flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
                         <span id="join-submit-label">Submit Application</span>
                         <i id="join-submit-icon" class="fa-solid fa-paper-plane"></i>
                     </button>
@@ -550,39 +574,39 @@
     </div>
 
     <!-- MODAL 4: STARTUP IDEA PITCH MODAL -->
-    <div id="pitch-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="bg-white text-zinc-950 rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-yellow-400 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <button onclick="closeModal('pitch-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-zinc-100 hover:bg-yellow-400 flex items-center justify-center text-zinc-800 transition">
+    <div id="pitch-modal" onclick="if(event.target === this) closeModal('pitch-modal')" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="glass-strong rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-yellow-400/40 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('pitch-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Campus Incubation Desk</span>
-            <h3 class="font-display font-bold text-2xl text-zinc-950 mt-1 mb-1">Pitch Your Startup Idea</h3>
-            <p class="text-xs text-zinc-600 mb-5">Submit your venture for Underrated Startup Hunt or 1-on-1 BizHub Mentorship.</p>
+            <span class="text-xs font-bold uppercase tracking-wider text-yellow-400">Campus Incubation Desk</span>
+            <h3 class="font-display font-bold text-2xl text-white mt-1 mb-1">Pitch Your Startup Idea</h3>
+            <p class="text-xs text-zinc-400 mb-5">Submit your venture for Underrated Startup Hunt or 1-on-1 BizHub Mentorship.</p>
 
             <form onsubmit="submitPitchForm(event)" class="space-y-3.5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-800 mb-1">Founder Name *</label>
-                        <input type="text" required placeholder="Lead Founder" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-zinc-950 focus:outline-none focus:border-yellow-500">
+                        <label class="block text-xs font-medium text-zinc-200 mb-1">Founder Name *</label>
+                        <input type="text" required placeholder="Lead Founder" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-zinc-800 mb-1">Startup / Project Name *</label>
-                        <input type="text" required placeholder="e.g., CampusKart" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-zinc-950 focus:outline-none focus:border-yellow-500">
+                        <label class="block text-xs font-medium text-zinc-200 mb-1">Startup / Project Name *</label>
+                        <input type="text" required placeholder="e.g., CampusKart" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-800 mb-1">Current Stage</label>
-                    <select class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-zinc-950 focus:outline-none focus:border-yellow-500">
+                    <label class="block text-xs font-medium text-zinc-200 mb-1">Current Stage</label>
+                    <select class="w-full px-3.5 py-2.5 rounded-xl bg-[#141418] border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
                         <option>Ideation Stage</option>
                         <option>Prototype / MVP Built</option>
                         <option>Early Revenue / Live Users</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-zinc-800 mb-1">Elevator Pitch (Problem &amp; Solution) *</label>
-                    <textarea rows="3" required placeholder="Describe what problem you solve and who your customers are..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 border border-zinc-300 text-sm text-zinc-950 focus:outline-none focus:border-yellow-500"></textarea>
+                    <label class="block text-xs font-medium text-zinc-200 mb-1">Elevator Pitch (Problem &amp; Solution) *</label>
+                    <textarea rows="3" required placeholder="Describe what problem you solve and who your customers are..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400"></textarea>
                 </div>
-                <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm btn-yellow">
+                <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm btn-yellow-solid">
                     Submit Pitch to Incubation Board
                 </button>
             </form>
@@ -593,7 +617,6 @@
     <!-- ==================== JAVASCRIPT APPLICATION LOGIC =================== -->
     <!-- ===================================================================== -->
     <script>
-        // -------------------- EVENT PHOTOS DATA STORE --------------------
         const eventPhotosData = [
             {
                 id: 'evt-photo-1',
@@ -602,7 +625,7 @@
                 tag: 'Pitch Battle',
                 date: 'Aryan College, Ajmer',
                 photo: 'assets/events/event1.jpg',
-                fallbackBg: 'bg-gradient-to-br from-yellow-300 via-amber-100 to-white',
+                fallbackGradient: 'from-yellow-500/35 via-zinc-900 to-white/15',
                 desc: 'Student founders pitching scalable startup ideas in front of faculty mentors and the BizHub panel.'
             },
             {
@@ -612,7 +635,7 @@
                 tag: 'Tech & Startup Session',
                 date: 'Seminar Hall, Aryan College',
                 photo: 'assets/events/event2.jpg',
-                fallbackBg: 'bg-gradient-to-br from-white via-yellow-100 to-amber-200',
+                fallbackGradient: 'from-white/20 via-zinc-900 to-yellow-500/30',
                 desc: 'Interactive presentation exploring AI-powered business opportunities and campus product innovation.'
             },
             {
@@ -622,7 +645,7 @@
                 tag: 'Core Leadership',
                 date: 'Aryan College Campus',
                 photo: 'assets/events/event3.jpg',
-                fallbackBg: 'bg-gradient-to-br from-amber-200 via-yellow-300 to-white',
+                fallbackGradient: 'from-amber-400/35 via-zinc-900 to-yellow-200/15',
                 desc: 'Official induction and pinning ceremony honoring the Board of Directors and department heads.'
             },
             {
@@ -632,7 +655,7 @@
                 tag: 'Simple Debate & GD',
                 date: 'BizHub Arena',
                 photo: 'assets/events/event4.jpg',
-                fallbackBg: 'bg-gradient-to-br from-yellow-200 via-white to-amber-100',
+                fallbackGradient: 'from-yellow-400/30 via-neutral-900 to-white/20',
                 desc: 'High-energy simple debate and group discussion on entrepreneurship, economy, and startup ecosystems.'
             },
             {
@@ -642,7 +665,7 @@
                 tag: 'National Challenge',
                 date: 'NEC 2026 Track',
                 photo: 'assets/events/event5.jpg',
-                fallbackBg: 'bg-gradient-to-br from-amber-100 via-yellow-200 to-white',
+                fallbackGradient: 'from-white/20 via-zinc-900 to-amber-500/30',
                 desc: 'Team Aryan’s BizHub executing tasks and campus entrepreneurship drives for IIT Bombay NEC.'
             },
             {
@@ -652,7 +675,7 @@
                 tag: 'Hands-on Workshop',
                 date: 'Innovation Lab',
                 photo: 'assets/events/event6.jpg',
-                fallbackBg: 'bg-gradient-to-br from-yellow-300 via-white to-yellow-100',
+                fallbackGradient: 'from-yellow-500/30 via-zinc-900 to-white/15',
                 desc: 'Practical workshop covering digital branding, web presence, and validating early-stage business models.'
             },
             {
@@ -662,7 +685,7 @@
                 tag: 'Public Speaking',
                 date: 'Aryan College Auditorium',
                 photo: 'assets/events/event7.jpg',
-                fallbackBg: 'bg-gradient-to-br from-white via-amber-100 to-yellow-300',
+                fallbackGradient: 'from-amber-500/35 via-zinc-900 to-white/15',
                 desc: 'Students debating economic policies, welfare models, and youth leadership on a parliamentary stage.'
             },
             {
@@ -672,38 +695,39 @@
                 tag: 'Startup Showcase',
                 date: 'Ajmer Startup Spotlight',
                 photo: 'assets/events/event8.jpg',
-                fallbackBg: 'bg-gradient-to-br from-yellow-200 via-yellow-100 to-white',
+                fallbackGradient: 'from-yellow-400/35 via-neutral-900 to-yellow-100/15',
                 desc: 'Recognizing and felicitating promising student-led ventures and bootstrapped innovators.'
             }
         ];
 
         const coreTeamData = [
-            { name: 'Vanshika Khandelwal', role: 'Chief Executive Officer (CEO)', dept: 'Leadership', initials: 'VK', photo: 'assets/team/vanshika.jpg', gradient: 'from-yellow-400 to-amber-500', linkedin: 'https://linkedin.com' },
-            { name: 'Jitisha Golani', role: 'Vice President (VP)', dept: 'Leadership', initials: 'JG', photo: 'assets/team/jitisha.jpg', gradient: 'from-zinc-800 to-zinc-950', linkedin: 'https://linkedin.com' },
-            { name: 'Akshat Nahar Jain', role: 'HR Head & Weekly Blogs Lead', dept: 'HR', initials: 'AN', photo: 'anj.jpg', gradient: 'from-amber-400 to-yellow-500', linkedin: 'https://linkedin.com', externalUrl: 'https://akshatjain30100-creator.github.io/HR-Dept-Aryans-Bizhub/', externalLabel: 'HR Dept Site' },
-            { name: 'Varun Mangwani', role: 'IT & Tech Head', dept: 'IT', initials: 'VM', photo: 'varun.jpeg', gradient: 'from-zinc-800 to-zinc-950', linkedin: 'https://linkedin.com' },
-            { name: 'Kavya Sharma', role: 'R&D & PR Head', dept: 'R&D / PR', initials: 'KS', photo: 'assets/team/kavya.jpg', gradient: 'from-yellow-300 to-amber-400', linkedin: 'https://linkedin.com' },
-            { name: 'Bhavya Jain', role: 'Operations Head', dept: 'Operations', initials: 'BJ', photo: 'assets/team/bhavya.jpg', gradient: 'from-zinc-800 to-zinc-950', linkedin: 'https://linkedin.com' },
-            { name: 'Piyush Tolani', role: 'Multimedia Head', dept: 'Multimedia', initials: 'PT', photo: 'assets/team/piyush.jpg', gradient: 'from-amber-300 to-yellow-500', linkedin: 'https://linkedin.com' },
-            { name: 'Iqra Bano', role: 'Communication Head', dept: 'MUN & Communication', initials: 'IB', photo: 'assets/team/iqra.jpg', gradient: 'from-zinc-800 to-zinc-950', linkedin: 'https://linkedin.com' },
-            { name: 'Anushka Singh', role: 'MUN Secretary', dept: 'MUN & Communication', initials: 'AS', photo: 'assets/team/anushka.jpg', gradient: 'from-yellow-400 to-amber-500', linkedin: 'https://linkedin.com' },
-            { name: 'Krishang Dagdi', role: 'Discipline Head', dept: 'Networking & Discipline', initials: 'KD', photo: 'assets/team/krishang.jpg', gradient: 'from-zinc-800 to-zinc-950', linkedin: 'https://linkedin.com' },
-            { name: 'Mahendra Pratap', role: 'Networking Head', dept: 'Networking & Discipline', initials: 'MP', photo: 'assets/team/mahendra.jpg', gradient: 'from-amber-400 to-yellow-500', linkedin: 'https://linkedin.com' }
+            { name: 'Vanshika Khandelwal', role: 'Chief Executive Officer (CEO)', dept: 'Leadership', initials: 'VK', photo: 'assets/team/vanshika.jpg', gradient: 'from-yellow-500 to-amber-700', linkedin: 'https://linkedin.com' },
+            { name: 'Jitisha Golani', role: 'Vice President (VP)', dept: 'Leadership', initials: 'JG', photo: 'assets/team/jitisha.jpg', gradient: 'from-zinc-600 to-zinc-900', linkedin: 'https://linkedin.com' },
+            { name: 'Akshat Nahar Jain', role: 'HR Head & Weekly Blogs Lead', dept: 'HR', initials: 'AN', photo: 'anj.jpg', gradient: 'from-amber-500 to-yellow-700', linkedin: 'https://linkedin.com', externalUrl: 'https://akshatjain30100-creator.github.io/HR-Dept-Aryans-Bizhub/', externalLabel: 'HR Dept Site' },
+            { name: 'Varun Mangwani', role: 'IT & Tech Head', dept: 'IT', initials: 'VM', photo: 'varun.jpeg', gradient: 'from-zinc-700 to-neutral-950', linkedin: 'https://linkedin.com' },
+            { name: 'Kavya Sharma', role: 'R&D & PR Head', dept: 'R&D / PR', initials: 'KS', photo: 'assets/team/kavya.jpg', gradient: 'from-yellow-400 to-amber-600', linkedin: 'https://linkedin.com' },
+            { name: 'Bhavya Jain', role: 'Operations Head', dept: 'Operations', initials: 'BJ', photo: 'assets/team/bhavya.jpg', gradient: 'from-zinc-600 to-zinc-900', linkedin: 'https://linkedin.com' },
+            { name: 'Piyush Tolani', role: 'Multimedia Head', dept: 'Multimedia', initials: 'PT', photo: 'assets/team/piyush.jpg', gradient: 'from-amber-400 to-yellow-600', linkedin: 'https://linkedin.com' },
+            { name: 'Iqra Bano', role: 'Communication Head', dept: 'MUN & Communication', initials: 'IB', photo: 'assets/team/iqra.jpg', gradient: 'from-zinc-700 to-neutral-950', linkedin: 'https://linkedin.com' },
+            { name: 'Anushka Singh', role: 'MUN Secretary', dept: 'MUN & Communication', initials: 'AS', photo: 'assets/team/anushka.jpg', gradient: 'from-yellow-500 to-amber-700', linkedin: 'https://linkedin.com' },
+            { name: 'Krishang Dagdi', role: 'Discipline Head', dept: 'Networking & Discipline', initials: 'KD', photo: 'assets/team/krishang.jpg', gradient: 'from-zinc-600 to-zinc-900', linkedin: 'https://linkedin.com' },
+            { name: 'Mahendra Pratap', role: 'Networking Head', dept: 'Networking & Discipline', initials: 'MP', photo: 'assets/team/mahendra.jpg', gradient: 'from-amber-500 to-yellow-700', linkedin: 'https://linkedin.com' }
         ];
 
-        // -------------------- INITIALIZATION --------------------
         window.onload = function () {
             renderEventsGallery('All');
             renderCoreTeam('All');
         };
 
-        // -------------------- TOAST NOTIFICATION --------------------
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            toast.className = 'pointer-events-auto bg-zinc-950 border-2 border-yellow-400 text-white rounded-2xl p-4 shadow-2xl flex items-start gap-3 text-xs transition-all duration-300';
+            const borderClass = type === 'success' ? 'border-yellow-400/50' : 'border-white/30';
+            const iconClass = type === 'success' ? 'fa-circle-check text-yellow-400' : 'fa-circle-info text-white';
+
+            toast.className = `pointer-events-auto glass-strong border ${borderClass} rounded-2xl p-4 shadow-2xl flex items-start gap-3 text-xs text-white transition-all duration-300`;
             toast.innerHTML = `
-                <i class="fa-solid fa-circle-check text-yellow-400 text-base mt-0.5"></i>
+                <i class="fa-solid ${iconClass} text-base mt-0.5"></i>
                 <div class="flex-1 leading-relaxed">${message}</div>
             `;
             container.appendChild(toast);
@@ -714,7 +738,6 @@
             }, 3800);
         }
 
-        // -------------------- MODAL CONTROLS --------------------
         function openModal(id) {
             const el = document.getElementById(id);
             if (!el) return;
@@ -739,7 +762,6 @@
             icon.classList.toggle('fa-xmark');
         }
 
-        // -------------------- EVENTS PHOTO GALLERY LOGIC --------------------
         function renderEventsGallery(category = 'All') {
             const grid = document.getElementById('events-photo-grid');
             const items = category === 'All'
@@ -747,14 +769,12 @@
                 : eventPhotosData.filter(item => item.category === category);
 
             grid.innerHTML = items.map(ev => `
-                <div onclick="openEventLightbox('${ev.id}')" class="group relative h-60 sm:h-64 rounded-2xl overflow-hidden border border-zinc-200 hover:border-yellow-400 ${ev.fallbackBg} cursor-pointer transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-xl">
-                    <!-- Fallback placeholder icon if image not yet uploaded -->
-                    <div class="absolute inset-0 flex flex-col items-center justify-center text-zinc-700/70 p-4 text-center">
-                        <i class="fa-regular fa-image text-3xl mb-2 text-amber-600"></i>
-                        <span class="text-[11px] font-semibold">${ev.photo}</span>
+                <div onclick="openEventLightbox('${ev.id}')" class="group relative h-60 sm:h-64 rounded-2xl overflow-hidden border border-white/15 hover:border-yellow-400/70 bg-gradient-to-br ${ev.fallbackGradient} cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_-8px_rgba(250,204,21,0.28)]">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-white/45 p-4 text-center">
+                        <i class="fa-regular fa-image text-3xl mb-2 text-yellow-300/70"></i>
+                        <span class="text-[11px] font-medium">${ev.photo}</span>
                     </div>
 
-                    <!-- Event Photo -->
                     <img
                         src="${ev.photo}"
                         alt="${ev.title}"
@@ -763,23 +783,20 @@
                         class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     >
 
-                    <!-- Bottom Dark Caption Overlay for High Contrast -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/25 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#09090b]/95 via-[#09090b]/35 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
 
-                    <!-- Top Expand Icon -->
-                    <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-yellow-400 text-zinc-950 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow">
+                    <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/65 backdrop-blur-md border border-white/20 flex items-center justify-center text-yellow-300 opacity-0 group-hover:opacity-100 transition-opacity">
                         <i class="fa-solid fa-expand text-xs"></i>
                     </div>
 
-                    <!-- Caption Content -->
                     <div class="absolute bottom-0 inset-x-0 p-4">
-                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-yellow-400 text-zinc-950 mb-1.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-yellow-400/20 text-yellow-300 border border-yellow-400/40 backdrop-blur-md mb-1.5">
                             ${ev.tag}
                         </span>
                         <h3 class="font-display font-bold text-sm sm:text-base text-white leading-snug line-clamp-1">
                             ${ev.title}
                         </h3>
-                        <p class="text-[11px] text-zinc-200 mt-0.5 flex items-center gap-1.5">
+                        <p class="text-[11px] text-zinc-300 mt-0.5 flex items-center gap-1.5">
                             <i class="fa-solid fa-location-dot text-yellow-400 text-[10px]"></i>
                             <span>${ev.date}</span>
                         </p>
@@ -791,9 +808,9 @@
         function filterEventsGallery(category) {
             document.querySelectorAll('.event-gallery-tab').forEach(tab => {
                 if (tab.dataset.cat === category) {
-                    tab.className = 'event-gallery-tab pb-3.5 text-xs sm:text-sm font-bold text-zinc-950 border-b-2 border-yellow-400 flex items-center gap-2 transition';
+                    tab.className = 'event-gallery-tab pb-3.5 text-xs sm:text-sm font-semibold text-yellow-400 border-b-2 border-yellow-400 flex items-center gap-2 transition';
                 } else {
-                    tab.className = 'event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-zinc-500 hover:text-zinc-950 border-b-2 border-transparent flex items-center gap-2 transition';
+                    tab.className = 'event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-zinc-400 hover:text-white border-b-2 border-transparent flex items-center gap-2 transition';
                 }
             });
             renderEventsGallery(category);
@@ -813,20 +830,15 @@
             openModal('event-lightbox-modal');
         }
 
-        // -------------------- CORE TEAM --------------------
         function renderCoreTeam(dept) {
             const grid = document.getElementById('core-team-grid');
             const list = dept === 'All' ? coreTeamData : coreTeamData.filter(m => m.dept === dept);
 
-            grid.innerHTML = list.map(m => {
-                const isDarkAvatar = m.gradient.includes('zinc-950');
-                const initialsColor = isDarkAvatar ? 'text-yellow-400' : 'text-zinc-950';
-
-                return `
-                <div class="white-surface rounded-2xl overflow-hidden card-hover flex flex-col justify-between">
+            grid.innerHTML = list.map(m => `
+                <div class="glass rounded-2xl overflow-hidden glass-card-hover border border-white/15 flex flex-col justify-between">
                     <div>
                         <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-gradient-to-br ${m.gradient} flex items-center justify-center">
-                            <span class="font-display font-bold text-3xl ${initialsColor} tracking-wider">${m.initials}</span>
+                            <span class="font-display font-bold text-3xl text-white tracking-wider">${m.initials}</span>
                             <img
                                 src="${m.photo}"
                                 alt="${m.name}"
@@ -834,46 +846,44 @@
                                 onerror="this.classList.add('hidden')"
                                 class="absolute inset-0 w-full h-full object-cover object-top"
                             >
-                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-transparent to-transparent"></div>
-                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-yellow-400 text-zinc-950 shadow-sm">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-transparent"></div>
+                            <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-black/75 backdrop-blur-md text-yellow-300 border border-yellow-400/30">
                                 ${m.dept}
                             </span>
                         </div>
 
                         <div class="p-5 pb-3">
-                            <h3 class="font-display font-bold text-lg text-zinc-950 leading-snug">${m.name}</h3>
-                            <p class="text-xs text-zinc-600 mt-1">${m.role}</p>
+                            <h3 class="font-display font-bold text-lg text-white leading-snug">${m.name}</h3>
+                            <p class="text-xs text-zinc-400 mt-1">${m.role}</p>
                         </div>
                     </div>
 
                     <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
                         ${m.externalUrl ? `
-                            <a href="${m.externalUrl}" target="_blank" rel="noopener noreferrer" aria-label="${m.externalLabel}" class="px-3 h-9 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-zinc-950 flex items-center gap-1.5 text-[11px] font-bold transition">
+                            <a href="${m.externalUrl}" target="_blank" rel="noopener noreferrer" aria-label="${m.externalLabel}" class="px-3 h-9 rounded-xl bg-yellow-400/15 hover:bg-yellow-400/25 border border-yellow-400/40 flex items-center gap-1.5 text-[11px] font-semibold text-yellow-300 transition">
                                 <span>${m.externalLabel}</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                             </a>
                         ` : '<span></span>'}
-                        <a href="${m.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="${m.name} LinkedIn" class="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-yellow-400 border border-zinc-200 flex items-center justify-center text-zinc-800 hover:text-zinc-950 transition">
+                        <a href="${m.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="${m.name} LinkedIn" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-yellow-400/20 border border-white/15 flex items-center justify-center text-white hover:text-yellow-300 transition">
                             <i class="fa-brands fa-linkedin-in text-sm"></i>
                         </a>
                     </div>
                 </div>
-            `;
-            }).join('');
+            `).join('');
         }
 
         function filterTeam(dept) {
             document.querySelectorAll('.team-tab').forEach(tab => {
                 if (tab.dataset.dept === dept) {
-                    tab.className = 'team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold bg-yellow-400 text-zinc-950 shadow-sm transition';
+                    tab.className = 'team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold bg-yellow-400 text-zinc-950 transition';
                 } else {
-                    tab.className = 'team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-700 border border-zinc-200 hover:border-yellow-400 transition';
+                    tab.className = 'team-tab whitespace-nowrap px-4 py-2 rounded-xl text-xs font-semibold glass text-zinc-200 hover:text-yellow-300 transition';
                 }
             });
             renderCoreTeam(dept);
         }
 
-        // -------------------- PITCH FORM --------------------
         function submitPitchForm(e) {
             e.preventDefault();
             closeModal('pitch-modal');
@@ -881,7 +891,6 @@
             showToast('Startup pitch received! Our Incubation Board will review it shortly.');
         }
 
-        // -------------------- JOIN THE CLUB FORM (GOOGLE APPS SCRIPT) --------------------
         const JOIN_CLUB_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwU9XumwBnuhkgLn21MvidLMJSJIOM6WD2PGMO-6C_Fvwzon6_UVhVUIrMkWkNrUxC0/exec';
 
         async function submitJoinClubForm(e) {
