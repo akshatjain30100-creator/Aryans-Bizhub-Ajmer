@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aryan's BizHub Ajmer| Entrepreneurship Cell</title>
-  <!-- Favicon Photo / Logo in Head -->
-  <link rel="icon" type="image/png" href="bizlogo.png">
+    <title>Aryan's BizHub Ajmer | Entrepreneurship Cell</title>
+    <!-- Favicon Photo / Logo in Head -->
+    <link rel="icon" type="image/png" href="bizlogo.png">
     <!-- Google Fonts: Inter & Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +86,12 @@
             -webkit-text-fill-color: transparent;
         }
 
+        .gradient-text-cyan {
+            background: linear-gradient(135deg, #38bdf8 0%, #06b6d4 55%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
         .btn-neon {
             background: linear-gradient(135deg, #dc2626 0%, #ec4899 100%);
             box-shadow: 0 4px 20px rgba(236, 72, 153, 0.35);
@@ -162,7 +168,7 @@
                 <!-- Desktop Navigation Links -->
                 <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-300">
                     <a href="#vision" class="hover:text-pink-400 transition">Vision</a>
-                    <a href="#events" class="hover:text-pink-400 transition">Events</a>
+                    <a href="#events" class="hover:text-pink-400 transition">Events Gallery</a>
                     <a href="#team" class="hover:text-pink-400 transition">Core Team</a>
                     <a href="#initiatives" class="hover:text-pink-400 transition">Initiatives</a>
                 </nav>
@@ -178,7 +184,7 @@
         <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#0a0b12]/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-3">
             <div class="grid grid-cols-2 gap-2 text-sm font-medium text-gray-300">
                 <a href="#vision" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-white/5">Vision & Mission</a>
-                <a href="#events" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-white/5">Events Hub</a>
+                <a href="#events" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-white/5">Events Gallery</a>
                 <a href="#team" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-white/5">Core Team</a>
                 <a href="#initiatives" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-white/5">Initiatives</a>
             </div>
@@ -210,8 +216,8 @@
                     <span>Join the Club</span>
                 </button>
                 <a href="#events" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-cyan-300 btn-cyan-outline flex items-center justify-center gap-2.5 text-base">
-                    <i class="fa-regular fa-calendar-check"></i>
-                    <span>Upcoming Events</span>
+                    <i class="fa-regular fa-images"></i>
+                    <span>Events Gallery</span>
                 </a>
                 <button onclick="openModal('pitch-modal')" class="w-full sm:w-auto px-6 py-4 rounded-2xl font-semibold text-gray-200 glass hover:bg-white/10 transition flex items-center justify-center gap-2 text-base">
                     <i class="fa-solid fa-lightbulb text-amber-400"></i>
@@ -274,18 +280,45 @@
         </div>
     </section>
 
-    <!-- ==================== 2. EVENTS & COMPETITIONS HUB ==================== -->
+    <!-- ==================== 2. EVENTS & COMPETITIONS HUB (PHOTO GALLERY) ==================== -->
     <section id="events" class="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
-        <div class="mb-10">
-            <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Action & Arena</span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">Events & Competitions Hub</h2>
-            <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-xl">
-                From high-energy startup pitch battles and simple debates to speaker sessions and national challenges.
+        <!-- Centered Header Matching Visual Experience UI -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-cyan-400 block mb-2">
+                Action &amp; Arena
+            </span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
+                Events &amp; <span class="gradient-text-cyan">Competitions Hub</span>
+            </h2>
+            <p class="text-gray-400 text-xs sm:text-sm md:text-base mt-3 leading-relaxed">
+                Explore highlights from our startup pitch battles, simple debates, speaker sessions, and national entrepreneurship challenges.
             </p>
         </div>
 
-        <!-- Upcoming Events Grid -->
-        <div id="upcoming-events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Underline Tab Navigation Bar -->
+        <div class="border-b border-white/10 mb-9 overflow-x-auto no-scrollbar">
+            <div class="flex items-center justify-start sm:justify-center gap-6 sm:gap-9 min-w-max px-2">
+                <button onclick="filterEventsGallery('All')" data-cat="All" class="event-gallery-tab pb-3.5 text-xs sm:text-sm font-semibold text-cyan-400 border-b-2 border-cyan-400 flex items-center gap-2 transition">
+                    <i class="fa-regular fa-images"></i>
+                    <span>All Event Photos</span>
+                </button>
+                <button onclick="filterEventsGallery('Competitions')" data-cat="Competitions" class="event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-gray-400 hover:text-gray-200 border-b-2 border-transparent flex items-center gap-2 transition">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>Competitions &amp; Debates</span>
+                </button>
+                <button onclick="filterEventsGallery('Workshops')" data-cat="Workshops" class="event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-gray-400 hover:text-gray-200 border-b-2 border-transparent flex items-center gap-2 transition">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Workshops &amp; Sessions</span>
+                </button>
+                <button onclick="filterEventsGallery('Flagship')" data-cat="Flagship" class="event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-gray-400 hover:text-gray-200 border-b-2 border-transparent flex items-center gap-2 transition">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Flagship &amp; Ceremonies</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 4-Column Photo Cards Grid -->
+        <div id="events-photo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <!-- Populated dynamically via JS -->
         </div>
     </section>
@@ -440,6 +473,29 @@
     <!-- ==================== INTERACTIVE MODALS & PORTALS =================== -->
     <!-- ===================================================================== -->
 
+    <!-- EVENT PHOTO LIGHTBOX MODAL -->
+    <div id="event-lightbox-modal" onclick="if(event.target === this) closeModal('event-lightbox-modal')" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="glass-strong rounded-3xl max-w-3xl w-full overflow-hidden border border-cyan-500/30 relative">
+            <button onclick="closeModal('event-lightbox-modal')" aria-label="Close Preview" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/65 hover:bg-pink-600 flex items-center justify-center text-white border border-white/15 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="bg-black/40 flex items-center justify-center max-h-[65vh] overflow-hidden">
+                <img id="lightbox-img" src="" alt="Event Highlight" class="w-full h-full max-h-[65vh] object-contain">
+            </div>
+            <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
+                <div>
+                    <span id="lightbox-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 mb-1.5"></span>
+                    <h3 id="lightbox-title" class="font-display font-bold text-xl text-white"></h3>
+                    <p id="lightbox-desc" class="text-xs sm:text-sm text-gray-300 mt-1"></p>
+                </div>
+                <div class="text-xs text-gray-400 shrink-0">
+                    <i class="fa-regular fa-calendar text-pink-400 mr-1.5"></i>
+                    <span id="lightbox-date"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL 3: MEMBER ONBOARDING & RECRUITMENT PORTAL -->
     <div id="recruitment-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
         <div class="glass-strong rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-pink-500/30 relative max-h-[92vh] overflow-y-auto">
@@ -555,42 +611,91 @@
     <!-- ==================== JAVASCRIPT APPLICATION LOGIC =================== -->
     <!-- ===================================================================== -->
     <script>
-        // -------------------- DATA STORES --------------------
-        const upcomingEventsData = [
+        // -------------------- EVENT PHOTOS DATA STORE --------------------
+        // Replace the photo paths below with your actual event photos (e.g., 'assets/events/event1.jpg')
+        const eventPhotosData = [
             {
-                id: 'evt-1',
-                title: 'Startup Pitch Arena 2026',
-                category: 'Competition',
-                date: '18 Dec 2026 • 11:00 AM',
-                venue: 'Main Auditorium, Aryan College',
-                badgeColor: 'text-pink-300 bg-pink-500/15 border-pink-500/30',
-                desc: 'Present your 5-minute startup pitch to local angel mentors and faculty judges. Cash grants & incubation slots up for grabs.'
+                id: 'evt-photo-1',
+                title: 'Startup Pitch Arena & Orientation',
+                category: 'Competitions',
+                tag: 'Pitch Battle',
+                date: 'Aryan College, Ajmer',
+                photo: 'assets/events/event1.jpg',
+                fallbackGradient: 'from-pink-600/40 via-purple-900/40 to-cyan-600/40',
+                desc: 'Student founders pitching scalable startup ideas in front of faculty mentors and the BizHub panel.'
             },
             {
-                id: 'evt-2',
-                title: 'Zero-to-One Product Workshop',
-                category: 'Workshop',
-                date: '22 Dec 2026 • 01:30 PM',
-                venue: 'Seminar Hall B',
-                badgeColor: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/30',
-                desc: 'Hands-on session on validating business ideas, building no-code MVPs, and customer discovery interviews.'
+                id: 'evt-photo-2',
+                title: 'AI & Smart Innovation Seminar',
+                category: 'Workshops',
+                tag: 'Tech & Startup Session',
+                date: 'Seminar Hall, Aryan College',
+                photo: 'assets/events/event2.jpg',
+                fallbackGradient: 'from-cyan-600/40 via-blue-900/40 to-pink-600/40',
+                desc: 'Interactive presentation exploring AI-powered business opportunities and campus product innovation.'
             },
             {
-                id: 'evt-3',
+                id: 'evt-photo-3',
+                title: 'BizHub Pinning Ceremony & Leadership Meet',
+                category: 'Flagship',
+                tag: 'Core Leadership',
+                date: 'Aryan College Campus',
+                photo: 'assets/events/event3.jpg',
+                fallbackGradient: 'from-red-600/40 via-pink-900/40 to-amber-600/40',
+                desc: 'Official induction and pinning ceremony honoring the Board of Directors and department heads.'
+            },
+            {
+                id: 'evt-photo-4',
                 title: 'The Great Campus Simple Debate & GD',
-                category: 'Debate & GD',
-                date: '05 Jan 2027 • 12:00 PM',
-                venue: 'BizHub Innovation Lounge',
-                badgeColor: 'text-amber-300 bg-amber-500/15 border-amber-500/30',
-                desc: 'High-energy parliamentary style debate & group discussion on "AI Startups vs. Traditional Bootstrapped Businesses in India".'
+                category: 'Competitions',
+                tag: 'Simple Debate & GD',
+                date: 'BizHub Arena',
+                photo: 'assets/events/event4.jpg',
+                fallbackGradient: 'from-amber-600/40 via-red-900/40 to-pink-600/40',
+                desc: 'High-energy simple debate and group discussion on entrepreneurship, economy, and startup ecosystems.'
+            },
+            {
+                id: 'evt-photo-5',
+                title: 'E-Cell IIT Bombay NEC Campus Drive',
+                category: 'Flagship',
+                tag: 'National Challenge',
+                date: 'NEC 2026 Track',
+                photo: 'assets/events/event5.jpg',
+                fallbackGradient: 'from-cyan-500/40 via-indigo-900/40 to-purple-600/40',
+                desc: 'Team Aryan’s BizHub executing tasks and campus entrepreneurship drives for IIT Bombay NEC.'
+            },
+            {
+                id: 'evt-photo-6',
+                title: 'Zero-to-One MVP & Branding Workshop',
+                category: 'Workshops',
+                tag: 'Hands-on Workshop',
+                date: 'Innovation Lab',
+                photo: 'assets/events/event6.jpg',
+                fallbackGradient: 'from-emerald-600/40 via-teal-900/40 to-cyan-600/40',
+                desc: 'Practical workshop covering digital branding, web presence, and validating early-stage business models.'
+            },
+            {
+                id: 'evt-photo-7',
+                title: 'AIPPM & Policy Simulation Forum',
+                category: 'Competitions',
+                tag: 'Public Speaking',
+                date: 'Aryan College Auditorium',
+                photo: 'assets/events/event7.jpg',
+                fallbackGradient: 'from-purple-600/40 via-pink-900/40 to-red-600/40',
+                desc: 'Students debating economic policies, welfare models, and youth leadership on a parliamentary stage.'
+            },
+            {
+                id: 'evt-photo-8',
+                title: 'Underrated Startup Hunt & Awards',
+                category: 'Flagship',
+                tag: 'Startup Showcase',
+                date: 'Ajmer Startup Spotlight',
+                photo: 'assets/events/event8.jpg',
+                fallbackGradient: 'from-pink-600/40 via-rose-900/40 to-amber-500/40',
+                desc: 'Recognizing and felicitating promising student-led ventures and bootstrapped innovators.'
             }
         ];
 
-        // Drop member photos into assets/team/ using these exact filenames:
-        // assets/team/vanshika.jpg, assets/team/jitisha.jpg, assets/team/akshat.jpg,
-        // assets/team/varun.jpg, assets/team/kavya.jpg, assets/team/bhavya.jpg,
-        // assets/team/piyush.jpg, assets/team/iqra.jpg, assets/team/anushka.jpg,
-        // assets/team/krishang.jpg, assets/team/mahendra.jpg
         const coreTeamData = [
             { name: 'Vanshika Khandelwal', role: 'Chief Executive Officer (CEO)', dept: 'Leadership', initials: 'VK', photo: 'assets/team/vanshika.jpg', gradient: 'from-red-600 to-pink-600', linkedin: 'https://linkedin.com' },
             { name: 'Jitisha Golani', role: 'Vice President (VP)', dept: 'Leadership', initials: 'JG', photo: 'assets/team/jitisha.jpg', gradient: 'from-pink-600 to-purple-600', linkedin: 'https://linkedin.com' },
@@ -607,7 +712,7 @@
 
         // -------------------- INITIALIZATION --------------------
         window.onload = function () {
-            renderUpcomingEvents();
+            renderEventsGallery('All');
             renderCoreTeam('All');
         };
 
@@ -656,34 +761,78 @@
             icon.classList.toggle('fa-xmark');
         }
 
-        // -------------------- EVENTS HUB LOGIC --------------------
-        function renderUpcomingEvents(eventsList = upcomingEventsData) {
-            const grid = document.getElementById('upcoming-events-grid');
-            const items = Array.isArray(eventsList) && eventsList.length ? eventsList : upcomingEventsData;
+        // -------------------- EVENTS PHOTO GALLERY LOGIC --------------------
+        function renderEventsGallery(category = 'All') {
+            const grid = document.getElementById('events-photo-grid');
+            const items = category === 'All'
+                ? eventPhotosData
+                : eventPhotosData.filter(item => item.category === category);
 
             grid.innerHTML = items.map(ev => `
-                <div class="glass rounded-3xl p-6 glass-card-hover flex flex-col justify-between border border-white/10">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="px-3 py-1 rounded-full text-xs font-semibold border ${ev.badgeColor}">${ev.category}</span>
-                            <span class="text-xs text-emerald-400 font-medium flex items-center gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Open
-                            </span>
-                        </div>
-                        <h3 class="font-display font-bold text-xl text-white mb-2">${ev.title}</h3>
-                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-4">${ev.desc}</p>
+                <div onclick="openEventLightbox('${ev.id}')" class="group relative h-60 sm:h-64 rounded-2xl overflow-hidden border border-white/10 hover:border-cyan-400/60 bg-gradient-to-br ${ev.fallbackGradient} cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_-8px_rgba(6,182,212,0.3)]">
+                    <!-- Fallback placeholder icon if image not yet uploaded -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-white/35 p-4 text-center">
+                        <i class="fa-regular fa-image text-3xl mb-2"></i>
+                        <span class="text-[11px] font-medium">${ev.photo}</span>
                     </div>
-                    <div>
-                        <div class="space-y-1.5 text-xs text-gray-400 mb-5 pt-4 border-t border-white/10">
-                            <div><i class="fa-regular fa-calendar text-pink-400 mr-2"></i>${ev.date}</div>
-                            <div><i class="fa-solid fa-location-dot text-cyan-400 mr-2"></i>${ev.venue}</div>
-                        </div>
-                        <button onclick="openModal('recruitment-modal')" class="w-full py-3 rounded-xl font-semibold text-xs sm:text-sm text-white btn-neon">
-                            Join &amp; Connect for Event
-                        </button>
+
+                    <!-- Event Photo -->
+                    <img
+                        src="${ev.photo}"
+                        alt="${ev.title}"
+                        loading="lazy"
+                        onerror="this.classList.add('hidden')"
+                        class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    >
+
+                    <!-- Bottom Dark Gradient Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#07070c]/95 via-[#07070c]/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+
+                    <!-- Top Expand Icon -->
+                    <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/80 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-expand text-xs"></i>
+                    </div>
+
+                    <!-- Caption Content -->
+                    <div class="absolute bottom-0 inset-x-0 p-4">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 backdrop-blur-md mb-1.5">
+                            ${ev.tag}
+                        </span>
+                        <h3 class="font-display font-bold text-sm sm:text-base text-white leading-snug line-clamp-1">
+                            ${ev.title}
+                        </h3>
+                        <p class="text-[11px] text-gray-300 mt-0.5 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-pink-400 text-[10px]"></i>
+                            <span>${ev.date}</span>
+                        </p>
                     </div>
                 </div>
             `).join('');
+        }
+
+        function filterEventsGallery(category) {
+            document.querySelectorAll('.event-gallery-tab').forEach(tab => {
+                if (tab.dataset.cat === category) {
+                    tab.className = 'event-gallery-tab pb-3.5 text-xs sm:text-sm font-semibold text-cyan-400 border-b-2 border-cyan-400 flex items-center gap-2 transition';
+                } else {
+                    tab.className = 'event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-gray-400 hover:text-gray-200 border-b-2 border-transparent flex items-center gap-2 transition';
+                }
+            });
+            renderEventsGallery(category);
+        }
+
+        function openEventLightbox(id) {
+            const ev = eventPhotosData.find(item => item.id === id);
+            if (!ev) return;
+
+            document.getElementById('lightbox-img').src = ev.photo;
+            document.getElementById('lightbox-img').alt = ev.title;
+            document.getElementById('lightbox-badge').textContent = ev.tag;
+            document.getElementById('lightbox-title').textContent = ev.title;
+            document.getElementById('lightbox-desc').textContent = ev.desc;
+            document.getElementById('lightbox-date').textContent = ev.date;
+
+            openModal('event-lightbox-modal');
         }
 
         // -------------------- CORE TEAM --------------------
