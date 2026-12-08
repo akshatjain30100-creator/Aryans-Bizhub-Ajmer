@@ -148,20 +148,26 @@
 
     <!-- ==================== NAVIGATION BAR ==================== -->
     <header class="sticky top-0 z-50 glass-strong border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
-                <!-- Brand & College Logos -->
-                <a href="#hero" class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-white p-1 border border-yellow-400/50 shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-2 h-16 md:h-20">
+                <!-- Brand & College Logos (Responsive on both Mobile & Desktop) -->
+                <a href="#hero" class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <!-- BizHub Logo -->
+                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white p-1 border border-yellow-400/50 shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="216d4ad4-b409-4a6e-9fa1-a888b780223a.png" alt="Aryan's BizHub Logo" class="w-full h-full object-contain">
                     </div>
-                    <div>
-                        <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-white block leading-none">
+                    <!-- Brand Title -->
+                    <div class="min-w-0">
+                        <span class="font-display font-bold text-sm sm:text-xl tracking-tight text-white block leading-none truncate">
                             Aryan's <span class="gradient-text-yellow">BizHub</span>
                         </span>
-                        <span class="text-[11px] text-zinc-400 tracking-wider uppercase font-medium">E-Cell • Aryan College, Ajmer</span>
+                        <span class="text-[9px] sm:text-[11px] text-zinc-400 tracking-wider uppercase font-medium block truncate mt-0.5">
+                            <span class="sm:hidden">Aryan College, Ajmer</span>
+                            <span class="hidden sm:inline">E-Cell • Aryan College, Ajmer</span>
+                        </span>
                     </div>
-                    <img src="Aryannewlogo1-1.png" alt="Aryan College Logo" class="hidden sm:block w-10 h-10 rounded-full bg-white p-0.5 border border-white/20 object-contain shrink-0 ml-1">
+                    <!-- Aryan College Logo (Visible on Mobile & Desktop) -->
+                    <img src="Aryannewlogo1-1.png" alt="Aryan College Logo" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white p-0.5 border border-white/25 object-contain shrink-0">
                 </a>
 
                 <!-- Desktop Navigation Links -->
@@ -172,18 +178,18 @@
                     <a href="#initiatives" class="hover:text-yellow-400 transition">Initiatives</a>
                 </nav>
 
-                <!-- Desktop Quick Action -->
-                <div class="hidden lg:flex items-center gap-3">
-                    <button onclick="openModal('recruitment-modal')" class="px-4 py-2 rounded-xl text-xs font-bold btn-yellow-solid flex items-center gap-2">
-                        <i class="fa-solid fa-rocket"></i>
-                        <span>Join Club</span>
+                <!-- Quick Action ("Connect" on Mobile + Desktop) & Mobile Hamburger Toggle -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <a href="https://akshatjain30100-creator.github.io/HR-Dept-Aryans-Bizhub/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold btn-yellow-solid flex items-center gap-1.5 whitespace-nowrap">
+                        <i class="fa-solid fa-link text-[10px] sm:text-xs"></i>
+                        <span>Connect</span>
+                    </a>
+
+                    <!-- Mobile Hamburger Toggle -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl bg-white/5 border border-white/15 text-white hover:border-yellow-400">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-base sm:text-lg"></i>
                     </button>
                 </div>
-
-                <!-- Mobile Hamburger Toggle -->
-                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/15 text-white hover:border-yellow-400">
-                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
-                </button>
             </div>
         </div>
 
