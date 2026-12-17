@@ -589,31 +589,32 @@
             <h3 class="font-display font-bold text-2xl text-white mt-1 mb-1">Pitch Your Startup Idea</h3>
             <p class="text-xs text-zinc-400 mb-5">Submit your venture for Underrated Startup Hunt or 1-on-1 BizHub Mentorship.</p>
 
-            <form onsubmit="submitPitchForm(event)" class="space-y-3.5">
+            <form id="pitch-idea-form" onsubmit="submitPitchForm(event)" class="space-y-3.5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-medium text-zinc-200 mb-1">Founder Name *</label>
-                        <input type="text" required placeholder="Lead Founder" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
+                        <input type="text" name="founderName" required placeholder="Lead Founder" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
                     </div>
                     <div>
                         <label class="block text-xs font-medium text-zinc-200 mb-1">Startup / Project Name *</label>
-                        <input type="text" required placeholder="e.g., CampusKart" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
+                        <input type="text" name="startupName" required placeholder="e.g., CampusKart" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-zinc-200 mb-1">Current Stage</label>
-                    <select class="w-full px-3.5 py-2.5 rounded-xl bg-[#141418] border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
-                        <option>Ideation Stage</option>
-                        <option>Prototype / MVP Built</option>
-                        <option>Early Revenue / Live Users</option>
+                    <select name="stage" class="w-full px-3.5 py-2.5 rounded-xl bg-[#141418] border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400">
+                        <option value="Ideation Stage">Ideation Stage</option>
+                        <option value="Prototype / MVP Built">Prototype / MVP Built</option>
+                        <option value="Early Revenue / Live Users">Early Revenue / Live Users</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-zinc-200 mb-1">Elevator Pitch (Problem &amp; Solution) *</label>
-                    <textarea rows="3" required placeholder="Describe what problem you solve and who your customers are..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400"></textarea>
+                    <textarea name="pitch" rows="3" required placeholder="Describe what problem you solve and who your customers are..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-400"></textarea>
                 </div>
-                <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm btn-yellow-solid">
-                    Submit Pitch to Incubation Board
+                <button type="submit" id="pitch-submit-btn" class="w-full py-3 rounded-xl font-bold text-sm btn-yellow-solid flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                    <span id="pitch-submit-label">Submit Pitch to Incubation Board</span>
+                    <i id="pitch-submit-icon" class="fa-solid fa-paper-plane"></i>
                 </button>
             </form>
         </div>
@@ -890,11 +891,54 @@
             renderCoreTeam(dept);
         }
 
-        function submitPitchForm(e) {
+        const PITCH_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoxZx1xQSv1VCvzGuMN14Ij5v560fqf2vvBUuj56qxGtiEgaAmDHH_0t5NUHghhDTyiw/exec';
+
+        async function submitPitchForm(e) {
             e.preventDefault();
-            closeModal('pitch-modal');
-            e.target.reset();
-            showToast('Startup pitch received! Our Incubation Board will review it shortly.');
+            const form = e.target;
+            const submitBtn = document.getElementById('pitch-submit-btn');
+            const submitLabel = document.getElementById('pitch-submit-label');
+            const submitIcon = document.getElementById('pitch-submit-icon');
+
+            const founderName = form.founderName.value.trim();
+            const startupName = form.startupName.value.trim();
+            const stage = form.stage.value.trim();
+            const pitch = form.pitch.value.trim();
+
+            if (!founderName || !startupName || !stage || !pitch) {
+                showToast('Please fill out all required pitch fields.', 'info');
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+            if (submitLabel) submitLabel.textContent = 'Submitting Pitch...';
+            if (submitIcon) submitIcon.className = 'fa-solid fa-spinner fa-spin';
+
+            try {
+                const payload = new URLSearchParams({
+                    founderName,
+                    startupName,
+                    stage,
+                    pitch,
+                    timestamp: new Date().toISOString()
+                });
+
+                await fetch(PITCH_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: payload
+                });
+
+                form.reset();
+                closeModal('pitch-modal');
+                showToast(`Pitch received for <strong>${startupName}</strong>! Our Incubation Board will review it shortly.`);
+            } catch (err) {
+                showToast('Could not submit your pitch right now. Please try again.', 'info');
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+                if (submitLabel) submitLabel.textContent = 'Submit Pitch to Incubation Board';
+                if (submitIcon) submitIcon.className = 'fa-solid fa-paper-plane';
+            }
         }
 
         const JOIN_CLUB_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwU9XumwBnuhkgLn21MvidLMJSJIOM6WD2PGMO-6C_Fvwzon6_UVhVUIrMkWkNrUxC0/exec';
@@ -953,3 +997,6 @@
     </script>
 </body>
 </html>
+```[cite: 1]
+
+Is code ko apne `index.html` mein replace karke push/upload kar dein, aur ek test pitch submit karke apni Google Sheet check kar lein.
