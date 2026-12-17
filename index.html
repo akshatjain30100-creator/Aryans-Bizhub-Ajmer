@@ -383,7 +383,6 @@
 
         <!-- Dynamic Initiatives Grid (Loaded from Google Sheets via Apps Script) -->
         <div id="initiatives-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Loading State -->
             <div class="col-span-full text-center py-12 text-zinc-400">
                 <i class="fa-solid fa-spinner fa-spin text-2xl text-yellow-400 mb-3"></i>
                 <p class="text-sm">Loading initiatives &amp; startups...</p>
@@ -660,8 +659,46 @@
             { name: 'Mahendra Pratap', role: 'Networking Head', dept: 'Networking & Discipline', initials: 'MP', photo: 'assets/team/mahendra.jpg', gradient: 'from-amber-500 to-yellow-700', linkedin: 'https://linkedin.com' }
         ];
 
-        // Google Apps Script Web App URL for fetching Initiatives & Startups
-        const INITIATIVES_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyW9rX4ntRal4CdHm4Vkj3MG7vF7elYY6-PBx74a3OF-LvMd_IHYemqQzmZfFgm9lX2/exec';
+        const INITIATIVES_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyEzQvjJnJmkAwmZ5s4hf5rDyiWyCzV2nenqKdRyxIIUWDn3g5hPD2ECt-7Z5HA0KXK/exec';
+
+        const fallbackInitiativesData = [
+            {
+                badge: 'National Flagship',
+                icon: 'fa-solid fa-trophy',
+                title: 'National Entrepreneurship Challenge (NEC)',
+                description: "Representing Aryan College, Ajmer in E-Cell IIT Bombay's prestigious nationwide E-Cell championship. Executing multi-stage startup tasks, market research, and campus-wide entrepreneurial drives.",
+                footerLeft: 'In association with E-Cell IIT Bombay',
+                footerRight: 'Active Cohort 2026',
+                isAction: false
+            },
+            {
+                badge: 'Discovery Drive',
+                icon: 'fa-solid fa-magnifying-glass-chart',
+                title: 'Underrated Startup Hunt',
+                description: 'Our signature scouting initiative uncovering bootstrapped student side-hustles, D2C brands, and local grassroots innovators in Ajmer that deserve spotlight, mentorship, and seed visibility.',
+                footerLeft: '15+ Local Ventures Featured',
+                footerRight: 'Nominate a Startup →',
+                isAction: true
+            },
+            {
+                badge: 'Incubation',
+                icon: 'fa-solid fa-seedling',
+                title: 'Campus Startup Incubation & Mentorship',
+                description: 'Zero-to-one launchpad providing student founders with co-founder matchmaking, pitch deck clinics, legal/registration guidance, and 1-on-1 alumni & founder office hours.',
+                footerLeft: 'Idea to MVP in 8 Weeks',
+                footerRight: 'Apply for Mentorship →',
+                isAction: true
+            },
+            {
+                badge: 'Editorial & Insights',
+                icon: 'fa-solid fa-newspaper',
+                title: 'BizHub Weekly Blog Series',
+                description: 'Curated weekly deep-dives dissecting Indian startup case studies, brand turnarounds, funding trends, and student founder stories published on our official WordPress & digital hub.',
+                footerLeft: 'Published Every Sunday',
+                footerRight: 'BizHub Editorial Desk',
+                isAction: false
+            }
+        ];
 
         window.onload = function () {
             renderEventsGallery('All');
@@ -669,66 +706,262 @@
             loadInitiatives();
         };
 
-        /**
-         * Fetches initiatives from Google Sheets via Apps Script (doGet)
-         * and renders them into the #initiatives-grid container.
-         */
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeIconClass(iconVal) {
+            const cleaned = String(iconVal || '').trim();
+            return /^[a-zA-Z0-9\s\-_]+$/.test(cleaned) && cleaned.length > 0
+                ? cleaned
+                : 'fa-solid fa-rocket';
+        }
+
+        function parseBoolFlag(val) {
+            if (typeof val === 'boolean') return val;
+            const normalized = String(val ?? '').trim().toUpperCase();
+            return normalized === 'TRUE' || normalized === 'YES' || normalized === '1';
+        }
+
+        function normalizeInitiativeRow(raw) {
+            if (!raw || typeof raw !== 'object') return null;
+
+            const normalizedKeyMap = {};
+            Object.keys(raw).forEach((key) => {
+                normalizedKeyMap[key.toLowerCase().replace(/[^a-z0-9]/g, '')] = raw[key];
+            });
+
+            const getField = (candidates) => {
+                for (const cand of candidates) {
+                    if (Object.prototype.hasOwnProperty.call(normalizedKeyMap, cand)) {
+                        const val = normalizedKeyMap[cand];
+                        if (val !== undefined && val !== null && String(val).trim() !== '') {
+                            return String(val).trim();
+                        }
+                    }
+                }
+                return '';
+            };
+
+            const title = getField(['title', 'name', 'initiative', 'startupname', 'program']);
+            const description = getField(['description', 'desc', 'details', 'summary', 'about', 'pitch']);
+            if (!title && !description) return null;
+
+            const actionRaw = normalizedKeyMap['isaction'] ?? normalizedKeyMap['action'] ?? '';
+
+            return {
+                badge: getField(['badge', 'tag', 'category', 'label']) || 'Initiative',
+                icon: sanitizeIconClass(getField(['icon', 'iconclass', 'faicon'])),
+                title: title || 'Campus Initiative',
+                description: description || '',
+                footerLeft: getField(['footerleft', 'leftfooter', 'subtitle', 'partner', 'meta']) || '',
+                footerRight: getField(['footerright', 'rightfooter', 'cta', 'status', 'linktext']) || '',
+                isAction: parseBoolFlag(actionRaw)
+            };
+        }
+
+        function extractInitiativesArray(payload) {
+            if (Array.isArray(payload)) {
+                return payload;
+            }
+            if (!payload || typeof payload !== 'object') {
+                return [];
+            }
+
+            const candidateKeys = ['data', 'initiatives', 'rows', 'items', 'records', 'result', 'results'];
+            for (const key of candidateKeys) {
+                if (Array.isArray(payload[key])) {
+                    return payload[key];
+                }
+            }
+
+            if (Array.isArray(payload.values) && payload.values.length > 1) {
+                const headers = payload.values[0].map((h) => String(h || '').trim());
+                return payload.values.slice(1).map((rowArr) => {
+                    const obj = {};
+                    headers.forEach((h, idx) => {
+                        if (h) obj[h] = rowArr[idx];
+                    });
+                    return obj;
+                });
+            }
+
+            const singleNormalized = normalizeInitiativeRow(payload);
+            return singleNormalized ? [payload] : [];
+        }
+
+        function renderInitiativesCards(items, usingFallback = false, reasonMessage = '') {
+            const grid = document.getElementById('initiatives-grid');
+            if (!grid) return;
+
+            const cardsHtml = items.map((item, index) => {
+                const isEven = index % 2 === 0;
+                const badgeClass = isEven
+                    ? 'bg-yellow-400/15 text-yellow-300 border-yellow-400/35'
+                    : 'bg-white/10 text-white border-white/25';
+
+                const safeBadge = escapeHtml(item.badge);
+                const safeIcon = escapeHtml(sanitizeIconClass(item.icon));
+                const safeTitle = escapeHtml(item.title);
+                const safeDesc = escapeHtml(item.description);
+                const safeFooterLeft = escapeHtml(item.footerLeft);
+                const safeFooterRight = escapeHtml(item.footerRight);
+
+                const footerRightHtml = item.isAction
+                    ? `<button type="button" onclick="openModal('pitch-modal')" class="text-yellow-400 font-semibold hover:underline">${safeFooterRight || 'Apply Now →'}</button>`
+                    : `<span class="text-yellow-400 font-semibold">${safeFooterRight}</span>`;
+
+                return `
+                    <div class="glass rounded-3xl p-7 glass-card-hover border border-white/15 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold border ${badgeClass}">
+                                    ${safeBadge}
+                                </span>
+                                <i class="${safeIcon} text-yellow-400 text-xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-white mb-2">${safeTitle}</h3>
+                            <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+                                ${safeDesc}
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                            <span>${safeFooterLeft}</span>
+                            ${footerRightHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const noticeHtml = usingFallback
+                ? `
+                    <div class="col-span-full mb-1 px-4 py-3 rounded-2xl glass border border-yellow-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-zinc-300">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info text-yellow-400"></i>
+                            <span>${escapeHtml(reasonMessage || 'Showing featured initiatives while syncing with Google Sheets.')}</span>
+                        </div>
+                        <button type="button" onclick="loadInitiatives()" class="text-yellow-400 font-semibold hover:underline self-start sm:self-auto">
+                            Retry Live Sync
+                        </button>
+                    </div>
+                `
+                : '';
+
+            grid.innerHTML = noticeHtml + cardsHtml;
+        }
+
+        function fetchInitiativesViaJsonp(url, timeoutMs = 8000) {
+            return new Promise((resolve, reject) => {
+                const callbackName = 'bizhubInitiativesCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+                const script = document.createElement('script');
+                let settled = false;
+
+                const cleanup = () => {
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    try {
+                        delete window[callbackName];
+                    } catch (_) {
+                        window[callbackName] = undefined;
+                    }
+                };
+
+                const timer = setTimeout(() => {
+                    if (!settled) {
+                        settled = true;
+                        cleanup();
+                        reject(new Error('JSONP request timed out'));
+                    }
+                }, timeoutMs);
+
+                window[callbackName] = (data) => {
+                    if (!settled) {
+                        settled = true;
+                        clearTimeout(timer);
+                        cleanup();
+                        resolve(data);
+                    }
+                };
+
+                script.onerror = () => {
+                    if (!settled) {
+                        settled = true;
+                        clearTimeout(timer);
+                        cleanup();
+                        reject(new Error('JSONP script load failed'));
+                    }
+                };
+
+                const separator = url.includes('?') ? '&' : '?';
+                script.src = `${url}${separator}callback=${encodeURIComponent(callbackName)}&_t=${Date.now()}`;
+                document.body.appendChild(script);
+            });
+        }
+
+        async function fetchInitiativesData(url) {
+            const cacheBustedUrl = `${url}${url.includes('?') ? '&' : '?'}_t=${Date.now()}`;
+            try {
+                const response = await fetch(cacheBustedUrl, { cache: 'no-store' });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                const text = await response.text();
+                return JSON.parse(text);
+            } catch (fetchErr) {
+                return await fetchInitiativesViaJsonp(url);
+            }
+        }
+
         async function loadInitiatives() {
             const grid = document.getElementById('initiatives-grid');
             if (!grid) return;
 
-            try {
-                const response = await fetch(INITIATIVES_SCRIPT_URL);
-                if (!response.ok) throw new Error('Network response was not ok');
-                const initiatives = await response.json();
+            grid.innerHTML = `
+                <div class="col-span-full text-center py-12 text-zinc-400">
+                    <i class="fa-solid fa-spinner fa-spin text-2xl text-yellow-400 mb-3"></i>
+                    <p class="text-sm">Loading initiatives &amp; startups...</p>
+                </div>
+            `;
 
-                if (!Array.isArray(initiatives) || initiatives.length === 0) {
-                    grid.innerHTML = `<div class="col-span-full text-center py-8 text-zinc-400 text-sm">No initiatives found.</div>`;
+            if (!INITIATIVES_SCRIPT_URL || INITIATIVES_SCRIPT_URL.includes('YOUR_')) {
+                renderInitiativesCards(fallbackInitiativesData, true, 'Apps Script URL not configured yet. Showing featured initiatives.');
+                return;
+            }
+
+            try {
+                const payload = await fetchInitiativesData(INITIATIVES_SCRIPT_URL);
+
+                if (payload && typeof payload === 'object' && !Array.isArray(payload) && payload.error) {
+                    throw new Error(String(payload.error));
+                }
+
+                const rawList = extractInitiativesArray(payload);
+                if (!Array.isArray(rawList) || rawList.length === 0) {
+                    renderInitiativesCards(fallbackInitiativesData, true, 'Google Sheet returned no rows yet. Showing default initiatives.');
                     return;
                 }
 
-                grid.innerHTML = initiatives.map((item, index) => {
-                    const isEven = index % 2 === 0;
-                    const badgeClass = isEven
-                        ? 'bg-yellow-400/15 text-yellow-300 border-yellow-400/35'
-                        : 'bg-white/10 text-white border-white/25';
+                const normalizedList = rawList
+                    .map(normalizeInitiativeRow)
+                    .filter(Boolean);
 
-                    const iconClass = item.icon || 'fa-solid fa-rocket';
-                    const isAction = String(item.isAction).toUpperCase() === 'TRUE';
+                if (normalizedList.length === 0) {
+                    renderInitiativesCards(fallbackInitiativesData, true, 'Could not match sheet columns. Showing default initiatives.');
+                    return;
+                }
 
-                    const footerRightHtml = isAction
-                        ? `<button onclick="openModal('pitch-modal')" class="text-yellow-400 font-semibold hover:underline">${item.footerRight || 'Apply Now →'}</button>`
-                        : `<span class="text-yellow-400 font-semibold">${item.footerRight || ''}</span>`;
-
-                    return `
-                        <div class="glass rounded-3xl p-7 glass-card-hover border border-white/15 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between gap-2 mb-4">
-                                    <span class="px-3 py-1 rounded-full text-xs font-semibold border ${badgeClass}">
-                                        ${item.badge || 'Initiative'}
-                                    </span>
-                                    <i class="${iconClass} text-yellow-400 text-xl"></i>
-                                </div>
-                                <h3 class="font-display font-bold text-2xl text-white mb-2">${item.title || ''}</h3>
-                                <p class="text-sm text-zinc-300 leading-relaxed mb-4">
-                                    ${item.description || ''}
-                                </p>
-                            </div>
-                            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
-                                <span>${item.footerLeft || ''}</span>
-                                ${footerRightHtml}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
+                renderInitiativesCards(normalizedList, false);
             } catch (error) {
                 console.error('Error loading initiatives:', error);
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-8 text-zinc-400 text-sm">
-                        <i class="fa-solid fa-triangle-exclamation text-yellow-400 mb-2 text-lg block"></i>
-                        Could not load initiatives right now. Please try refreshing the page.
-                    </div>`;
+                renderInitiativesCards(
+                    fallbackInitiativesData,
+                    true,
+                    'Live sheet connection unavailable right now. Showing featured initiatives.'
+                );
             }
         }
 
