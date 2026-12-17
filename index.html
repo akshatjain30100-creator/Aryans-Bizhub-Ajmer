@@ -381,73 +381,12 @@
             </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="glass rounded-3xl p-7 glass-card-hover border border-white/15 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-4">
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-400/15 text-yellow-300 border border-yellow-400/35">National Flagship</span>
-                        <i class="fa-solid fa-trophy text-yellow-400 text-xl"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-2xl text-white mb-2">National Entrepreneurship Challenge (NEC)</h3>
-                    <p class="text-sm text-zinc-300 leading-relaxed mb-4">
-                        Representing Aryan College, Ajmer in <span class="text-white font-semibold">E-Cell IIT Bombay's</span> prestigious nationwide E-Cell championship. Executing multi-stage startup tasks, market research, and campus-wide entrepreneurial drives.
-                    </p>
-                </div>
-                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
-                    <span>In association with E-Cell IIT Bombay</span>
-                    <span class="text-yellow-400 font-semibold">Active Cohort 2026</span>
-                </div>
-            </div>
-
-            <div class="glass rounded-3xl p-7 glass-card-hover border border-white/15 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-4">
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/25">Discovery Drive</span>
-                        <i class="fa-solid fa-magnifying-glass-chart text-yellow-400 text-xl"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-2xl text-white mb-2">Underrated Startup Hunt</h3>
-                    <p class="text-sm text-zinc-300 leading-relaxed mb-4">
-                        Our signature scouting initiative uncovering bootstrapped student side-hustles, D2C brands, and local grassroots innovators in Ajmer that deserve spotlight, mentorship, and seed visibility.
-                    </p>
-                </div>
-                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
-                    <span>15+ Local Ventures Featured</span>
-                    <button onclick="openModal('pitch-modal')" class="text-yellow-400 font-semibold hover:underline">Nominate a Startup →</button>
-                </div>
-            </div>
-
-            <div class="glass rounded-3xl p-7 glass-card-hover border border-white/15 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-4">
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-400/15 text-yellow-300 border border-yellow-400/35">Incubation</span>
-                        <i class="fa-solid fa-seedling text-white text-xl"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-2xl text-white mb-2">Campus Startup Incubation &amp; Mentorship</h3>
-                    <p class="text-sm text-zinc-300 leading-relaxed mb-4">
-                        Zero-to-one launchpad providing student founders with co-founder matchmaking, pitch deck clinics, legal/registration guidance, and 1-on-1 alumni &amp; founder office hours.
-                    </p>
-                </div>
-                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
-                    <span>Idea to MVP in 8 Weeks</span>
-                    <button onclick="openModal('pitch-modal')" class="text-yellow-400 font-semibold hover:underline">Apply for Mentorship →</button>
-                </div>
-            </div>
-
-            <div class="glass rounded-3xl p-7 glass-card-hover border border-white/15 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-4">
-                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/25">Editorial &amp; Insights</span>
-                        <i class="fa-solid fa-newspaper text-yellow-400 text-xl"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-2xl text-white mb-2">BizHub Weekly Blog Series</h3>
-                    <p class="text-sm text-zinc-300 leading-relaxed mb-4">
-                        Curated weekly deep-dives dissecting Indian startup case studies, brand turnarounds, funding trends, and student founder stories published on our official WordPress &amp; digital hub.
-                    </p>
-                </div>
-                <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
-                    <span>Published Every Sunday</span>
-                    <span class="text-yellow-400 font-semibold">BizHub Editorial Desk</span>
-                </div>
+        <!-- Dynamic Initiatives Grid (Loaded from Google Sheets via Apps Script) -->
+        <div id="initiatives-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Loading State -->
+            <div class="col-span-full text-center py-12 text-zinc-400">
+                <i class="fa-solid fa-spinner fa-spin text-2xl text-yellow-400 mb-3"></i>
+                <p class="text-sm">Loading initiatives &amp; startups...</p>
             </div>
         </div>
     </section>
@@ -721,10 +660,77 @@
             { name: 'Mahendra Pratap', role: 'Networking Head', dept: 'Networking & Discipline', initials: 'MP', photo: 'assets/team/mahendra.jpg', gradient: 'from-amber-500 to-yellow-700', linkedin: 'https://linkedin.com' }
         ];
 
+        // Google Apps Script Web App URL for fetching Initiatives & Startups
+        const INITIATIVES_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyW9rX4ntRal4CdHm4Vkj3MG7vF7elYY6-PBx74a3OF-LvMd_IHYemqQzmZfFgm9lX2/exec';
+
         window.onload = function () {
             renderEventsGallery('All');
             renderCoreTeam('All');
+            loadInitiatives();
         };
+
+        /**
+         * Fetches initiatives from Google Sheets via Apps Script (doGet)
+         * and renders them into the #initiatives-grid container.
+         */
+        async function loadInitiatives() {
+            const grid = document.getElementById('initiatives-grid');
+            if (!grid) return;
+
+            try {
+                const response = await fetch(INITIATIVES_SCRIPT_URL);
+                if (!response.ok) throw new Error('Network response was not ok');
+                const initiatives = await response.json();
+
+                if (!Array.isArray(initiatives) || initiatives.length === 0) {
+                    grid.innerHTML = `<div class="col-span-full text-center py-8 text-zinc-400 text-sm">No initiatives found.</div>`;
+                    return;
+                }
+
+                grid.innerHTML = initiatives.map((item, index) => {
+                    const isEven = index % 2 === 0;
+                    const badgeClass = isEven
+                        ? 'bg-yellow-400/15 text-yellow-300 border-yellow-400/35'
+                        : 'bg-white/10 text-white border-white/25';
+
+                    const iconClass = item.icon || 'fa-solid fa-rocket';
+                    const isAction = String(item.isAction).toUpperCase() === 'TRUE';
+
+                    const footerRightHtml = isAction
+                        ? `<button onclick="openModal('pitch-modal')" class="text-yellow-400 font-semibold hover:underline">${item.footerRight || 'Apply Now →'}</button>`
+                        : `<span class="text-yellow-400 font-semibold">${item.footerRight || ''}</span>`;
+
+                    return `
+                        <div class="glass rounded-3xl p-7 glass-card-hover border border-white/15 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-4">
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold border ${badgeClass}">
+                                        ${item.badge || 'Initiative'}
+                                    </span>
+                                    <i class="${iconClass} text-yellow-400 text-xl"></i>
+                                </div>
+                                <h3 class="font-display font-bold text-2xl text-white mb-2">${item.title || ''}</h3>
+                                <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+                                    ${item.description || ''}
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                                <span>${item.footerLeft || ''}</span>
+                                ${footerRightHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                console.error('Error loading initiatives:', error);
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-8 text-zinc-400 text-sm">
+                        <i class="fa-solid fa-triangle-exclamation text-yellow-400 mb-2 text-lg block"></i>
+                        Could not load initiatives right now. Please try refreshing the page.
+                    </div>`;
+            }
+        }
 
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
@@ -891,7 +897,7 @@
             renderCoreTeam(dept);
         }
 
-        const PITCH_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoxZx1xQSv1VCvzGuMN14Ij5v560fqf2vvBUuj56qxGtiEgaAmDHH_0t5NUHghhDTyiw/exec';
+        const PITCH_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxlyyStrLNwHjf9VRx5KTmXX5RKUpYuAVdAShUvvpcZLm13VOGiPaKrABC78N1WWKY0/exec';
 
         async function submitPitchForm(e) {
             e.preventDefault();
@@ -997,6 +1003,3 @@
     </script>
 </body>
 </html>
-```[cite: 1]
-
-Is code ko apne `index.html` mein replace karke push/upload kar dein, aur ek test pitch submit karke apni Google Sheet check kar lein.
