@@ -521,4 +521,614 @@
             </button>
         </div>
 
-        <!-- Dynamic Initiatives Grid (Loaded
+        <!-- Dynamic Initiatives Grid (Loaded from Google Sheets via Apps Script) -->
+        <div id="initiatives-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="col-span-full text-center py-12 text-black">
+                <i class="fa-solid fa-spinner fa-spin text-xl text-black mb-3"></i>
+                <p class="font-mono text-xs uppercase tracking-widest">Syncing initiatives...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t-2 border-black bg-black text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="w-9 h-9 rounded-lg bg-yellow-400 p-1 border border-yellow-400 flex items-center justify-center shrink-0 overflow-hidden">
+                    <img src="216d4ad4-b409-4a6e-9fa1-a888b780223a.png" alt="Aryan's BizHub Logo" class="w-full h-full object-contain">
+                </div>
+                <img src="Aryannewlogo1-1.png" alt="Aryan College Logo" class="w-9 h-9 rounded-full bg-white p-0.5 object-contain shrink-0">
+                <div>
+                    <div class="font-display font-bold text-sm text-white">
+                        Aryan's <span class="text-yellow-400">BizHub</span>
+                    </div>
+                    <div class="font-mono text-[10px] text-white/70 uppercase tracking-wider mt-0.5">E-Cell &bull; Aryan College, Ajmer</div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="https://www.instagram.com/aryansbizhub?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full text-xs font-bold text-black bg-yellow-400 hover:bg-white transition flex items-center gap-2">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="mailto:bizhubaryan@gmail.com" class="px-4 py-2 rounded-full text-xs font-semibold text-white border border-yellow-400 hover:bg-yellow-400 hover:text-black transition flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-xs text-yellow-400"></i>
+                    <span>bizhubaryan@gmail.com</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- ==================== INTERACTIVE MODALS & PORTALS =================== -->
+    <!-- ===================================================================== -->
+
+    <!-- EVENT PHOTO LIGHTBOX MODAL -->
+    <div id="event-lightbox-modal" onclick="if(event.target === this) closeModal('event-lightbox-modal')" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="glass-strong rounded-3xl max-w-3xl w-full overflow-hidden border-2 border-black relative shadow-2xl">
+            <button onclick="closeModal('event-lightbox-modal')" aria-label="Close Preview" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black text-yellow-400 hover:bg-yellow-400 hover:text-black flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="bg-black flex items-center justify-center max-h-[65vh] overflow-hidden">
+                <img id="lightbox-img" src="" alt="Event Highlight" class="w-full h-full max-h-[65vh] object-contain">
+            </div>
+            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t-2 border-black bg-white text-black">
+                <div>
+                    <span id="lightbox-badge" class="inline-block font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-yellow-400 text-black border border-black mb-2"></span>
+                    <h3 id="lightbox-title" class="font-display font-bold text-xl text-black"></h3>
+                    <p id="lightbox-desc" class="text-xs sm:text-sm text-black/80 mt-1"></p>
+                </div>
+                <div class="font-mono text-[11px] font-bold text-black shrink-0 uppercase tracking-wider">
+                    <i class="fa-regular fa-calendar mr-1.5"></i>
+                    <span id="lightbox-date"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: MEMBER ONBOARDING & RECRUITMENT PORTAL -->
+    <div id="recruitment-modal" onclick="if(event.target === this) closeModal('recruitment-modal')" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="glass-strong rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-black relative max-h-[92vh] overflow-y-auto shadow-2xl text-black">
+            <button onclick="closeModal('recruitment-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-black text-yellow-400 hover:bg-yellow-400 hover:text-black flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+
+            <div id="join" class="space-y-4">
+                <div class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] bg-yellow-400 text-black px-2 py-0.5 rounded inline-block">
+                    ONBOARDING // RECRUITMENT
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-2xl text-black tracking-tight">Join Aryan's BizHub</h3>
+                    <p class="text-xs text-black/75 mt-1">
+                        Apply to join Aryan's BizHub at Aryan College, Ajmer. Or reach us at
+                        <a href="https://www.instagram.com/aryans.bizhub/" target="_blank" rel="noopener noreferrer" class="font-bold underline">@aryans.bizhub</a> &bull;
+                        <a href="mailto:bizhubaryan@gmail.com" class="font-bold underline">bizhubaryan@gmail.com</a>
+                    </p>
+                </div>
+
+                <form id="join-club-form" onsubmit="submitJoinClubForm(event)" class="space-y-3.5 pt-2">
+                    <div>
+                        <label for="join-full-name" class="block text-xs font-bold text-black mb-1.5">Full Name *</label>
+                        <input type="text" id="join-full-name" name="fullName" required placeholder="Your Full Name" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-black text-sm text-black placeholder-black/40 focus:outline-none focus:bg-yellow-50 transition">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="join-email" class="block text-xs font-bold text-black mb-1.5">Email *</label>
+                            <input type="email" id="join-email" name="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-black text-sm text-black placeholder-black/40 focus:outline-none focus:bg-yellow-50 transition">
+                        </div>
+                        <div>
+                            <label for="join-phone" class="block text-xs font-bold text-black mb-1.5">Phone / WhatsApp *</label>
+                            <input type="tel" id="join-phone" name="phone" required placeholder="+91 98XXX XXXXX" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-black text-sm text-black placeholder-black/40 focus:outline-none focus:bg-yellow-50 transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="join-course" class="block text-xs font-bold text-black mb-1.5">Course &amp; Semester *</label>
+                            <input type="text" id="join-course" name="course" required placeholder="e.g., BBA 3rd Sem" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-black text-sm text-black placeholder-black/40 focus:outline-none focus:bg-yellow-50 transition">
+                        </div>
+                        <div>
+                            <label for="join-department" class="block text-xs font-bold text-black mb-1.5">Preferred Department *</label>
+                            <select id="join-department" name="department" required class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-black text-sm text-black focus:outline-none focus:bg-yellow-50 transition">
+                                <option value="" disabled selected>Select department</option>
+                                <option value="HR Department">HR Department</option>
+                                <option value="IT & Tech">IT &amp; Tech</option>
+                                <option value="R&D / PR & Content">R&amp;D / PR &amp; Content</option>
+                                <option value="Operations & Events">Operations &amp; Events</option>
+                                <option value="Multimedia & Design">Multimedia &amp; Design</option>
+                                <option value="MUN & Debate">MUN &amp; Debate</option>
+                                <option value="Networking & Sponsorship">Networking &amp; Sponsorship</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="join-reason" class="block text-xs font-bold text-black mb-1.5">Why Join BizHub *</label>
+                        <textarea id="join-reason" name="reason" rows="3" required placeholder="Tell us what excites you about entrepreneurship and how you'd like to contribute..." class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-black text-sm text-black placeholder-black/40 focus:outline-none focus:bg-yellow-50 transition"></textarea>
+                    </div>
+
+                    <button type="submit" id="join-submit-btn" class="w-full py-3 rounded-full font-bold text-sm btn-yellow-solid flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed mt-2">
+                        <span id="join-submit-label">Submit Application</span>
+                        <i id="join-submit-icon" class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: STARTUP IDEA PITCH MODAL -->
+    <div id="pitch-modal" onclick="if(event.target === this) closeModal('pitch-modal')" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="glass-strong rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-black relative max-h-[90vh] overflow-y-auto shadow-2xl text-black">
+            <button onclick="closeModal('pitch-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-black text-yellow-400 hover:bg-yellow-400 hover:text-black flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] bg-yellow-400 text-black px-2 py-0.5 rounded inline-block">DESK // INCUBATION</span>
+            <h3 class="font-display font-bold text-2xl text-black tracking-tight mt-2 mb-1">Pitch Your Startup Idea</h3>
+            <p class="text-xs text-black/75 mb-5">Submit your venture for Underrated Startup Hunt or 1-on-1 BizHub Mentorship.</p>
+
+            <form id="pitch-idea-form" onsubmit="submitPitchForm(event)" class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-black mb-1.5">Founder Name *</label>
+                        <input type="text" name="founderName" required placeholder="Lead Founder" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-black text-sm text-black placeholder-black/40 focus:outline-none focus:bg-yellow-50 transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-black mb-1.5">Startup / Project Name *</label>
+                        <input type="text" name="startupName" required placeholder="e.g., CampusKart" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-black text-sm text-black placeholder-black/40 focus:outline-none focus:bg-yellow-50 transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-black mb-1.5">Current Stage</label>
+                    <select name="stage" class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-black text-sm text-black focus:outline-none focus:bg-yellow-50 transition">
+                        <option value="Ideation Stage">Ideation Stage</option>
+                        <option value="Prototype / MVP Built">Prototype / MVP Built</option>
+                        <option value="Early Revenue / Live Users">Early Revenue / Live Users</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-black mb-1.5">Elevator Pitch (Problem &amp; Solution) *</label>
+                    <textarea name="pitch" rows="3" required placeholder="Describe what problem you solve and who your customers are..." class="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-black text-sm text-black placeholder-black/40 focus:outline-none focus:bg-yellow-50 transition"></textarea>
+                </div>
+                <button type="submit" id="pitch-submit-btn" class="w-full py-3 rounded-full font-bold text-sm btn-yellow-solid flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed mt-2">
+                    <span id="pitch-submit-label">Submit Pitch to Incubation Board</span>
+                    <i id="pitch-submit-icon" class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC =================== -->
+    <!-- ===================================================================== -->
+    <script>
+        const eventPhotosData = [
+            { id: 'evt-photo-1', title: 'Startup Pitch Arena & Orientation', category: 'Competitions', tag: 'Pitch Battle', date: 'Aryan College, Ajmer', photo: 'assets/events/event1.jpg', desc: 'Student founders pitching scalable startup ideas in front of faculty mentors and the BizHub panel.' },
+            { id: 'evt-photo-2', title: 'AI & Smart Innovation Seminar', category: 'Workshops', tag: 'Tech & Startup Session', date: 'Seminar Hall, Aryan College', photo: 'assets/events/event2.jpg', desc: 'Interactive presentation exploring AI-powered business opportunities and campus product innovation.' },
+            { id: 'evt-photo-3', title: 'BizHub Pinning Ceremony & Leadership Meet', category: 'Flagship', tag: 'Core Leadership', date: 'Aryan College Campus', photo: 'assets/events/event3.jpg', desc: 'Official induction and pinning ceremony honoring the Board of Directors and department heads.' },
+            { id: 'evt-photo-4', title: 'The Great Campus Simple Debate & GD', category: 'Competitions', tag: 'Simple Debate & GD', date: 'BizHub Arena', photo: 'assets/events/event4.jpg', desc: 'High-energy simple debate and group discussion on entrepreneurship, economy, and startup ecosystems.' },
+            { id: 'evt-photo-5', title: 'E-Cell IIT Bombay NEC Campus Drive', category: 'Flagship', tag: 'National Challenge', date: 'NEC 2026 Track', photo: 'assets/events/event5.jpg', desc: 'Team Aryan’s BizHub executing tasks and campus entrepreneurship drives for IIT Bombay NEC.' },
+            { id: 'evt-photo-6', title: 'Zero-to-One MVP & Branding Workshop', category: 'Workshops', tag: 'Hands-on Workshop', date: 'Innovation Lab', photo: 'assets/events/event6.jpg', desc: 'Practical workshop covering digital branding, web presence, and validating early-stage business models.' },
+            { id: 'evt-photo-7', title: 'AIPPM & Policy Simulation Forum', category: 'Competitions', tag: 'Public Speaking', date: 'Aryan College Auditorium', photo: 'assets/events/event7.jpg', desc: 'Students debating economic policies, welfare models, and youth leadership on a parliamentary stage.' },
+            { id: 'evt-photo-8', title: 'Underrated Startup Hunt & Awards', category: 'Flagship', tag: 'Startup Showcase', date: 'Ajmer Startup Spotlight', photo: 'assets/events/event8.jpg', desc: 'Recognizing and felicitating promising student-led ventures and bootstrapped innovators.' }
+        ];
+
+        const coreTeamData = [
+            { name: 'Vanshika Khandelwal', role: 'Chief Executive Officer (CEO)', dept: 'Leadership', initials: 'VK', photo: 'assets/team/vanshika.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Jitisha Golani', role: 'Vice President (VP)', dept: 'Leadership', initials: 'JG', photo: 'assets/team/jitisha.png', linkedin: 'https://linkedin.com' },
+            { name: 'Akshat Nahar Jain', role: 'HR Head & Weekly Blogs Lead', dept: 'HR', initials: 'AN', photo: 'assets/team/anj.jpg', linkedin: 'https://linkedin.com', externalUrl: 'https://akshatjain30100-creator.github.io/HR-Dept-Aryans-Bizhub/', externalLabel: 'HR Dept Site' },
+            { name: 'Varun Mangwani', role: 'IT & Tech Head', dept: 'IT', initials: 'VM', photo: 'assets/team/varun.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Kavya Sharma', role: 'R&D & PR Head', dept: 'R&D / PR', initials: 'KS', photo: 'assets/team/kavya.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Muskan Ganwani', role: 'Operations Head', dept: 'Operations', initials: 'MG', photo: 'assets/team/muskan.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Piyush Tolani', role: 'Multimedia Head', dept: 'Multimedia', initials: 'PT', photo: 'assets/team/piyush.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Iqra Bano', role: 'Communication Head', dept: 'MUN & Communication', initials: 'IB', photo: 'assets/team/iqra.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Anushka Singh', role: 'MUN Secretary', dept: 'MUN & Communication', initials: 'AS', photo: 'assets/team/anushka.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Krishang Dagdi', role: 'Discipline Head', dept: 'Networking & Discipline', initials: 'KD', photo: 'assets/team/krishang.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Mahendra Pratap', role: 'Networking Head', dept: 'Networking & Discipline', initials: 'MP', photo: 'assets/team/mahendra.jpg', linkedin: 'https://linkedin.com' }
+        ];
+
+        const INITIATIVES_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyEzQvjJnJmkAwmZ5s4hf5rDyiWyCzV2nenqKdRyxIIUWDn3g5hPD2ECt-7Z5HA0KXK/exec';
+
+        const fallbackInitiativesData = [
+            { badge: 'National Flagship', icon: 'fa-solid fa-trophy', title: 'National Entrepreneurship Challenge (NEC)', description: "Representing Aryan College, Ajmer in E-Cell IIT Bombay's prestigious nationwide E-Cell championship. Executing multi-stage startup tasks, market research, and campus-wide entrepreneurial drives.", footerLeft: 'In association with E-Cell IIT Bombay', footerRight: 'Active Cohort 2026', isAction: false },
+            { badge: 'Discovery Drive', icon: 'fa-solid fa-magnifying-glass-chart', title: 'Underrated Startup Hunt', description: 'Our signature scouting initiative uncovering bootstrapped student side-hustles, D2C brands, and local grassroots innovators in Ajmer that deserve spotlight, mentorship, and seed visibility.', footerLeft: '15+ Local Ventures Featured', footerRight: 'Nominate a Startup →', isAction: true },
+            { badge: 'Incubation', icon: 'fa-solid fa-seedling', title: 'Campus Startup Incubation & Mentorship', description: 'Zero-to-one launchpad providing student founders with co-founder matchmaking, pitch deck clinics, legal/registration guidance, and 1-on-1 alumni & founder office hours.', footerLeft: 'Idea to MVP in 8 Weeks', footerRight: 'Apply for Mentorship →', isAction: true },
+            { badge: 'Editorial & Insights', icon: 'fa-solid fa-newspaper', title: 'BizHub Weekly Blog Series', description: 'Curated weekly deep-dives dissecting Indian startup case studies, brand turnarounds, funding trends, and student founder stories published on our official WordPress & digital hub.', footerLeft: 'Published Every Sunday', footerRight: 'BizHub Editorial Desk', isAction: false }
+        ];
+
+        let revealObserver = null;
+
+        function initScrollAnimations() {
+            if (revealObserver) revealObserver.disconnect();
+
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+            document.querySelectorAll('.reveal-item:not(.is-visible)').forEach((el) => {
+                revealObserver.observe(el);
+            });
+        }
+
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter-val');
+            const counterObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    const target = Number(el.dataset.target || 0);
+                    const suffix = el.dataset.suffix || '';
+                    const duration = 1100;
+                    const start = performance.now();
+
+                    const step = (now) => {
+                        const progress = Math.min((now - start) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        el.textContent = Math.round(target * eased) + suffix;
+                        if (progress < 1) requestAnimationFrame(step);
+                    };
+
+                    requestAnimationFrame(step);
+                    counterObserver.unobserve(el);
+                });
+            }, { threshold: 0.4 });
+
+            counters.forEach((c) => counterObserver.observe(c));
+        }
+
+        window.onload = function () {
+            renderEventsGallery('All');
+            renderCoreTeam('All');
+            loadInitiatives();
+            initScrollAnimations();
+            animateCounters();
+        };
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeIconClass(iconVal) {
+            const cleaned = String(iconVal || '').trim();
+            return /^[a-zA-Z0-9\s\-_]+$/.test(cleaned) && cleaned.length > 0 ? cleaned : 'fa-solid fa-rocket';
+        }
+
+        function parseBoolFlag(val) {
+            if (typeof val === 'boolean') return val;
+            const normalized = String(val ?? '').trim().toUpperCase();
+            return normalized === 'TRUE' || normalized === 'YES' || normalized === '1';
+        }
+
+        function normalizeInitiativeRow(raw) {
+            if (!raw || typeof raw !== 'object') return null;
+            const normalizedKeyMap = {};
+            Object.keys(raw).forEach((key) => {
+                normalizedKeyMap[key.toLowerCase().replace(/[^a-z0-9]/g, '')] = raw[key];
+            });
+            const getField = (candidates) => {
+                for (const cand of candidates) {
+                    if (Object.prototype.hasOwnProperty.call(normalizedKeyMap, cand)) {
+                        const val = normalizedKeyMap[cand];
+                        if (val !== undefined && val !== null && String(val).trim() !== '') return String(val).trim();
+                    }
+                }
+                return '';
+            };
+            const title = getField(['title', 'name', 'initiative', 'startupname', 'program']);
+            const description = getField(['description', 'desc', 'details', 'summary', 'about', 'pitch']);
+            if (!title && !description) return null;
+            return {
+                badge: getField(['badge', 'tag', 'category', 'label']) || 'Initiative',
+                icon: sanitizeIconClass(getField(['icon', 'iconclass', 'faicon'])),
+                title: title || 'Campus Initiative',
+                description: description || '',
+                footerLeft: getField(['footerleft', 'leftfooter', 'subtitle', 'partner', 'meta']) || '',
+                footerRight: getField(['footerright', 'rightfooter', 'cta', 'status', 'linktext']) || '',
+                isAction: parseBoolFlag(normalizedKeyMap['isaction'] ?? normalizedKeyMap['action'] ?? '')
+            };
+        }
+
+        function extractInitiativesArray(payload) {
+            if (Array.isArray(payload)) return payload;
+            if (!payload || typeof payload !== 'object') return [];
+            for (const key of ['data', 'initiatives', 'rows', 'items', 'records', 'result', 'results']) {
+                if (Array.isArray(payload[key])) return payload[key];
+            }
+            if (Array.isArray(payload.values) && payload.values.length > 1) {
+                const headers = payload.values[0].map((h) => String(h || '').trim());
+                return payload.values.slice(1).map((rowArr) => {
+                    const obj = {};
+                    headers.forEach((h, idx) => { if (h) obj[h] = rowArr[idx]; });
+                    return obj;
+                });
+            }
+            return normalizeInitiativeRow(payload) ? [payload] : [];
+        }
+
+        function renderInitiativesCards(items, usingFallback = false, reasonMessage = '') {
+            const grid = document.getElementById('initiatives-grid');
+            if (!grid) return;
+
+            const cardsHtml = items.map((item, index) => {
+                const isEven = index % 2 === 0;
+                const badgeClass = isEven ? 'bg-yellow-400 text-black border-black' : 'bg-black text-yellow-400 border-black';
+                const footerRightHtml = item.isAction
+                    ? `<button type="button" onclick="openModal('pitch-modal')" class="text-black font-bold underline decoration-2 underline-offset-4 hover:bg-yellow-400 px-1.5 py-0.5 rounded">${escapeHtml(item.footerRight || 'Apply Now →')}</button>`
+                    : `<span class="text-black font-bold">${escapeHtml(item.footerRight)}</span>`;
+
+                return `
+                    <div class="glass rounded-3xl p-8 glass-card-hover flex flex-col justify-between reveal-item" style="--reveal-delay: ${index * 80}ms;">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-6">
+                                <span class="font-mono uppercase tracking-wider px-3 py-1 rounded-full text-[10px] font-bold border ${badgeClass}">${escapeHtml(item.badge)}</span>
+                                <i class="${escapeHtml(sanitizeIconClass(item.icon))} text-black text-lg"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-black tracking-tight mb-3">${escapeHtml(item.title)}</h3>
+                            <p class="text-sm text-black/80 leading-relaxed mb-6">${escapeHtml(item.description)}</p>
+                        </div>
+                        <div class="pt-5 border-t border-black/20 flex items-center justify-between text-xs text-black/70">
+                            <span>${escapeHtml(item.footerLeft)}</span>
+                            ${footerRightHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const noticeHtml = usingFallback
+                ? `<div class="col-span-full mb-1 px-4 py-3 rounded-2xl bg-yellow-400 border-2 border-black flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-medium text-black">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-circle-info"></i><span>${escapeHtml(reasonMessage || 'Showing featured initiatives while syncing with Google Sheets.')}</span></div>
+                    <button type="button" onclick="loadInitiatives()" class="font-bold underline self-start sm:self-auto">Retry Live Sync</button>
+                   </div>`
+                : '';
+
+            grid.innerHTML = noticeHtml + cardsHtml;
+            initScrollAnimations();
+        }
+
+        function fetchInitiativesViaJsonp(url, timeoutMs = 8000) {
+            return new Promise((resolve, reject) => {
+                const callbackName = 'bizhubInitiativesCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+                const script = document.createElement('script');
+                let settled = false;
+                const cleanup = () => {
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                    try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+                };
+                const timer = setTimeout(() => { if (!settled) { settled = true; cleanup(); reject(new Error('JSONP timeout')); } }, timeoutMs);
+                window[callbackName] = (data) => { if (!settled) { settled = true; clearTimeout(timer); cleanup(); resolve(data); } };
+                script.onerror = () => { if (!settled) { settled = true; clearTimeout(timer); cleanup(); reject(new Error('JSONP error')); } };
+                script.src = `${url}${url.includes('?') ? '&' : '?'}callback=${encodeURIComponent(callbackName)}&_t=${Date.now()}`;
+                document.body.appendChild(script);
+            });
+        }
+
+        async function fetchInitiativesData(url) {
+            try {
+                const response = await fetch(`${url}${url.includes('?') ? '&' : '?'}_t=${Date.now()}`, { cache: 'no-store' });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return JSON.parse(await response.text());
+            } catch (_) {
+                return await fetchInitiativesViaJsonp(url);
+            }
+        }
+
+        async function loadInitiatives() {
+            const grid = document.getElementById('initiatives-grid');
+            if (!grid) return;
+            grid.innerHTML = `<div class="col-span-full text-center py-12 text-black"><i class="fa-solid fa-spinner fa-spin text-xl text-black mb-3"></i><p class="font-mono text-xs uppercase tracking-widest">Syncing initiatives...</p></div>`;
+            try {
+                const payload = await fetchInitiativesData(INITIATIVES_SCRIPT_URL);
+                if (payload && typeof payload === 'object' && !Array.isArray(payload) && payload.error) throw new Error(String(payload.error));
+                const normalizedList = extractInitiativesArray(payload).map(normalizeInitiativeRow).filter(Boolean);
+                if (!normalizedList.length) {
+                    renderInitiativesCards(fallbackInitiativesData, true, 'Google Sheet returned no rows yet. Showing default initiatives.');
+                    return;
+                }
+                renderInitiativesCards(normalizedList, false);
+            } catch (error) {
+                console.error('Error loading initiatives:', error);
+                renderInitiativesCards(fallbackInitiativesData, true, 'Live sheet connection unavailable right now. Showing featured initiatives.');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success' ? 'bg-black text-white border-yellow-400' : 'bg-yellow-400 text-black border-black';
+            const iconClass = type === 'success' ? 'fa-circle-check text-yellow-400' : 'fa-circle-info text-black';
+            toast.className = `pointer-events-auto border-2 ${bgClass} rounded-2xl p-4 shadow-2xl flex items-start gap-3 text-xs transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass} text-sm mt-0.5"></i><div class="flex-1 leading-relaxed">${message}</div>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(10px)'; setTimeout(() => toast.remove(), 300); }, 3800);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+            document.getElementById('mobile-menu-icon').classList.toggle('fa-bars');
+            document.getElementById('mobile-menu-icon').classList.toggle('fa-xmark');
+        }
+
+        function renderEventsGallery(category = 'All') {
+            const grid = document.getElementById('events-photo-grid');
+            const items = category === 'All' ? eventPhotosData : eventPhotosData.filter(item => item.category === category);
+
+            grid.innerHTML = items.map((ev, idx) => `
+                <div onclick="openEventLightbox('${ev.id}')" class="group relative aspect-[3/4] sm:h-64 sm:aspect-auto rounded-2xl overflow-hidden border-2 border-black hover:shadow-[0_12px_0_#facc15] bg-black cursor-pointer transition-all duration-300 hover:-translate-y-1.5 reveal-item" style="--reveal-delay: ${idx * 65}ms;">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-white/50 p-4 text-center">
+                        <i class="fa-regular fa-image text-2xl mb-2 text-yellow-400"></i>
+                        <span class="font-mono text-[10px]">${ev.photo}</span>
+                    </div>
+                    <img src="${ev.photo}" alt="${ev.title}" loading="lazy" onerror="this.classList.add('hidden')" class="absolute inset-0 w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500">
+                    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black via-black/85 to-transparent"></div>
+                    <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-yellow-400 text-black border border-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-solid fa-expand text-[10px]"></i>
+                    </div>
+                    <div class="absolute bottom-0 inset-x-0 p-4">
+                        <span class="inline-block font-mono uppercase tracking-wider px-2 py-0.5 rounded-full text-[9px] font-bold bg-yellow-400 text-black mb-2">${ev.tag}</span>
+                        <h3 class="font-display font-bold text-sm text-white leading-snug line-clamp-1">${ev.title}</h3>
+                        <p class="font-mono text-[10px] text-white/80 mt-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-yellow-400 text-[9px]"></i>
+                            <span>${ev.date}</span>
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+
+            initScrollAnimations();
+        }
+
+        function filterEventsGallery(category) {
+            document.querySelectorAll('.event-gallery-tab').forEach(tab => {
+                tab.className = tab.dataset.cat === category
+                    ? 'event-gallery-tab pb-3.5 text-xs sm:text-sm font-bold text-black border-b-4 border-yellow-400 flex items-center gap-2 transition'
+                    : 'event-gallery-tab pb-3.5 text-xs sm:text-sm font-medium text-black/60 hover:text-black border-b-4 border-transparent flex items-center gap-2 transition';
+            });
+            renderEventsGallery(category);
+        }
+
+        function openEventLightbox(id) {
+            const ev = eventPhotosData.find(item => item.id === id);
+            if (!ev) return;
+            document.getElementById('lightbox-img').src = ev.photo;
+            document.getElementById('lightbox-img').alt = ev.title;
+            document.getElementById('lightbox-badge').textContent = ev.tag;
+            document.getElementById('lightbox-title').textContent = ev.title;
+            document.getElementById('lightbox-desc').textContent = ev.desc;
+            document.getElementById('lightbox-date').textContent = ev.date;
+            openModal('event-lightbox-modal');
+        }
+
+        function renderCoreTeam(dept) {
+            const grid = document.getElementById('core-team-grid');
+            const list = dept === 'All' ? coreTeamData : coreTeamData.filter(m => m.dept === dept);
+
+            grid.innerHTML = list.map((m, idx) => `
+                <div class="member-card relative overflow-hidden glass rounded-3xl p-5 glass-card-hover flex flex-col justify-between text-center reveal-item" style="--reveal-delay: ${idx * 65}ms;">
+                    <div>
+                        <div class="member-avatar-wrap">
+                            <div class="member-avatar-inner">
+                                <span class="font-display font-bold text-2xl text-yellow-400 tracking-wider">${m.initials}</span>
+                                <img
+                                    src="${m.photo}"
+                                    alt="${m.name}"
+                                    loading="lazy"
+                                    onerror="this.classList.add('hidden')"
+                                    class="member-avatar-img"
+                                >
+                            </div>
+                        </div>
+
+                        <span class="inline-block font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full text-[9px] font-bold bg-yellow-400 text-black border border-black mb-2">
+                            ${m.dept}
+                        </span>
+
+                        <h3 class="font-display font-bold text-lg text-black leading-snug tracking-tight">${m.name}</h3>
+                        <p class="text-xs text-black/75 mt-1">${m.role}</p>
+                    </div>
+
+                    <div class="pt-4 mt-4 border-t border-black/15 flex items-center justify-center gap-2">
+                        ${m.externalUrl ? `
+                            <a href="${m.externalUrl}" target="_blank" rel="noopener noreferrer" aria-label="${m.externalLabel}" class="px-3 h-8 rounded-full bg-yellow-400 text-black border border-black hover:bg-black hover:text-yellow-400 flex items-center gap-1.5 text-[11px] font-bold transition">
+                                <span>${m.externalLabel}</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                            </a>
+                        ` : ''}
+                        <a href="${m.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="${m.name} LinkedIn" class="w-8 h-8 rounded-full bg-black text-white hover:bg-yellow-400 hover:text-black border border-black flex items-center justify-center transition">
+                            <i class="fa-brands fa-linkedin-in text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            initScrollAnimations();
+        }
+
+        function filterTeam(dept) {
+            document.querySelectorAll('.team-tab').forEach(tab => {
+                tab.className = tab.dataset.dept === dept
+                    ? 'team-tab whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold bg-yellow-400 text-black border border-black transition'
+                    : 'team-tab whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold bg-black text-white border border-black hover:bg-yellow-400 hover:text-black transition';
+            });
+            renderCoreTeam(dept);
+        }
+
+        const PITCH_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxlyyStrLNwHjf9VRx5KTmXX5RKUpYuAVdAShUvvpcZLm13VOGiPaKrABC78N1WWKY0/exec';
+
+        async function submitPitchForm(e) {
+            e.preventDefault();
+            const form = e.target;
+            const submitBtn = document.getElementById('pitch-submit-btn');
+            const submitLabel = document.getElementById('pitch-submit-label');
+            const submitIcon = document.getElementById('pitch-submit-icon');
+            const founderName = form.founderName.value.trim();
+            const startupName = form.startupName.value.trim();
+            const stage = form.stage.value.trim();
+            const pitch = form.pitch.value.trim();
+            if (!founderName || !startupName || !stage || !pitch) { showToast('Please fill out all required pitch fields.', 'info'); return; }
+            submitBtn.disabled = true; submitLabel.textContent = 'Submitting Pitch...'; submitIcon.className = 'fa-solid fa-spinner fa-spin';
+            try {
+                await fetch(PITCH_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ founderName, startupName, stage, pitch, timestamp: new Date().toISOString() }) });
+                form.reset(); closeModal('pitch-modal');
+                showToast(`Pitch received for <strong>${startupName}</strong>! Our Incubation Board will review it shortly.`);
+            } catch (_) {
+                showToast('Could not submit your pitch right now. Please try again.', 'info');
+            } finally {
+                submitBtn.disabled = false; submitLabel.textContent = 'Submit Pitch to Incubation Board'; submitIcon.className = 'fa-solid fa-paper-plane';
+            }
+        }
+
+        const JOIN_CLUB_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwU9XumwBnuhkgLn21MvidLMJSJIOM6WD2PGMO-6C_Fvwzon6_UVhVUIrMkWkNrUxC0/exec';
+
+        async function submitJoinClubForm(e) {
+            e.preventDefault();
+            const form = e.target;
+            const submitBtn = document.getElementById('join-submit-btn');
+            const submitLabel = document.getElementById('join-submit-label');
+            const submitIcon = document.getElementById('join-submit-icon');
+            const fullName = form.fullName.value.trim();
+            const email = form.email.value.trim();
+            const phone = form.phone.value.trim();
+            const course = form.course.value.trim();
+            const department = form.department.value.trim();
+            const reason = form.reason.value.trim();
+            if (!fullName || !email || !phone || !course || !department || !reason) { showToast('Please fill out all required fields before submitting.', 'info'); return; }
+            submitBtn.disabled = true; submitLabel.textContent = 'Submitting...'; submitIcon.className = 'fa-solid fa-spinner fa-spin';
+            try {
+                await fetch(JOIN_CLUB_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ fullName, email, phone, course, department, reason, timestamp: new Date().toISOString() }) });
+                form.reset(); closeModal('recruitment-modal');
+                showToast(`Welcome, <strong>${fullName}</strong>! Your Join the Club application has been submitted.`);
+            } catch (_) {
+                showToast('Could not submit your application right now. Please try again.', 'info');
+            } finally {
+                submitBtn.disabled = false; submitLabel.textContent = 'Submit Application'; submitIcon.className = 'fa-solid fa-paper-plane';
+            }
+        }
+    </script>
+</body>
+</html>
