@@ -1018,7 +1018,7 @@
 
         // ==================== NOTIFICATIONS (GOOGLE SHEETS) ====================
         // APNA GOOGLE APPS SCRIPT WEB APP URL YAHAN PASTE KAREIN:
-        const NOTIFICATIONS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx7O-Uz5SN76Od2GDon1OQp4sZD8i5MSneJH6ugG7633L43q5VNvd3qKKWfYwghXQRWkw/exec';
+        const NOTIFICATIONS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxlJt0mBwuUPK7i_sB9njDwcOi_izy1axVlCDjlRRWA43P1J2AZbWuhC28pFCPYR4-2kw/exec';
 
         const fallbackNotificationsData = [
             {
@@ -1035,6 +1035,28 @@
             }
         ];
 
+        function normalizeNotificationRow(raw) {
+            if (!raw || typeof raw !== 'object') return null;
+            const map = {};
+            Object.keys(raw).forEach((k) => {
+                map[k.toLowerCase().replace(/[^a-z0-9]/g, '')] = raw[k];
+            });
+            const pick = (keys) => {
+                for (const k of keys) {
+                    if (map[k] !== undefined && map[k] !== null && String(map[k]).trim() !== '') {
+                        return String(map[k]).trim();
+                    }
+                }
+                return '';
+            };
+            const title = pick(['title', 'heading', 'subject', 'name']);
+            const message = pick(['message', 'msg', 'body', 'description', 'desc', 'text']);
+            const date = pick(['date', 'time', 'timestamp', 'label']);
+            const link = pick(['link', 'url', 'cta', 'href']);
+            if (!title && !message) return null;
+            return { title: title || 'Update', message, date, link };
+        }
+
         function renderNotificationsList(items, isFallback = false) {
             const listEl = document.getElementById('notifications-list');
             const badgeEl = document.getElementById('notif-badge');
@@ -1049,13 +1071,7 @@
                 return;
             }
 
-            const noticeHtml = isFallback
-                ? `<div class="px-3 py-2 rounded-xl bg-yellow-400/40 border border-black text-[11px] font-medium text-black mb-2">
-                     <i class="fa-solid fa-circle-info mr-1"></i> Showing default updates. Live sync ke liye <code>NOTIFICATIONS_SCRIPT_URL</code> set karein.
-                   </div>`
-                : '';
-
-            listEl.innerHTML = noticeHtml + items.map(n => `
+            listEl.innerHTML = items.map(n => `
                 <div class="p-4 rounded-2xl bg-white border-2 border-black shadow-[0_4px_0_#000000] transition hover:-translate-y-0.5">
                     <div class="flex items-start justify-between gap-2 mb-1">
                         <h4 class="font-display font-bold text-sm text-black leading-snug">${escapeHtml(n.title || 'Update')}</h4>
@@ -1085,7 +1101,13 @@
 
             try {
                 const payload = await fetchInitiativesData(NOTIFICATIONS_SCRIPT_URL);
-                const list = Array.isArray(payload) ? payload : (payload && Array.isArray(payload.data) ? payload.data : []);
+                if (payload && typeof payload === 'object' && payload.status === 'error') {
+                    throw new Error(payload.error || 'Apps Script error');
+                }
+                const rawList = Array.isArray(payload)
+                    ? payload
+                    : (payload && Array.isArray(payload.data) ? payload.data : []);
+                const list = rawList.map(normalizeNotificationRow).filter(Boolean);
                 if (!list.length) {
                     renderNotificationsList(fallbackNotificationsData, true);
                     return;
