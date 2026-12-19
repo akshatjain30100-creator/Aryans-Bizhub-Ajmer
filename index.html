@@ -896,7 +896,7 @@
                 aria-controls="floating-action-panel"
                 title="Quick actions"
                 class="w-14 h-14 rounded-full bg-black text-yellow-400 border-2 border-yellow-400 shadow-[0_5px_18px_rgba(0,0,0,0.25)] flex items-center justify-center hover:bg-yellow-400 hover:text-black transition-colors duration-200">
-            <i id="floating-drawer-icon" class="fa-solid fa-bars text-xl"></i>
+            <i id="floating-drawer-icon" class="fa-solid fa-star text-xl"></i>
         </button>
     </div>
 
@@ -1070,14 +1070,14 @@
     <!-- ===================================================================== -->
     <script>
         const eventPhotosData = [
-            { id: 'evt-photo-1', title: 'Startup Pitch Arena & Orientation', category: 'Competitions', tag: 'Pitch Battle', date: 'Aryan College, Ajmer', photo: 'assets/event/event1.jpg', desc: 'Student founders pitching scalable startup ideas in front of faculty mentors and the BizHub panel.' },
-            { id: 'evt-photo-2', title: 'AI & Smart Innovation Seminar', category: 'Workshops', tag: 'Tech & Startup Session', date: 'Seminar Hall, Aryan College', photo: 'assets/event/event2.jpg', desc: 'Interactive presentation exploring AI-powered business opportunities and campus product innovation.' },
-            { id: 'evt-photo-3', title: 'BizHub Pinning Ceremony & Leadership Meet', category: 'Flagship', tag: 'Core Leadership', date: 'Aryan College Campus', photo: 'assets/event/event3.jpg', desc: 'Official induction and pinning ceremony honoring the Board of Directors and department heads.' },
-            { id: 'evt-photo-4', title: 'The Great Campus Simple Debate & GD', category: 'Competitions', tag: 'Simple Debate & GD', date: 'BizHub Arena', photo: 'assets/event/event4.jpg', desc: 'High-energy simple debate and group discussion on entrepreneurship, economy, and startup ecosystems.' },
-            { id: 'evt-photo-5', title: 'E-Cell IIT Bombay NEC Campus Drive', category: 'Flagship', tag: 'National Challenge', date: 'NEC 2026 Track', photo: 'assets/event/event5.jpg', desc: 'Team Aryan’s BizHub executing tasks and campus entrepreneurship drives for IIT Bombay NEC.' },
-            { id: 'evt-photo-6', title: 'Zero-to-One MVP & Branding Workshop', category: 'Workshops', tag: 'Hands-on Workshop', date: 'Innovation Lab', photo: 'assets/event/event6.jpg', desc: 'Practical workshop covering digital branding, web presence, and validating early-stage business models.' },
-            { id: 'evt-photo-7', title: 'AIPPM & Policy Simulation Forum', category: 'Competitions', tag: 'Public Speaking', date: 'Aryan College Auditorium', photo: 'assets/event/event7.jpg', desc: 'Students debating economic policies, welfare models, and youth leadership on a parliamentary stage.' },
-            { id: 'evt-photo-8', title: 'Underrated Startup Hunt & Awards', category: 'Flagship', tag: 'Startup Showcase', date: 'Ajmer Startup Spotlight', photo: 'assets/event/event8.jpg', desc: 'Recognizing and felicitating promising student-led ventures and bootstrapped innovators.' }
+            { id: 'evt-photo-1', title: 'Startup Pitch Arena & Orientation', category: 'Competitions', tag: 'Pitch Battle', date: 'Aryan College, Ajmer', photo: 'assets/events/event1.jpg', desc: 'Student founders pitching scalable startup ideas in front of faculty mentors and the BizHub panel.' },
+            { id: 'evt-photo-2', title: 'AI & Smart Innovation Seminar', category: 'Workshops', tag: 'Tech & Startup Session', date: 'Seminar Hall, Aryan College', photo: 'assets/events/event2.jpg', desc: 'Interactive presentation exploring AI-powered business opportunities and campus product innovation.' },
+            { id: 'evt-photo-3', title: 'BizHub Pinning Ceremony & Leadership Meet', category: 'Flagship', tag: 'Core Leadership', date: 'Aryan College Campus', photo: 'assets/events/event3.jpg', desc: 'Official induction and pinning ceremony honoring the Board of Directors and department heads.' },
+            { id: 'evt-photo-4', title: 'The Great Campus Simple Debate & GD', category: 'Competitions', tag: 'Simple Debate & GD', date: 'BizHub Arena', photo: 'assets/events/event4.jpg', desc: 'High-energy simple debate and group discussion on entrepreneurship, economy, and startup ecosystems.' },
+            { id: 'evt-photo-5', title: 'E-Cell IIT Bombay NEC Campus Drive', category: 'Flagship', tag: 'National Challenge', date: 'NEC 2026 Track', photo: 'assets/events/event5.jpg', desc: 'Team Aryan’s BizHub executing tasks and campus entrepreneurship drives for IIT Bombay NEC.' },
+            { id: 'evt-photo-6', title: 'Zero-to-One MVP & Branding Workshop', category: 'Workshops', tag: 'Hands-on Workshop', date: 'Innovation Lab', photo: 'assets/events/event6.jpg', desc: 'Practical workshop covering digital branding, web presence, and validating early-stage business models.' },
+            { id: 'evt-photo-7', title: 'AIPPM & Policy Simulation Forum', category: 'Competitions', tag: 'Public Speaking', date: 'Aryan College Auditorium', photo: 'assets/events/event7.jpg', desc: 'Students debating economic policies, welfare models, and youth leadership on a parliamentary stage.' },
+            { id: 'evt-photo-8', title: 'Underrated Startup Hunt & Awards', category: 'Flagship', tag: 'Startup Showcase', date: 'Ajmer Startup Spotlight', photo: 'assets/events/event8.jpg', desc: 'Recognizing and felicitating promising student-led ventures and bootstrapped innovators.' }
         ];
 
         const coreTeamData = [
@@ -1454,7 +1454,7 @@
 
             panel.classList.toggle('hidden', !isOpening);
             panel.classList.toggle('flex', isOpening);
-            icon.classList.toggle('fa-bars', !isOpening);
+            icon.classList.toggle('fa-star', !isOpening);
             icon.classList.toggle('fa-xmark', isOpening);
             button.setAttribute('aria-expanded', String(isOpening));
             button.setAttribute('aria-label', isOpening ? 'Close quick actions' : 'Open quick actions');
@@ -1466,7 +1466,7 @@
             if (drawer && panel && !drawer.contains(event.target) && !panel.classList.contains('hidden')) {
                 panel.classList.add('hidden');
                 panel.classList.remove('flex');
-                document.getElementById('floating-drawer-icon').classList.add('fa-bars');
+                document.getElementById('floating-drawer-icon').classList.add('fa-star');
                 document.getElementById('floating-drawer-icon').classList.remove('fa-xmark');
                 const button = document.getElementById('floating-drawer-toggle');
                 button.setAttribute('aria-expanded', 'false');
