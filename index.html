@@ -552,9 +552,9 @@
 
                     <!-- Quick Action & Mobile Hamburger -->
                     <div class="flex items-center gap-2 shrink-0">
-                        <a href="https://akshatjain30100-creator.github.io/HR-Dept-Aryans-Bizhub/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold btn-yellow-solid flex items-center gap-1.5 whitespace-nowrap">
-                            <span>Connect</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                        <a href="https://akshatjain30100-creator.github.io/HR-Dept-Aryans-Bizhub/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold btn-black-solid flex items-center gap-1.5 whitespace-nowrap">
+                            <i class="fa-solid fa-right-to-bracket text-[10px]"></i>
+                            <span>Login</span>
                         </a>
 
                         <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden w-9 h-9 rounded-full bg-black text-yellow-400 flex items-center justify-center hover:bg-yellow-400 hover:text-black border border-black transition">
@@ -563,18 +563,56 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Mobile Slide-Down Drawer -->
-            <div id="mobile-menu" class="hidden lg:hidden border-t border-black px-4 pt-3 pb-4 space-y-2">
-                <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-black">
-                    <a href="#vision" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl border border-black hover:bg-yellow-400 transition">Vision &amp; Mission</a>
-                    <a href="#events" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl border border-black hover:bg-yellow-400 transition">Events Gallery</a>
-                    <a href="#team" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl border border-black hover:bg-yellow-400 transition">Core Team</a>
-                    <a href="#initiatives" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl border border-black hover:bg-yellow-400 transition">Initiatives</a>
-                </div>
-            </div>
         </header>
     </div>
+
+    <!-- Mobile Left Slide-In Drawer & Backdrop -->
+    <div id="mobile-menu-backdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 z-[65] bg-black/50 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
+    <aside id="mobile-menu" class="fixed top-0 left-0 bottom-0 z-[70] w-72 max-w-[82vw] bg-[#f5f2e9] border-r-2 border-black shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between lg:hidden">
+        <div>
+            <div class="flex items-center justify-between px-5 py-4 border-b border-[#d4cdbd]">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-black p-1 border border-black flex items-center justify-center shrink-0 overflow-hidden">
+                        <img src="216d4ad4-b409-4a6e-9fa1-a888b780223a.png" alt="Aryan's BizHub Logo" class="w-full h-full object-contain">
+                    </div>
+                    <span class="font-display font-bold text-sm text-black">
+                        Aryan's <span class="bg-yellow-400 px-1 py-0.5 rounded">BizHub</span>
+                    </span>
+                </div>
+                <button type="button" onclick="toggleMobileMenu(false)" aria-label="Close Menu" class="w-8 h-8 rounded-full bg-black text-yellow-400 flex items-center justify-center hover:bg-yellow-400 hover:text-black border border-black transition">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <nav class="p-4 flex flex-col gap-2 text-sm font-semibold text-black">
+                <a href="#vision" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-lg border border-black/20 hover:bg-yellow-400 hover:border-black transition flex items-center justify-between">
+                    <span>Vision &amp; Mission</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] opacity-60"></i>
+                </a>
+                <a href="#coordinator" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-lg border border-black/20 hover:bg-yellow-400 hover:border-black transition flex items-center justify-between">
+                    <span>Coordinator</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] opacity-60"></i>
+                </a>
+                <a href="#events" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-lg border border-black/20 hover:bg-yellow-400 hover:border-black transition flex items-center justify-between">
+                    <span>Events Gallery</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] opacity-60"></i>
+                </a>
+                <a href="#team" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-lg border border-black/20 hover:bg-yellow-400 hover:border-black transition flex items-center justify-between">
+                    <span>Core Team</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] opacity-60"></i>
+                </a>
+                <a href="#initiatives" onclick="toggleMobileMenu(false)" class="px-4 py-3 rounded-lg border border-black/20 hover:bg-yellow-400 hover:border-black transition flex items-center justify-between">
+                    <span>Initiatives</span>
+                    <i class="fa-solid fa-chevron-right text-[10px] opacity-60"></i>
+                </a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-[#d4cdbd]">
+            <a href="https://akshatjain30100-creator.github.io/HR-Dept-Aryans-Bizhub/" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu(false)" class="w-full py-2.5 rounded-lg text-xs font-bold btn-black-solid flex items-center justify-center gap-2">
+                <i class="fa-solid fa-right-to-bracket text-[11px]"></i>
+                <span>Login</span>
+            </a>
+        </div>
+    </aside>
 
     <!-- ==================== 1. HERO SECTION & CLUB VISION ==================== -->
     <section id="hero" class="relative pt-16 pb-20 md:pt-28 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
@@ -715,7 +753,7 @@
                     </p>
 
                     <div class="pt-2 flex flex-wrap items-center gap-3">
-                        <a href="https://www.linkedin.com/in/tabpar" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full text-xs font-bold btn-black-solid inline-flex items-center gap-2">
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full text-xs font-bold btn-black-solid inline-flex items-center gap-2">
                             <i class="fa-brands fa-linkedin-in text-sm"></i>
                             <span>Connect on LinkedIn</span>
                         </a>
@@ -1081,17 +1119,17 @@
         ];
 
         const coreTeamData = [
-            { name: 'Vanshika Khandelwal', role: 'Chief Executive Officer (CEO)', dept: 'Leadership', initials: 'VK', photo: 'assets/team/vanshika.jpg', linkedin: 'https://linkedin.com/in/vanshikakhandelwall' },
-            { name: 'Jitisha Golani', role: 'Vice President (VP)', dept: 'Leadership', initials: 'JG', photo: 'assets/team/jitisha.png', linkedin: 'https://linkedin.com/in/jitisha-golani-b93138363/' },
-            { name: 'Akshat Nahar Jain', role: 'HR Head & Weekly Blogs Lead', dept: 'HR', initials: 'AN', photo: 'assets/team/anj.jpg', linkedin: 'https://linkedin.com/in/akshatnahar-jain-6b2a6a31a/', externalUrl: 'https://akshatjain30100-creator.github.io/HR-Dept-Aryans-Bizhub/', externalLabel: 'HR Dept Site' },
-            { name: 'Varun Mangwani', role: 'IT & Tech Head', dept: 'IT', initials: 'VM', photo: 'assets/team/varun.jpg', linkedin: 'https://linkedin.com/in/varun-mangwani/' },
-            { name: 'Kavya Sharma', role: 'R&D & PR Head', dept: 'R&D / PR', initials: 'KS', photo: 'assets/team/kavya.jpg', linkedin: 'https://linkedin.com/in/kavya-sharma-11514a333/' },
-            { name: 'Muskan Ganwani', role: 'Operations Head', dept: 'Operations', initials: 'MG', photo: 'assets/team/muskan.jpg', linkedin: 'https://www.linkedin.com/in/muskan-gangwani-87442737a/' },
-            { name: 'Piyush Tolani', role: 'Multimedia Head', dept: 'Multimedia', initials: 'PT', photo: 'assets/team/piyush.jpg', linkedin: 'https://linkedin.comin/piyush-tolani-9bb38237a/' },
-            { name: 'Iqra Bano', role: 'Communication Head', dept: 'MUN & Communication', initials: 'IB', photo: 'assets/team/iqra.jpg', linkedin: 'https://linkedin.comin/iqra-bano-53005a333/' },
+            { name: 'Vanshika Khandelwal', role: 'Chief Executive Officer (CEO)', dept: 'Leadership', initials: 'VK', photo: 'assets/team/vanshika.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Jitisha Golani', role: 'Vice President (VP)', dept: 'Leadership', initials: 'JG', photo: 'assets/team/jitisha.png', linkedin: 'https://linkedin.com' },
+            { name: 'Akshat Nahar Jain', role: 'HR Head & Weekly Blogs Lead', dept: 'HR', initials: 'AN', photo: 'assets/team/anj.jpg', linkedin: 'https://linkedin.com', externalUrl: 'https://akshatjain30100-creator.github.io/HR-Dept-Aryans-Bizhub/', externalLabel: 'HR Dept Site' },
+            { name: 'Varun Mangwani', role: 'IT & Tech Head', dept: 'IT', initials: 'VM', photo: 'assets/team/varun.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Kavya Sharma', role: 'R&D & PR Head', dept: 'R&D / PR', initials: 'KS', photo: 'assets/team/kavya.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Muskan Ganwani', role: 'Operations Head', dept: 'Operations', initials: 'MG', photo: 'assets/team/muskan.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Piyush Tolani', role: 'Multimedia Head', dept: 'Multimedia', initials: 'PT', photo: 'assets/team/piyush.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Iqra Bano', role: 'Communication Head', dept: 'MUN & Communication', initials: 'IB', photo: 'assets/team/iqra.jpg', linkedin: 'https://linkedin.com' },
             { name: 'Anushka Singh', role: 'MUN Secretary', dept: 'MUN & Communication', initials: 'AS', photo: 'assets/team/anushka.jpg', linkedin: 'https://linkedin.com' },
-            { name: 'Krishang Dagdi', role: 'Discipline Head', dept: 'Networking & Discipline', initials: 'KD', photo: 'assets/team/krishang.jpg', linkedin: 'https://linkedin.com/in/krishang-dagdi/' },
-            { name: 'Mahendra Pratap', role: 'Networking Head', dept: 'Networking & Discipline', initials: 'MP', photo: 'assets/team/mahendra.jpg', linkedin: 'https://linkedin.com/in/mahendra-pratap-singh-86561826b/' }
+            { name: 'Krishang Dagdi', role: 'Discipline Head', dept: 'Networking & Discipline', initials: 'KD', photo: 'assets/team/krishang.jpg', linkedin: 'https://linkedin.com' },
+            { name: 'Mahendra Pratap', role: 'Networking Head', dept: 'Networking & Discipline', initials: 'MP', photo: 'assets/team/mahendra.jpg', linkedin: 'https://linkedin.com' }
         ];
 
         const INITIATIVES_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyEzQvjJnJmkAwmZ5s4hf5rDyiWyCzV2nenqKdRyxIIUWDn3g5hPD2ECt-7Z5HA0KXK/exec';
@@ -1466,18 +1504,33 @@
             if (drawer && panel && !drawer.contains(event.target) && !panel.classList.contains('hidden')) {
                 panel.classList.add('hidden');
                 panel.classList.remove('flex');
-                document.getElementById('floating-drawer-icon').classList.add('fa-star');
-                document.getElementById('floating-drawer-icon').classList.remove('fa-xmark');
+                const icon = document.getElementById('floating-drawer-icon');
+                if (icon) {
+                    icon.classList.add('fa-star');
+                    icon.classList.remove('fa-xmark');
+                }
                 const button = document.getElementById('floating-drawer-toggle');
-                button.setAttribute('aria-expanded', 'false');
-                button.setAttribute('aria-label', 'Open quick actions');
+                if (button) {
+                    button.setAttribute('aria-expanded', 'false');
+                    button.setAttribute('aria-label', 'Open quick actions');
+                }
             }
         });
 
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-            document.getElementById('mobile-menu-icon').classList.toggle('fa-bars');
-            document.getElementById('mobile-menu-icon').classList.toggle('fa-xmark');
+        function toggleMobileMenu(forceState) {
+            const menu = document.getElementById('mobile-menu');
+            const backdrop = document.getElementById('mobile-menu-backdrop');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isCurrentlyClosed = menu.classList.contains('-translate-x-full');
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : isCurrentlyClosed;
+
+            menu.classList.toggle('-translate-x-full', !shouldOpen);
+            menu.classList.toggle('translate-x-0', shouldOpen);
+            backdrop.classList.toggle('opacity-0', !shouldOpen);
+            backdrop.classList.toggle('pointer-events-none', !shouldOpen);
+            icon.classList.toggle('fa-bars', !shouldOpen);
+            icon.classList.toggle('fa-xmark', shouldOpen);
+            document.body.style.overflow = shouldOpen ? 'hidden' : '';
         }
 
         function renderEventsGallery(category = 'All') {
@@ -1560,9 +1613,8 @@
 
                     <div class="pt-4 mt-4 border-t border-black/15 flex items-center justify-center gap-2">
                         ${m.externalUrl ? `
-                            <a href="${m.externalUrl}" target="_blank" rel="noopener noreferrer" aria-label="${m.externalLabel}" class="px-3 h-8 rounded-full bg-yellow-400 text-black border border-black hover:bg-black hover:text-yellow-400 flex items-center gap-1.5 text-[11px] font-bold transition">
+                            <a href="${m.externalUrl}" target="_blank" rel="noopener noreferrer" aria-label="${m.externalLabel}" class="px-3 h-8 rounded-full bg-yellow-400 text-black border border-black hover:bg-black hover:text-yellow-400 flex items-center justify-center text-[11px] font-bold transition">
                                 <span>${m.externalLabel}</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
                             </a>
                         ` : ''}
                         <a href="${m.linkedin}" target="_blank" rel="noopener noreferrer" aria-label="${m.name} LinkedIn" class="w-8 h-8 rounded-full bg-black text-white hover:bg-yellow-400 hover:text-black border border-black flex items-center justify-center transition">
