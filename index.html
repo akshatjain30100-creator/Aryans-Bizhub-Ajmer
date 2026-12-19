@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aryan’s BizHub, the entrepreneurship cell at Aryan College, Ajmer — student ideas, events, teams and startup initiatives.">
     <title>Aryan's BizHub Ajmer | Entrepreneurship Cell</title>
     <!-- Favicon Logo -->
     <link rel="icon" type="image/png" href="216d4ad4-b409-4a6e-9fa1-a888b780223a.png">
@@ -267,6 +268,213 @@
             .member-avatar-wrap, .member-avatar-wrap::before, .member-avatar-img, .member-card::after { transition: none; }
         }
     </style>
+
+    <!-- Editorial redesign: restrained paper, ink and ochre visual system -->
+    <style id="bizhub-editorial-redesign">
+      :root {
+        --paper: #f5f2e9;
+        --paper-deep: #ebe6d9;
+        --ink: #20221f;
+        --muted: #68685f;
+        --line: #d4cdbd;
+        --yellow: #d8a928;
+        --yellow-soft: #f0dfaa;
+      }
+      html { scroll-padding-top: 6rem; }
+      body {
+        background: var(--paper) !important;
+        color: var(--ink) !important;
+        font-family: Inter, Arial, sans-serif !important;
+      }
+      body.bg-telemetry-grid { background-image: none !important; }
+      .hero-spotlight { display: none !important; }
+      .font-display, h1, h2, h3 { font-family: Georgia, "Times New Roman", serif !important; }
+      .font-mono { font-family: "Courier New", monospace !important; }
+      .glass, .glass-strong {
+        background: rgba(245,242,233,.97) !important;
+        border: 1px solid var(--line) !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .sticky.top-0 { padding-top: 0 !important; }
+      .sticky.top-0 header {
+        border-radius: 0 !important;
+        border-left: 0 !important;
+        border-right: 0 !important;
+        border-top: 0 !important;
+        max-width: 100% !important;
+        box-shadow: 0 1px 0 var(--line) !important;
+      }
+      .sticky.top-0 > header > div:first-child > div { min-height: 4.5rem; }
+      .sticky.top-0 a, nav a { text-decoration-thickness: 1px; }
+      #hero {
+        max-width: 1180px;
+        padding-top: clamp(4rem, 9vw, 8rem) !important;
+        padding-bottom: clamp(4rem, 8vw, 7rem) !important;
+      }
+      #hero > .text-center { text-align: left !important; max-width: 100% !important; }
+      #hero > .text-center > * { margin-left: 0 !important; margin-right: 0 !important; }
+      #hero .hero-badge-float {
+        animation: none !important;
+        background: transparent !important;
+        color: var(--muted) !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        letter-spacing: .14em !important;
+      }
+      #hero .hero-badge-float span:first-child { background: var(--yellow) !important; }
+      #hero h1 {
+        max-width: 900px;
+        font-size: clamp(3rem, 7.2vw, 6.8rem) !important;
+        line-height: .98 !important;
+        letter-spacing: -.055em !important;
+        font-weight: 700 !important;
+        margin-bottom: 1.7rem !important;
+      }
+      #hero h1 span {
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: inset 0 -.22em 0 var(--yellow-soft) !important;
+        padding: 0 .04em !important;
+      }
+      #hero p {
+        max-width: 650px !important;
+        color: var(--muted) !important;
+        font-size: clamp(1rem, 1.6vw, 1.2rem) !important;
+        line-height: 1.8 !important;
+      }
+      .btn-black-solid, .btn-yellow-solid, .btn-black-outline {
+        border-radius: 3px !important;
+        border-width: 1px !important;
+        box-shadow: none !important;
+        transform: none !important;
+        transition: background .2s ease, color .2s ease !important;
+      }
+      .btn-black-solid { background: var(--ink) !important; color: var(--paper) !important; border-color: var(--ink) !important; }
+      .btn-yellow-solid { background: var(--yellow) !important; color: var(--ink) !important; border-color: var(--yellow) !important; }
+      .btn-black-outline { border-color: var(--ink) !important; color: var(--ink) !important; }
+      .btn-black-solid:hover, .btn-black-outline:hover { background: var(--yellow) !important; color: var(--ink) !important; }
+      .btn-yellow-solid:hover { background: var(--ink) !important; color: var(--paper) !important; }
+      #hero .grid.grid-cols-2 > div {
+        border: 0 !important;
+        border-top: 3px solid var(--ink) !important;
+        border-radius: 0 !important;
+        padding: 1.25rem 1rem !important;
+        box-shadow: none !important;
+      }
+      #hero .grid.grid-cols-2 > div:nth-child(2),
+      #hero .grid.grid-cols-2 > div:nth-child(4) {
+        background: var(--yellow-soft) !important;
+        color: var(--ink) !important;
+        border-top-color: var(--yellow) !important;
+      }
+      #hero .grid.grid-cols-2 > div:nth-child(2) *,
+      #hero .grid.grid-cols-2 > div:nth-child(4) * { color: var(--ink) !important; }
+      #vision { margin-top: 5rem !important; gap: 0 !important; border-top: 1px solid var(--line); }
+      #vision > div {
+        border: 0 !important;
+        border-right: 1px solid var(--line) !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 2rem !important;
+        background: transparent !important;
+        color: var(--ink) !important;
+      }
+      #vision > div:last-child { border-right: 0 !important; }
+      #vision h3, #vision p, #vision i, #vision span { color: var(--ink) !important; }
+      #vision h3 { font-size: 1.8rem !important; }
+      #events, #team, #initiatives {
+        border-top: 1px solid var(--line) !important;
+        max-width: 1180px !important;
+        padding-top: clamp(4rem, 7vw, 6.5rem) !important;
+        padding-bottom: clamp(4rem, 7vw, 6.5rem) !important;
+      }
+      #events h2, #team h2, #initiatives h2 {
+        font-size: clamp(2.4rem, 5vw, 4.2rem) !important;
+        letter-spacing: -.04em !important;
+        line-height: 1.02 !important;
+      }
+      #events p, #team p, #initiatives p { color: var(--muted) !important; }
+      #events .bg-yellow-400, #team .bg-yellow-400, #initiatives .bg-yellow-400 {
+        background: var(--yellow-soft) !important;
+        color: var(--ink) !important;
+      }
+      .glass-card-hover {
+        border: 1px solid var(--line) !important;
+        border-radius: 3px !important;
+        box-shadow: none !important;
+        transform: none !important;
+        transition: border-color .2s ease, background .2s ease !important;
+      }
+      .glass-card-hover:hover {
+        border-color: var(--yellow) !important;
+        background: #faf8f1 !important;
+        box-shadow: none !important;
+        transform: translateY(-2px) !important;
+      }
+      .member-card { border-radius: 3px !important; }
+      .member-card::after, .member-avatar-wrap::before { display: none !important; }
+      .member-avatar-wrap {
+        border-radius: 3px !important;
+        background: var(--paper-deep) !important;
+        box-shadow: none !important;
+        padding: 3px !important;
+      }
+      .member-avatar-inner { border-radius: 2px !important; background: var(--paper-deep) !important; }
+      .member-avatar-img { border-radius: 2px !important; }
+      .member-card:hover .member-avatar-wrap { transform: none !important; box-shadow: none !important; }
+      .member-card:hover .member-avatar-img { transform: none !important; filter: none !important; }
+      .event-gallery-tab { border-radius: 0 !important; }
+      #events-photo-grid > *, #core-team-grid > *, #initiatives-grid > * {
+        border-radius: 3px !important;
+      }
+      footer {
+        background: var(--ink) !important;
+        border-top: 4px solid var(--yellow) !important;
+      }
+      footer a { border-radius: 3px !important; }
+      #notifications-modal > div, #event-lightbox-modal > div,
+      #recruitment-modal > div, #pitch-modal > div {
+        border-radius: 4px !important;
+        box-shadow: 0 18px 60px rgba(0,0,0,.18) !important;
+      }
+      input, select, textarea {
+        border-radius: 3px !important;
+        border-width: 1px !important;
+        border-color: var(--line) !important;
+        background: #fbfaf6 !important;
+      }
+      .reveal-item { transform: translateY(12px) !important; }
+      .reveal-item.is-visible { transform: none !important; }
+      @media (max-width: 767px) {
+        #hero > .text-center { text-align: left !important; }
+        #hero .grid.grid-cols-2 > div { padding: 1rem !important; }
+        #vision > div { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; }
+        #vision > div:last-child { border-bottom: 0 !important; }
+        #team .overflow-x-auto { justify-content: flex-start !important; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      }
+    </style>
+
+
+    <style id="floating-action-drawer-styles">
+      #floating-action-panel > a,
+      #floating-action-panel > button {
+        width: 46px !important;
+        height: 46px !important;
+        min-width: 46px !important;
+        min-height: 46px !important;
+      }
+      #floating-action-panel > a:hover,
+      #floating-action-panel > button:hover { transform: translateY(-2px); }
+      #floating-drawer-toggle { flex-shrink: 0; }
+    </style>
+
 </head>
 <body class="font-sans antialiased selection:bg-yellow-400 selection:text-black bg-telemetry-grid">
 
@@ -560,8 +768,9 @@
         </div>
     </footer>
 
-    <!-- ==================== FLOATING ACTION STACK (BOTTOM-RIGHT) ==================== -->
-    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-center gap-3">
+    <!-- ==================== FLOATING ACTION DRAWER (BOTTOM-RIGHT) ==================== -->
+    <div id="floating-action-drawer" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[60] flex flex-col items-end gap-3">
+        <div id="floating-action-panel" class="hidden flex-col items-center gap-3 p-3 mb-1 rounded-xl border border-black bg-[#f5f2e9] shadow-[0_10px_35px_rgba(0,0,0,0.22)]">
         <!-- 1. Instagram Ball (App Gradient Color) -->
         <a href="https://www.instagram.com/aryansbizhub?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw=="
            target="_blank"
@@ -593,6 +802,16 @@
            class="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-black text-white flex items-center justify-center border-[1.5px] border-black shadow-[0_5px_14px_rgba(0,0,0,0.28)] hover:scale-110 active:scale-95 transition-transform duration-200">
             <i class="fa-brands fa-whatsapp text-xl sm:text-2xl"></i>
         </a>
+        </div>
+        <button id="floating-drawer-toggle" type="button"
+                onclick="toggleFloatingDrawer()"
+                aria-label="Open quick actions"
+                aria-expanded="false"
+                aria-controls="floating-action-panel"
+                title="Quick actions"
+                class="w-14 h-14 rounded-full bg-black text-yellow-400 border-2 border-yellow-400 shadow-[0_5px_18px_rgba(0,0,0,0.25)] flex items-center justify-center hover:bg-yellow-400 hover:text-black transition-colors duration-200">
+            <i id="floating-drawer-icon" class="fa-solid fa-bars text-xl"></i>
+        </button>
     </div>
 
     <!-- ===================================================================== -->
@@ -1139,6 +1358,35 @@
             el.classList.remove('flex');
             document.body.style.overflow = '';
         }
+
+
+        function toggleFloatingDrawer() {
+            const panel = document.getElementById('floating-action-panel');
+            const icon = document.getElementById('floating-drawer-icon');
+            const button = document.getElementById('floating-drawer-toggle');
+            const isOpening = panel.classList.contains('hidden');
+
+            panel.classList.toggle('hidden', !isOpening);
+            panel.classList.toggle('flex', isOpening);
+            icon.classList.toggle('fa-bars', !isOpening);
+            icon.classList.toggle('fa-xmark', isOpening);
+            button.setAttribute('aria-expanded', String(isOpening));
+            button.setAttribute('aria-label', isOpening ? 'Close quick actions' : 'Open quick actions');
+        }
+
+        document.addEventListener('click', function(event) {
+            const drawer = document.getElementById('floating-action-drawer');
+            const panel = document.getElementById('floating-action-panel');
+            if (drawer && panel && !drawer.contains(event.target) && !panel.classList.contains('hidden')) {
+                panel.classList.add('hidden');
+                panel.classList.remove('flex');
+                document.getElementById('floating-drawer-icon').classList.add('fa-bars');
+                document.getElementById('floating-drawer-icon').classList.remove('fa-xmark');
+                const button = document.getElementById('floating-drawer-toggle');
+                button.setAttribute('aria-expanded', 'false');
+                button.setAttribute('aria-label', 'Open quick actions');
+            }
+        });
 
         function toggleMobileMenu() {
             document.getElementById('mobile-menu').classList.toggle('hidden');
