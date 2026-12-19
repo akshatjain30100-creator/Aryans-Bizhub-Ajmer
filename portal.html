@@ -492,17 +492,16 @@
     const ROLE_FOLDER_ACCESS = {
       "BOD-001": "ALL",
       "BOD-002": "ALL",
-      "BOD-011": "ALL",
+      "BOD-003": "ALL",
       "BOD-012": "ALL",
-      "BOD-003": ["The Aryan's Bizhub Logo", "News_to_Money.", "EDP 2026"],
-      "BOD-004": ["Eureka! The Pitching Competition-", "EDP 2026", "Business SRT-"],
+      "BOD-004": ["AIPPM (Mun-The Politics Of Freebies)", "Old Debates"],
       "BOD-005": ["AI.prompt.design_competition-", "The Aryan's Bizhub Logo"],
       "BOD-006": ["Business SRT-", "AI.prompt.design_competition-", "News_to_Money."],
       "BOD-007": ["News_to_Money.", "EDP 2026", "Group Discussion(Is Income Inequality a Major Threat to India's Economic Development)"],
-      "BOD-008": ["AIPPM (Mun-The Politics Of Freebies)", "Old Debates"],
-      "BOD-009": ["EDP 2026", "Grow_Green_indrustrial_visit", "BOD members (The Core Members)"],
-      "BOD-010": ["BOD members (The Core Members)", "EDP 2026"],
-      "BOD-013": ["Business SRT-", "News_to_Money.", "EDP 2026"]
+      "BOD-008": ["EDP 2026", "Grow_Green_indrustrial_visit", "BOD members (The Core Members)", "Eureka! The Pitching Competition-"],
+      "BOD-009": ["BOD members (The Core Members)", "EDP 2026"],
+      "BOD-010": ["Business SRT-", "News_to_Money.", "EDP 2026"],
+      "BOD-011": ["The Aryan's Bizhub Logo", "News_to_Money.", "EDP 2026"]
     };
 
     const foldersGrid = document.getElementById("foldersGrid");
@@ -547,13 +546,7 @@
         .join("");
     }
 
-    const origRenderDashboard = window.renderDashboard;
-    if (typeof origRenderDashboard === "function") {
-      window.renderDashboard = function (member) {
-        origRenderDashboard(member);
-        renderDriveFolders(member, folderSearch.value);
-      };
-    }
+    window.renderDriveFolders = renderDriveFolders;
 
     folderSearch.addEventListener("input", () => {
       try {
