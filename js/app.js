@@ -1,7 +1,7 @@
 const BOD_MEMBERS = [
   { id: "BOD-001", name: "Vanshika Khandelwal", role: "CEO", department: "Executive", username: "Vanshika Khandelwal CEO", password: "bizhubceo2026", status: "Active" },
   { id: "BOD-002", name: "Jitisha Golani", role: "Vice President", department: "Executive", username: "Jitisha Golani Vice President", password: "bizhubvp2026", status: "Active" },
-  { id: "BOD-003", name: "Akshat Nahar Jain", role: "HR Head & Corporate", department: "HR & Corporate", username: "Akshat Nahar Jain HR Head", password: "bizhubhr20026", status: "Active" },
+  { id: "BOD-003", name: "Akshat Nahar Jain", role: "HR Head & Corporate", department: "HR & Corporate", username: "Akshat Nahar Jain HR Head", password: "bizhubhr2026", status: "Active" },
   { id: "BOD-004", name: "Anushka Singh", role: "MUN Secretary", department: "MUN", username: "Anushka Singh MUN Secretary", password: "bizhubmun2026", status: "Active" },
   { id: "BOD-005", name: "Varun Mangwani", role: "IT Head", department: "Information Technology", username: "Varun Mangwani IT Head", password: "bizhubit2026", status: "Active" },
   { id: "BOD-006", name: "Kavya Sharma", role: "R&D & PR Head", department: "R&D & PR", username: "Kavya Sharma R&D & PR Head", password: "bizhubrp2026", status: "Active" },
@@ -21,17 +21,25 @@ const dashboardView = document.getElementById("dashboardView");
 const loginForm = document.getElementById("loginForm");
 const usernameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
+const togglePasswordBtn = document.getElementById("togglePasswordBtn");
 const rememberMeInput = document.getElementById("rememberMe");
 const forgotBtn = document.getElementById("forgotBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 const messageBox = document.getElementById("messageBox");
 
+function setTextIfExists(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
+
 function showMessage(text, type = "error") {
+  if (!messageBox) return;
   messageBox.textContent = text;
   messageBox.className = `message-box ${type}`;
 }
 
 function clearMessage() {
+  if (!messageBox) return;
   messageBox.textContent = "";
   messageBox.className = "message-box";
 }
@@ -54,14 +62,14 @@ function authenticateMember(userOrId, password) {
 }
 
 function renderDashboard(member) {
-  document.getElementById("memberName").textContent = member.name;
-  document.getElementById("memberRole").textContent = member.role;
-  document.getElementById("memberDept").textContent = member.department;
-  document.getElementById("memberId").textContent = member.id;
-  document.getElementById("memberStatus").textContent = member.status;
+  setTextIfExists("memberName", member.name);
+  setTextIfExists("memberRole", member.role);
+  setTextIfExists("memberDept", member.department);
+  setTextIfExists("memberId", member.id);
+  setTextIfExists("memberStatus", member.status);
 
-  loginView.style.display = "none";
-  dashboardView.style.display = "block";
+  if (loginView) loginView.style.display = "none";
+  if (dashboardView) dashboardView.style.display = "block";
 
   if (typeof window.renderDriveFolders === "function") {
     const searchVal = document.getElementById("folderSearch")?.value || "";
@@ -70,45 +78,61 @@ function renderDashboard(member) {
 }
 
 function renderLogin() {
-  dashboardView.style.display = "none";
-  loginView.style.display = "block";
-  passwordInput.value = "";
+  if (dashboardView) dashboardView.style.display = "none";
+  if (loginView) loginView.style.display = "block";
+  if (passwordInput) passwordInput.value = "";
   clearMessage();
 }
 
-loginForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  clearMessage();
+if (togglePasswordBtn && passwordInput) {
+  togglePasswordBtn.addEventListener("click", () => {
+    const isHidden = passwordInput.type === "password";
+    passwordInput.type = isHidden ? "text" : "password";
+    togglePasswordBtn.textContent = isHidden ? "Hide" : "Show";
+    togglePasswordBtn.setAttribute("aria-pressed", String(isHidden));
+    togglePasswordBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+  });
+}
 
-  const member = authenticateMember(usernameInput.value, passwordInput.value);
-  if (!member) {
-    showMessage("Invalid User Name / ID or Password.", "error");
-    return;
-  }
+if (loginForm) {
+  loginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    clearMessage();
 
-  if (rememberMeInput.checked) {
-    localStorage.setItem(REMEMBER_KEY, usernameInput.value.trim());
-  } else {
-    localStorage.removeItem(REMEMBER_KEY);
-  }
+    const member = authenticateMember(usernameInput?.value, passwordInput?.value);
+    if (!member) {
+      showMessage("Invalid User Name / ID or Password.", "error");
+      return;
+    }
 
-  sessionStorage.setItem(SESSION_KEY, JSON.stringify(member));
-  renderDashboard(member);
-});
+    if (rememberMeInput?.checked) {
+      localStorage.setItem(REMEMBER_KEY, usernameInput.value.trim());
+    } else {
+      localStorage.removeItem(REMEMBER_KEY);
+    }
 
-forgotBtn.addEventListener("click", () => {
-  showMessage("Contact Coordinator / HR to reset your individual access code.", "info");
-});
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(member));
+    renderDashboard(member);
+  });
+}
 
-logoutBtn.addEventListener("click", () => {
-  sessionStorage.removeItem(SESSION_KEY);
-  renderLogin();
-});
+if (forgotBtn) {
+  forgotBtn.addEventListener("click", () => {
+    showMessage("Contact Coordinator / HR to reset your individual access code.", "info");
+  });
+}
+
+if (logoutBtn) {
+  logoutBtn.addEventListener("click", () => {
+    sessionStorage.removeItem(SESSION_KEY);
+    renderLogin();
+  });
+}
 
 const savedUsername = localStorage.getItem(REMEMBER_KEY);
-if (savedUsername) {
+if (savedUsername && usernameInput) {
   usernameInput.value = savedUsername;
-  rememberMeInput.checked = true;
+  if (rememberMeInput) rememberMeInput.checked = true;
 }
 
 const activeSession = sessionStorage.getItem(SESSION_KEY);
