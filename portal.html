@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aryan's BizHub — BOD Login</title>
+  <title>Aryan's BizHub — BOD Portal</title>
   <style>
     :root {
       --bg-page: #ffffff;
@@ -12,7 +12,6 @@
       --text: #111111;
       --muted: #52525b;
       --accent: #ffd400;
-      --accent-dark: #e6be00;
       --border: #d4d4d8;
       --danger-bg: #fef2f2;
       --danger-text: #991b1b;
@@ -38,7 +37,7 @@
 
     .portal-shell {
       width: 100%;
-      max-width: 960px;
+      max-width: 1040px;
     }
 
     .login-card {
@@ -107,12 +106,6 @@
       color: var(--text);
       font-size: 0.92rem;
       font-weight: 600;
-    }
-
-    .input-group input::placeholder {
-      color: #71717a;
-      font-weight: 600;
-      letter-spacing: 0.03em;
     }
 
     .input-group input:focus {
@@ -233,14 +226,33 @@
       font-weight: 800;
     }
 
+    .dash-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .root-btn,
+    .logout-btn {
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+
+    .root-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+
     .logout-btn {
       background: var(--accent);
       color: var(--ink);
       border: none;
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-weight: 800;
-      cursor: pointer;
     }
 
     .dash-body {
@@ -250,8 +262,9 @@
 
     .dash-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
+      margin-bottom: 24px;
     }
 
     .dash-card {
@@ -264,13 +277,96 @@
 
     .dash-card h3 {
       margin: 0 0 6px;
-      font-size: 1rem;
+      font-size: 0.92rem;
     }
 
     .dash-card p {
       margin: 0;
       color: var(--muted);
       font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .section-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-bar h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .search-input {
+      height: 38px;
+      min-width: 240px;
+      padding: 0 12px;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 0.9rem;
+    }
+
+    .folders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .folder-card {
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .folder-card.locked {
+      opacity: 0.58;
+      border-style: dashed;
+      background: #f4f4f5;
+    }
+
+    .folder-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .folder-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .folder-link {
+      display: inline-block;
+      text-align: center;
+      background: var(--ink);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .folder-link:hover {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .folder-locked-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -318,7 +414,7 @@
             <input id="rememberMe" type="checkbox" />
             <span>REMEMBER ME</span>
           </label>
-          <button id="forgotBtn" type="button" class="forgot-link">FORGET THE PASSWORD ?</button>
+          <button id="forgotBtn" type="button" class="forgot-link">CONTACT COORDINATOR</button>
         </div>
 
         <button type="submit" class="login-btn">LOGIN</button>
@@ -332,8 +428,19 @@
           <h2 id="memberName" style="margin: 0;">Welcome</h2>
           <span id="memberRole" class="dash-role">Board Member</span>
         </div>
-        <button id="logoutBtn" type="button" class="logout-btn">LOGOUT</button>
+        <div class="dash-actions">
+          <a
+            class="root-btn"
+            href="https://drive.google.com/drive/folders/1z3gtJ_HcF48_Ibnf6l_XSQFyEZEu49Dc?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Main Drive
+          </a>
+          <button id="logoutBtn" type="button" class="logout-btn">LOGOUT</button>
+        </div>
       </div>
+
       <div class="dash-body">
         <div class="dash-grid">
           <div class="dash-card">
@@ -348,11 +455,119 @@
             <h3>Status</h3>
             <p id="memberStatus">Active</p>
           </div>
+          <div class="dash-card">
+            <h3>Unlocked Folders</h3>
+            <p id="folderAccessCount">0 / 14</p>
+          </div>
         </div>
+
+        <div class="section-bar">
+          <h3>BizHub Drive Folders</h3>
+          <input id="folderSearch" class="search-input" type="search" placeholder="Search folder..." />
+        </div>
+        <div id="foldersGrid" class="folders-grid"></div>
       </div>
     </section>
   </main>
 
   <script src="js/app.js"></script>
+  <script>
+    const BIZHUB_DRIVE_FOLDERS = [
+      { title: "BOD members (The Core Members)", tag: "Core & HR", url: "https://drive.google.com/drive/folders/1vFIF_VTl1o4FXKRIvpfqfLrn5RYJKq7S" },
+      { title: "The Aryan's Bizhub Logo", tag: "Brand & Media", url: "https://drive.google.com/drive/folders/1LAydW2jlzPGQ4ifgkW8x61WS3YteQkQ1" },
+      { title: "EDP 2026", tag: "Events & Ops", url: "https://drive.google.com/drive/folders/1DufGwn8KcohYrgaa621B1jFVik9B1Ham" },
+      { title: "Eureka! The Pitching Competition-", tag: "NEC & Pitching", url: "https://drive.google.com/drive/folders/1CgxAC5EQIoEAwiawmvBHKR6ADU9WmvKW" },
+      { title: "AIPPM (Mun-The Politics Of Freebies)", tag: "MUN", url: "https://drive.google.com/drive/folders/1sn6UNCJWWNKUEJFoJEfDqu-DWsSh9vPX" },
+      { title: "Group Discussion(Is Income Inequality a Major Threat to India's Economic Development)", tag: "Debates & GD", url: "https://drive.google.com/drive/folders/1X-6ST4PS2N0vntP4E5frecn5FE8E9S99" },
+      { title: "GD (Is income In.Equality a Major Threat to India's Economic Development?)", tag: "Debates & GD", url: "https://drive.google.com/drive/folders/1itQbDoBXoisZZQe0FZTRXQhMmJAiix9f" },
+      { title: "GD_on_ModernRelationships-", tag: "Debates & GD", url: "https://drive.google.com/drive/folders/1lfc2tHl10fxZnj4gxNtB4soSrFIoDx0E" },
+      { title: "GD_on_IranWar-A Group Disscussion", tag: "Debates & GD", url: "https://drive.google.com/drive/folders/1m__daAj8_YL4p4J7X9P6kQXiaHyJh80z" },
+      { title: "Old Debates", tag: "Debates & GD", url: "https://drive.google.com/drive/folders/1qoA9M6z0fNEAZ7g2A6aLbB71c78HDaja" },
+      { title: "AI.prompt.design_competition-", tag: "Tech & PR", url: "https://drive.google.com/drive/folders/1yoblW0OkU3H2On1BWjGzXZD0BkNcE0T1" },
+      { title: "Business SRT-", tag: "Research & PR", url: "https://drive.google.com/drive/folders/11AUtKRyDWJ7daHQLgfvWX-IYCKWFIplL" },
+      { title: "Grow_Green_indrustrial_visit", tag: "Events & Ops", url: "https://drive.google.com/drive/folders/1YCsz0iuYr5uCZIt0giuphTwRzpczBs12" },
+      { title: "News_to_Money.", tag: "Media & Comms", url: "https://drive.google.com/drive/folders/1VQgmlNC2bUnyCTkmafOAGoe_SP3P2PPD" }
+    ];
+
+    const ROLE_FOLDER_ACCESS = {
+      "BOD-001": "ALL",
+      "BOD-002": "ALL",
+      "BOD-011": "ALL",
+      "BOD-012": "ALL",
+      "BOD-003": ["The Aryan's Bizhub Logo", "News_to_Money.", "EDP 2026"],
+      "BOD-004": ["Eureka! The Pitching Competition-", "EDP 2026", "Business SRT-"],
+      "BOD-005": ["AI.prompt.design_competition-", "The Aryan's Bizhub Logo"],
+      "BOD-006": ["Business SRT-", "AI.prompt.design_competition-", "News_to_Money."],
+      "BOD-007": ["News_to_Money.", "EDP 2026", "Group Discussion(Is Income Inequality a Major Threat to India's Economic Development)"],
+      "BOD-008": ["AIPPM (Mun-The Politics Of Freebies)", "Old Debates"],
+      "BOD-009": ["EDP 2026", "Grow_Green_indrustrial_visit", "BOD members (The Core Members)"],
+      "BOD-010": ["BOD members (The Core Members)", "EDP 2026"],
+      "BOD-013": ["Business SRT-", "News_to_Money.", "EDP 2026"]
+    };
+
+    const foldersGrid = document.getElementById("foldersGrid");
+    const folderSearch = document.getElementById("folderSearch");
+    const folderAccessCount = document.getElementById("folderAccessCount");
+
+    function getAllowedTitles(member) {
+      const rule = ROLE_FOLDER_ACCESS[member.id];
+      if (rule === "ALL") {
+        return new Set(BIZHUB_DRIVE_FOLDERS.map((f) => f.title));
+      }
+      return new Set(rule || ["EDP 2026"]);
+    }
+
+    function renderDriveFolders(member, query = "") {
+      const allowed = getAllowedTitles(member);
+      const q = query.trim().toLowerCase();
+
+      folderAccessCount.textContent = `${allowed.size} / ${BIZHUB_DRIVE_FOLDERS.length}`;
+
+      const filtered = BIZHUB_DRIVE_FOLDERS.filter(
+        (f) => f.title.toLowerCase().includes(q) || f.tag.toLowerCase().includes(q)
+      );
+
+      foldersGrid.innerHTML = filtered
+        .map((folder) => {
+          const canOpen = allowed.has(folder.title);
+          return `
+            <article class="folder-card ${canOpen ? "" : "locked"}">
+              <div>
+                <div class="folder-title">${folder.title}</div>
+                <div class="folder-meta">${folder.tag}</div>
+              </div>
+              ${
+                canOpen
+                  ? `<a class="folder-link" href="${folder.url}" target="_blank" rel="noopener noreferrer">Open Folder</a>`
+                  : `<span class="folder-locked-pill">Restricted for ${member.role}</span>`
+              }
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    const origRenderDashboard = window.renderDashboard;
+    if (typeof origRenderDashboard === "function") {
+      window.renderDashboard = function (member) {
+        origRenderDashboard(member);
+        renderDriveFolders(member, folderSearch.value);
+      };
+    }
+
+    folderSearch.addEventListener("input", () => {
+      try {
+        const session = JSON.parse(sessionStorage.getItem("bizhub_bod_session") || "null");
+        if (session) renderDriveFolders(session, folderSearch.value);
+      } catch (_) {}
+    });
+
+    const bootSession = sessionStorage.getItem("bizhub_bod_session");
+    if (bootSession) {
+      try {
+        renderDriveFolders(JSON.parse(bootSession));
+      } catch (_) {}
+    }
+  </script>
 </body>
 </html>
