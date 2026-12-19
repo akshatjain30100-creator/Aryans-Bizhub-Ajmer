@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aryan's BizHub — BOD Login</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --surface-soft: #fffbeb;
+      --ink: #0b0b0b;
+      --text: #111111;
+      --muted: #52525b;
+      --accent: #ffd400;
+      --accent-dark: #e6be00;
+      --border: #d4d4d8;
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255, 212, 0, 0.22), transparent 48%),
+        var(--bg-page);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .portal-shell {
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #0b0b0b 0%, #171717 58%, #fffbeb 58%, #ffffff 100%);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 34px 28px 28px;
+      box-shadow: 0 20px 45px rgba(11, 11, 11, 0.14);
+    }
+
+    .avatar-wrap {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .avatar-wrap svg {
+      width: 44px;
+      height: 44px;
+      fill: var(--ink);
+    }
+
+    .portal-title {
+      text-align: center;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: -12px 0 22px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      fill: #3f3f46;
+      pointer-events: none;
+    }
+
+    .input-group input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px 0 44px;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .input-group input::placeholder {
+      color: #71717a;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .input-group input:focus {
+      outline: 3px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 0 22px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .remember-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ink);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .forgot-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .login-btn {
+      width: 100%;
+      height: 50px;
+      border: 2px solid var(--accent);
+      border-radius: 8px;
+      background: var(--ink);
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .login-btn:hover {
+      background: var(--accent);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .message-box {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .message-box.error {
+      display: block;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fecaca;
+    }
+
+    .message-box.info {
+      display: block;
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--accent);
+    }
+
+    .dashboard {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(11, 11, 11, 0.12);
+    }
+
+    .dash-top {
+      background: var(--ink);
+      color: var(--accent);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .dash-role {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .logout-btn {
+      background: var(--accent);
+      color: var(--ink);
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dash-body {
+      padding: 24px;
+      background: var(--surface-soft);
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .dash-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ink);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .dash-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+
+    .dash-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="portal-shell">
+    <section id="loginView" class="login-card" aria-label="Board Login">
+      <div class="avatar-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2.5c-3.33 0-10 1.67-10 5V22h20v-2.5c0-3.33-6.67-5-10-5z" />
+        </svg>
+      </div>
+      <div class="portal-title">Aryan's BizHub</div>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2.5c-3.33 0-10 1.67-10 5V21h20v-1.5c0-3.33-6.67-5-10-5z" />
+          </svg>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            placeholder="USER NAME / ID"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="input-group">
+          <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7z" />
+          </svg>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="PASSWORD"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <div class="options-row">
+          <label class="remember-label">
+            <input id="rememberMe" type="checkbox" />
+            <span>REMEMBER ME</span>
+          </label>
+          <button id="forgotBtn" type="button" class="forgot-link">FORGET THE PASSWORD ?</button>
+        </div>
+
+        <button type="submit" class="login-btn">LOGIN</button>
+        <div id="messageBox" class="message-box" role="alert"></div>
+      </form>
+    </section>
+
+    <section id="dashboardView" class="dashboard" aria-label="Board Dashboard">
+      <div class="dash-top">
+        <div>
+          <h2 id="memberName" style="margin: 0;">Welcome</h2>
+          <span id="memberRole" class="dash-role">Board Member</span>
+        </div>
+        <button id="logoutBtn" type="button" class="logout-btn">LOGOUT</button>
+      </div>
+      <div class="dash-body">
+        <div class="dash-grid">
+          <div class="dash-card">
+            <h3>Department</h3>
+            <p id="memberDept">-</p>
+          </div>
+          <div class="dash-card">
+            <h3>Member ID</h3>
+            <p id="memberId">-</p>
+          </div>
+          <div class="dash-card">
+            <h3>Status</h3>
+            <p id="memberStatus">Active</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
