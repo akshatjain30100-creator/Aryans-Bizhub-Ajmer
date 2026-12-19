@@ -273,8 +273,8 @@
     <!-- Top Ambient Spotlight -->
     <div class="fixed inset-0 hero-spotlight pointer-events-none -z-10"></div>
 
-    <!-- Toast Notification Banner -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+    <!-- Toast Notification Banner (Positioned to avoid overlapping floating buttons) -->
+    <div id="toast-container" class="fixed bottom-5 right-16 sm:right-20 z-[100] flex flex-col gap-2 max-w-xs sm:max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- ==================== FLOATING NAVIGATION BAR ==================== -->
     <div class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
@@ -344,9 +344,9 @@
 
             <!-- Display Headline -->
             <h1 class="font-display font-bold text-3xl sm:text-5xl md:text-6xl tracking-[-0.03em] leading-[1.15] mb-6 text-black">
-    Where Campus Ideas<br>
-    Become <span class="bg-yellow-400 px-2.5 py-0.5 rounded-xl inline-block whitespace-nowrap border-2 border-black shadow-[0_5px_0_#000000]">Scalable Ventures.</span>
-</h1>
+                Where Campus Ideas<br>
+                Become <span class="bg-yellow-400 px-2.5 py-0.5 rounded-xl inline-block whitespace-nowrap border-2 border-black shadow-[0_5px_0_#000000]">Scalable Ventures.</span>
+            </h1>
 
             <p class="text-base sm:text-lg md:text-[19px] text-black/80 max-w-2xl mx-auto leading-relaxed font-normal mb-10">
                 Igniting Entrepreneurial Spirit at Aryan College, Ajmer. We empower student founders, innovators, and leaders through startup incubation, national competitions, debates, and real-world execution.
@@ -560,9 +560,70 @@
         </div>
     </footer>
 
+    <!-- ==================== FLOATING ACTION STACK (BOTTOM-RIGHT) ==================== -->
+    <div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-center gap-2.5">
+        <!-- 1. Instagram Ball (App Gradient Color) -->
+        <a href="https://www.instagram.com/aryansbizhub?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw=="
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Instagram"
+           title="Follow on Instagram"
+           class="w-10 h-10 sm:w-11 sm:h-11 rounded-full text-white flex items-center justify-center border-[1.5px] border-black shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:scale-110 active:scale-95 transition-transform duration-200"
+           style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);">
+            <i class="fa-brands fa-instagram text-lg sm:text-xl"></i>
+        </a>
+
+        <!-- 2. Notification Bell Ball (Yellow Color) -->
+        <button type="button"
+                onclick="openNotifications()"
+                aria-label="Notifications"
+                title="Latest Updates"
+                class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-yellow-400 text-black flex items-center justify-center border-[1.5px] border-black shadow-[0_4px_12px_rgba(0,0,0,0.2)] hover:scale-110 active:scale-95 transition-transform duration-200">
+            <i class="fa-solid fa-bell text-base sm:text-lg"></i>
+            <!-- Live Notification Count Badge / Dot -->
+            <span id="notif-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-red-500 text-white text-[9px] font-bold border border-black rounded-full flex items-center justify-center animate-pulse">!</span>
+        </button>
+
+        <!-- 3. WhatsApp Message Ball (Black Color) -->
+        <a href="https://wa.me/917689009606?text=Hi%20Aryan's%20BizHub%2C%20I%20would%20like%20to%20connect!"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="WhatsApp Message"
+           title="Message on WhatsApp"
+           class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black text-white flex items-center justify-center border-[1.5px] border-black shadow-[0_4px_12px_rgba(0,0,0,0.25)] hover:scale-110 active:scale-95 transition-transform duration-200">
+            <i class="fa-brands fa-whatsapp text-lg sm:text-xl"></i>
+        </a>
+    </div>
+
     <!-- ===================================================================== -->
     <!-- ==================== INTERACTIVE MODALS & PORTALS =================== -->
     <!-- ===================================================================== -->
+
+    <!-- NOTIFICATIONS MODAL (Synced with Google Sheets) -->
+    <div id="notifications-modal" onclick="if(event.target === this) closeModal('notifications-modal')" class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="glass-strong rounded-3xl max-w-md w-full p-6 border-2 border-black relative max-h-[85vh] flex flex-col shadow-2xl text-black">
+            <button onclick="closeModal('notifications-modal')" aria-label="Close Notifications" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-black text-yellow-400 hover:bg-yellow-400 hover:text-black flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-[0.2em] bg-yellow-400 text-black px-2 py-0.5 rounded inline-block">
+                    LIVE // ANNOUNCEMENTS
+                </span>
+            </div>
+            <div class="flex items-center justify-between pr-10 mb-4">
+                <h3 class="font-display font-bold text-2xl text-black tracking-tight">Notifications</h3>
+                <button type="button" onclick="loadNotifications(true)" class="text-[11px] font-bold underline hover:text-yellow-600 flex items-center gap-1">
+                    <i class="fa-solid fa-rotate-right text-[10px]"></i> Refresh
+                </button>
+            </div>
+            <div id="notifications-list" class="space-y-3 overflow-y-auto pr-1 flex-1">
+                <div class="text-center py-8 text-black/60 text-xs">
+                    <i class="fa-solid fa-spinner fa-spin text-lg mb-2 text-black"></i>
+                    <p class="font-mono uppercase tracking-wider text-[10px]">Loading updates...</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- EVENT PHOTO LIGHTBOX MODAL -->
     <div id="event-lightbox-modal" onclick="if(event.target === this) closeModal('event-lightbox-modal')" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
@@ -786,6 +847,7 @@
             renderEventsGallery('All');
             renderCoreTeam('All');
             loadInitiatives();
+            loadNotifications(false);
             initScrollAnimations();
             animateCounters();
         };
@@ -944,6 +1006,7 @@
 
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
+            if (!container) return;
             const toast = document.createElement('div');
             const bgClass = type === 'success' ? 'bg-black text-white border-yellow-400' : 'bg-yellow-400 text-black border-black';
             const iconClass = type === 'success' ? 'fa-circle-check text-yellow-400' : 'fa-circle-info text-black';
@@ -951,6 +1014,92 @@
             toast.innerHTML = `<i class="fa-solid ${iconClass} text-sm mt-0.5"></i><div class="flex-1 leading-relaxed">${message}</div>`;
             container.appendChild(toast);
             setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(10px)'; setTimeout(() => toast.remove(), 300); }, 3800);
+        }
+
+        // ==================== NOTIFICATIONS (GOOGLE SHEETS) ====================
+        // APNA GOOGLE APPS SCRIPT WEB APP URL YAHAN PASTE KAREIN:
+        const NOTIFICATIONS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx7O-Uz5SN76Od2GDon1OQp4sZD8i5MSneJH6ugG7633L43q5VNvd3qKKWfYwghXQRWkw/exec';
+
+        const fallbackNotificationsData = [
+            {
+                title: 'NEC 2026 Cohort Open',
+                message: 'E-Cell IIT Bombay NEC registrations & campus tasks are now live! Join the team to participate.',
+                date: 'Live Update',
+                link: ''
+            },
+            {
+                title: 'Campus Startup Mentorship',
+                message: 'Have a startup idea? Click "Pitch Idea" to submit your venture for 1-on-1 BizHub mentorship.',
+                date: 'Incubation Desk',
+                link: ''
+            }
+        ];
+
+        function renderNotificationsList(items, isFallback = false) {
+            const listEl = document.getElementById('notifications-list');
+            const badgeEl = document.getElementById('notif-badge');
+            if (badgeEl) {
+                badgeEl.textContent = items.length > 0 ? items.length : '0';
+                badgeEl.classList.toggle('hidden', items.length === 0);
+            }
+            if (!listEl) return;
+
+            if (!items.length) {
+                listEl.innerHTML = `<div class="text-center py-8 text-xs text-black/60">Abhi koi naya notification nahi hai.</div>`;
+                return;
+            }
+
+            const noticeHtml = isFallback
+                ? `<div class="px-3 py-2 rounded-xl bg-yellow-400/40 border border-black text-[11px] font-medium text-black mb-2">
+                     <i class="fa-solid fa-circle-info mr-1"></i> Showing default updates. Live sync ke liye <code>NOTIFICATIONS_SCRIPT_URL</code> set karein.
+                   </div>`
+                : '';
+
+            listEl.innerHTML = noticeHtml + items.map(n => `
+                <div class="p-4 rounded-2xl bg-white border-2 border-black shadow-[0_4px_0_#000000] transition hover:-translate-y-0.5">
+                    <div class="flex items-start justify-between gap-2 mb-1">
+                        <h4 class="font-display font-bold text-sm text-black leading-snug">${escapeHtml(n.title || 'Update')}</h4>
+                        ${n.date ? `<span class="font-mono text-[9px] font-bold bg-yellow-400 text-black px-2 py-0.5 rounded-full border border-black shrink-0">${escapeHtml(n.date)}</span>` : ''}
+                    </div>
+                    <p class="text-xs text-black/80 leading-relaxed">${escapeHtml(n.message || '')}</p>
+                    ${n.link ? `
+                        <a href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-black underline decoration-2 underline-offset-2 mt-2 hover:bg-yellow-400 px-1 rounded">
+                            <span>Open Link</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                        </a>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        async function loadNotifications(showSpinner = false) {
+            const listEl = document.getElementById('notifications-list');
+            if (showSpinner && listEl) {
+                listEl.innerHTML = `<div class="text-center py-8 text-black/60 text-xs"><i class="fa-solid fa-spinner fa-spin text-lg mb-2 text-black"></i><p class="font-mono uppercase tracking-wider text-[10px]">Syncing updates...</p></div>`;
+            }
+
+            if (!NOTIFICATIONS_SCRIPT_URL || NOTIFICATIONS_SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) {
+                renderNotificationsList(fallbackNotificationsData, true);
+                return;
+            }
+
+            try {
+                const payload = await fetchInitiativesData(NOTIFICATIONS_SCRIPT_URL);
+                const list = Array.isArray(payload) ? payload : (payload && Array.isArray(payload.data) ? payload.data : []);
+                if (!list.length) {
+                    renderNotificationsList(fallbackNotificationsData, true);
+                    return;
+                }
+                renderNotificationsList(list, false);
+            } catch (err) {
+                console.error('Error loading notifications:', err);
+                renderNotificationsList(fallbackNotificationsData, true);
+            }
+        }
+
+        function openNotifications() {
+            openModal('notifications-modal');
+            loadNotifications(false);
         }
 
         function openModal(id) {
