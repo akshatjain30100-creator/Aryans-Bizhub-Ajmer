@@ -1,16 +1,16 @@
 const BOD_MEMBERS = [
-  { id: "BOD-001", name: "Vanshika Khandelwal", role: "CEO", department: "Executive", username: "Vanshika Khandelwal CEO", password: "bizhub", status: "Active" },
-  { id: "BOD-002", name: "Jitisha Golani", role: "Vice President", department: "Executive", username: "Jitisha Golani Vice President", password: "bizhub", status: "Active" },
-  { id: "BOD-003", name: "Piyush Tolani", role: "Multimedia Head", department: "Multimedia", username: "Piyush Tolani Multimedia Head", password: "bizhub", status: "Active" },
-  { id: "BOD-004", name: "Muskan Gangwani", role: "NEC Team Leader", department: "NEC", username: "Muskan Gangwani NEC Team Leader", password: "bizhub", status: "Active" },
-  { id: "BOD-005", name: "Varun Mangwani", role: "IT Head", department: "Information Technology", username: "Varun Mangwani IT Head", password: "bizhub", status: "Active" },
-  { id: "BOD-006", name: "Kavya Sharma", role: "R&D & PR Head", department: "R&D & PR", username: "Kavya Sharma R&D & PR Head", password: "bizhub", status: "Active" },
-  { id: "BOD-007", name: "Iqra Bano", role: "Communication Head", department: "Communications", username: "Iqra Bano Communication Head", password: "bizhub", status: "Active" },
-  { id: "BOD-008", name: "Anushka Singh", role: "MUN Secretary", department: "MUN", username: "Anushka Singh MUN Secretary", password: "bizhub", status: "Active" },
-  { id: "BOD-009", name: "Krishang Dagdi", role: "Discipline Head", department: "Discipline", username: "Krishang Dagdi Discipline Head", password: "bizhub", status: "Active" },
-  { id: "BOD-010", name: "Mahendra Pratap", role: "Networking Head", department: "Networking", username: "Mahendra Pratap Networking Head", password: "bizhub", status: "Active" },
-  { id: "BOD-011", name: "Akshat Nahar Jain", role: "HR Head & Corporate/Sponsorship", department: "HR & Corporate", username: "Akshat Nahar Jain HR Head & Corporate/Sponsorship", password: "bizhub", status: "Active" },
-  { id: "BOD-012", name: "Dr. Mrs. Tabassum Parveen", role: "Advisor / Coordinator", department: "Faculty Advisory", username: "Dr. Mrs. Tabassum Parveen Advisor / Coordinator", password: "bizhub", status: "Advisor" }
+  { id: "BOD-001", name: "Vanshika Khandelwal", role: "CEO", department: "Executive", username: "Vanshika Khandelwal CEO", password: "bizhubceo2026", status: "Active" },
+  { id: "BOD-002", name: "Jitisha Golani", role: "Vice President", department: "Executive", username: "Jitisha Golani Vice President", password: "bizhubvp2026", status: "Active" },
+  { id: "BOD-003", name: "Akshat Nahar Jain", role: "HR Head & Corporate", department: "HR & Corporate", username: "Akshat Nahar Jain HR Head", password: "bizhubhr20026", status: "Active" },
+  { id: "BOD-004", name: "Anushka Singh", role: "MUN Secretary", department: "MUN", username: "Anushka Singh MUN Secretary", password: "bizhubmun2026", status: "Active" },
+  { id: "BOD-005", name: "Varun Mangwani", role: "IT Head", department: "Information Technology", username: "Varun Mangwani IT Head", password: "bizhubit2026", status: "Active" },
+  { id: "BOD-006", name: "Kavya Sharma", role: "R&D & PR Head", department: "R&D & PR", username: "Kavya Sharma R&D & PR Head", password: "bizhubrp2026", status: "Active" },
+  { id: "BOD-007", name: "Iqra Bano", role: "Communication Head", department: "Communications", username: "Iqra Bano Communication Head", password: "bizhubcom2026", status: "Active" },
+  { id: "BOD-008", name: "Muskan Gangwani", role: "Operations Head", department: "NEC", username: "Muskan Gangwani Operations Head", password: "bizhubop2026", status: "Active" },
+  { id: "BOD-009", name: "Krishang Dagdi", role: "Discipline Head", department: "Discipline", username: "Krishang Dagdi Discipline Head", password: "bizhubdp2026", status: "Active" },
+  { id: "BOD-010", name: "Mahendra Pratap", role: "Networking Head", department: "Networking", username: "Mahendra Pratap Networking Head", password: "bizhubnw2026", status: "Active" },
+  {id: "BOD-011", name: "Piyush Tolani", role: "Multimedia Head", department: "Multimedia", username: "Piyush Tolani Multimedia Head", password: "bizhubmm2026", status: "Active" },
+  { id: "BOD-012", name: "Dr. Mrs. Tabassum Parveen", role: "Advisor / Coordinator", department: "Faculty Advisory", username: "Dr. Mrs. Tabassum Parveen Advisor / Coordinator", password: "bizhubcr", status: "Advisor" }
 ];
 
 const SESSION_KEY = "bizhub_bod_session";
