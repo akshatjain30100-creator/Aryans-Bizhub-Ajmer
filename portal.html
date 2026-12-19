@@ -3,114 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aryan's BizHub — BOD Portal</title>
+  <title>BizHub BOD Portal — Login</title>
   <style>
     :root {
-      --bg-page: #ffffff;
-      --surface-soft: #fffbeb;
-      --ink: #0b0b0b;
-      --text: #111111;
-      --muted: #52525b;
-      --accent: #ffd400;
-      --border: #d4d4d8;
-      --danger-bg: #fef2f2;
-      --danger-text: #991b1b;
+      --grad-start: #c36bb0;
+      --grad-mid: #7d79c8;
+      --grad-end: #4297c7;
+      --navy: #033b54;
+      --navy-hover: #055072;
+      --white: #ffffff;
+      --text-dark: #102a43;
+      --text-muted: #627d98;
+      --border: #d9e2ec;
+      --error-bg: #fde8e8;
+      --error-text: #9b1c1c;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
       min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at top, rgba(255, 212, 0, 0.22), transparent 48%),
-        var(--bg-page);
-      color: var(--text);
+        radial-gradient(circle at 15% 20%, rgba(195, 107, 176, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(66, 151, 199, 0.25), transparent 45%),
+        #eef2f7;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
-    }
-
-    .portal-shell {
-      width: 100%;
-      max-width: 1040px;
+      color: var(--text-dark);
     }
 
     .login-card {
       width: 100%;
-      max-width: 420px;
-      margin: 0 auto;
-      background: linear-gradient(180deg, #0b0b0b 0%, #171717 58%, #fffbeb 58%, #ffffff 100%);
-      border: 2px solid var(--ink);
+      max-width: 400px;
       border-radius: 18px;
-      padding: 34px 28px 28px;
-      box-shadow: 0 20px 45px rgba(11, 11, 11, 0.14);
+      padding: 36px 32px 32px;
+      background: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-mid) 52%, var(--grad-end) 100%);
+      box-shadow: 0 24px 60px rgba(3, 59, 84, 0.24);
+      position: relative;
+      overflow: hidden;
     }
 
     .avatar-wrap {
-      width: 82px;
-      height: 82px;
-      margin: 0 auto 24px;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 28px;
       border-radius: 50%;
-      background: var(--accent);
-      border: 3px solid #ffffff;
+      background: var(--navy);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 24px rgba(3, 59, 84, 0.28);
     }
 
     .avatar-wrap svg {
-      width: 44px;
-      height: 44px;
-      fill: var(--ink);
-    }
-
-    .portal-title {
-      text-align: center;
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin: -12px 0 22px;
+      width: 52px;
+      height: 52px;
+      fill: var(--white);
     }
 
     .input-group {
       position: relative;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .input-icon {
       position: absolute;
-      left: 14px;
+      left: 15px;
       top: 50%;
       transform: translateY(-50%);
-      width: 18px;
-      height: 18px;
-      fill: #3f3f46;
+      width: 20px;
+      height: 20px;
+      fill: #9fb3c8;
       pointer-events: none;
     }
 
     .input-group input {
       width: 100%;
-      height: 48px;
-      padding: 0 14px 0 44px;
-      border: 1.5px solid var(--ink);
-      border-radius: 8px;
-      background: #ffffff;
-      color: var(--text);
+      height: 50px;
+      padding: 0 16px 0 46px;
+      border: none;
+      border-radius: 10px;
+      background: var(--white);
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 500;
+      color: var(--text-dark);
+      outline: none;
+      box-shadow: 0 4px 12px rgba(3, 59, 84, 0.08);
+    }
+
+    .input-group input::placeholder {
+      color: #9aa5b1;
+      letter-spacing: 0.04em;
+      font-size: 0.78rem;
+      text-transform: uppercase;
     }
 
     .input-group input:focus {
-      outline: 3px solid var(--accent);
-      outline-offset: 1px;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
     }
 
     .options-row {
@@ -118,10 +116,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin: 12px 0 22px;
-      font-size: 0.78rem;
+      margin: 12px 2px 24px;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      color: var(--navy);
       font-weight: 700;
-      color: var(--ink);
     }
 
     .remember-label {
@@ -132,435 +131,306 @@
       user-select: none;
     }
 
-    .remember-label input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--ink);
+    .remember-label input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--navy);
       cursor: pointer;
-      margin: 0;
     }
 
-    .forgot-link {
+    .link-btn {
       background: none;
       border: none;
-      padding: 0;
-      color: var(--ink);
-      font-size: 0.76rem;
+      color: var(--navy);
+      font-size: 0.72rem;
       font-weight: 700;
-      text-decoration: underline;
+      letter-spacing: 0.03em;
       cursor: pointer;
+      text-decoration: none;
+    }
+
+    .link-btn:hover {
+      text-decoration: underline;
     }
 
     .login-btn {
       width: 100%;
-      height: 50px;
-      border: 2px solid var(--accent);
-      border-radius: 8px;
-      background: var(--ink);
-      color: var(--accent);
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      height: 52px;
+      border: none;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
     }
 
     .login-btn:hover {
-      background: var(--accent);
-      color: var(--ink);
-      border-color: var(--ink);
+      background: var(--navy-hover);
+    }
+
+    .login-btn:active {
+      transform: scale(0.99);
     }
 
     .message-box {
       margin-top: 14px;
-      padding: 10px 12px;
       border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      text-align: center;
       display: none;
     }
 
     .message-box.error {
       display: block;
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border: 1px solid #fecaca;
+      padding: 10px 12px;
+      background: var(--error-bg);
+      color: var(--error-text);
+      font-weight: 600;
     }
 
     .message-box.info {
       display: block;
-      background: var(--surface-soft);
-      color: var(--ink);
-      border: 1px solid var(--accent);
-    }
-
-    .dashboard {
-      display: none;
-      background: #ffffff;
-      border: 2px solid var(--ink);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 20px 45px rgba(11, 11, 11, 0.12);
-    }
-
-    .dash-top {
-      background: var(--ink);
-      color: var(--accent);
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      border-bottom: 3px solid var(--accent);
-    }
-
-    .dash-role {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: var(--ink);
-      font-size: 0.78rem;
-      font-weight: 800;
-    }
-
-    .dash-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .root-btn,
-    .logout-btn {
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-      font-size: 0.88rem;
-    }
-
-    .root-btn {
-      background: transparent;
-      color: var(--accent);
-      border: 1.5px solid var(--accent);
-    }
-
-    .logout-btn {
-      background: var(--accent);
-      color: var(--ink);
-      border: none;
-    }
-
-    .dash-body {
-      padding: 24px;
-      background: var(--surface-soft);
-    }
-
-    .dash-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .dash-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--ink);
-      border-radius: 10px;
-      padding: 16px;
-    }
-
-    .dash-card h3 {
-      margin: 0 0 6px;
-      font-size: 0.92rem;
-    }
-
-    .dash-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.88rem;
+      padding: 10px 12px;
+      background: var(--info-bg);
+      color: var(--info-text);
       font-weight: 600;
     }
 
-    .section-bar {
+    .dashboard-card {
+      display: none;
+      width: 100%;
+      max-width: 780px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(3, 59, 84, 0.14);
+      border: 1px solid var(--border);
+    }
+
+    .dash-header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dash-header h1 {
+      font-size: 1.45rem;
+      color: var(--navy);
+    }
+
+    .dash-header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .logout-btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--navy);
+      background: transparent;
+      color: var(--navy);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .meta-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-weight: 700;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+    }
+
+    .drive-panel {
+      background: linear-gradient(135deg, rgba(195, 107, 176, 0.1), rgba(66, 151, 199, 0.14));
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .drive-toolbar {
+      display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
       margin-bottom: 14px;
     }
 
-    .section-bar h3 {
-      margin: 0;
-      font-size: 1.05rem;
-    }
-
-    .search-input {
-      height: 38px;
-      min-width: 240px;
+    .drive-toolbar input {
+      flex: 1 1 220px;
+      height: 40px;
       padding: 0 12px;
-      border: 1.5px solid var(--ink);
       border-radius: 8px;
-      background: #ffffff;
+      border: 1px solid var(--border);
+      background: var(--white);
       font-size: 0.9rem;
     }
 
-    .folders-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 12px;
-    }
-
-    .folder-card {
-      background: #ffffff;
-      border: 1.5px solid var(--ink);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .folder-card.locked {
-      opacity: 0.58;
-      border-style: dashed;
-      background: #f4f4f5;
-    }
-
-    .folder-title {
-      font-weight: 800;
-      font-size: 0.94rem;
-      color: var(--ink);
-    }
-
-    .folder-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .folder-link {
-      display: inline-block;
-      text-align: center;
-      background: var(--ink);
-      color: var(--accent);
+    .drive-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: var(--white);
       text-decoration: none;
-      font-weight: 800;
-      font-size: 0.84rem;
-      padding: 8px 12px;
-      border-radius: 8px;
-    }
-
-    .folder-link:hover {
-      background: var(--accent);
-      color: var(--ink);
-    }
-
-    .folder-locked-pill {
-      display: inline-block;
-      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .drive-link-btn:hover {
+      background: var(--navy-hover);
+    }
+
+    .folder-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .folder-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
     }
   </style>
 </head>
 <body>
-  <main class="portal-shell">
-    <section id="loginView" class="login-card" aria-label="Board Login">
-      <div class="avatar-wrap" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2.5c-3.33 0-10 1.67-10 5V22h20v-2.5c0-3.33-6.67-5-10-5z" />
+  <!-- Login View -->
+  <section class="login-card" id="loginView" aria-label="Member Login">
+    <div class="avatar-wrap" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
+      </svg>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="input-group">
+        <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
         </svg>
-      </div>
-      <div class="portal-title">Aryan's BizHub</div>
-
-      <form id="loginForm">
-        <div class="input-group">
-          <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2.5c-3.33 0-10 1.67-10 5V21h20v-1.5c0-3.33-6.67-5-10-5z" />
-          </svg>
-          <input
-            id="username"
-            name="username"
-            type="text"
-            placeholder="USER NAME / ID"
-            autocomplete="username"
-            required
-          />
-        </div>
-
-        <div class="input-group">
-          <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7z" />
-          </svg>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            placeholder="PASSWORD"
-            autocomplete="current-password"
-            required
-          />
-        </div>
-
-        <div class="options-row">
-          <label class="remember-label">
-            <input id="rememberMe" type="checkbox" />
-            <span>REMEMBER ME</span>
-          </label>
-          <button id="forgotBtn" type="button" class="forgot-link">CONTACT COORDINATOR</button>
-        </div>
-
-        <button type="submit" class="login-btn">LOGIN</button>
-        <div id="messageBox" class="message-box" role="alert"></div>
-      </form>
-    </section>
-
-    <section id="dashboardView" class="dashboard" aria-label="Board Dashboard">
-      <div class="dash-top">
-        <div>
-          <h2 id="memberName" style="margin: 0;">Welcome</h2>
-          <span id="memberRole" class="dash-role">Board Member</span>
-        </div>
-        <div class="dash-actions">
-          <a
-            class="root-btn"
-            href="https://drive.google.com/drive/folders/1z3gtJ_HcF48_Ibnf6l_XSQFyEZEu49Dc?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Open Main Drive
-          </a>
-          <button id="logoutBtn" type="button" class="logout-btn">LOGOUT</button>
-        </div>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="USER NAME / ID"
+          autocomplete="username"
+          required
+        />
       </div>
 
-      <div class="dash-body">
-        <div class="dash-grid">
-          <div class="dash-card">
-            <h3>Department</h3>
-            <p id="memberDept">-</p>
-          </div>
-          <div class="dash-card">
-            <h3>Member ID</h3>
-            <p id="memberId">-</p>
-          </div>
-          <div class="dash-card">
-            <h3>Status</h3>
-            <p id="memberStatus">Active</p>
-          </div>
-          <div class="dash-card">
-            <h3>Unlocked Folders</h3>
-            <p id="folderAccessCount">0 / 14</p>
-          </div>
-        </div>
-
-        <div class="section-bar">
-          <h3>BizHub Drive Folders</h3>
-          <input id="folderSearch" class="search-input" type="search" placeholder="Search folder..." />
-        </div>
-        <div id="foldersGrid" class="folders-grid"></div>
+      <div class="input-group">
+        <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+        </svg>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="PASSWORD"
+          autocomplete="current-password"
+          required
+        />
       </div>
+
+      <div class="options-row">
+        <label class="remember-label" for="rememberMe">
+          <input type="checkbox" id="rememberMe" />
+          <span>REMEMBER ME</span>
+        </label>
+        <button type="button" class="link-btn" id="forgotBtn">FORGET THE PASSWORD ?</button>
+      </div>
+
+      <button type="submit" class="login-btn">LOGIN</button>
+      <div class="message-box" id="messageBox" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <!-- Dashboard View -->
+  <main class="dashboard-card" id="dashboardView" aria-label="BOD Drive Dashboard">
+    <div class="dash-header">
+      <div>
+        <h1>Welcome, <span id="memberName">Member</span></h1>
+        <p><span id="memberRole">Role</span> · <span id="memberDept">Department</span></p>
+      </div>
+      <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <div class="meta-label">Member ID</div>
+        <div class="meta-value" id="memberId">-</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-label">Status</div>
+        <div class="meta-value" id="memberStatus">-</div>
+      </div>
+    </div>
+
+    <section class="drive-panel">
+      <div class="drive-toolbar">
+        <input
+          type="search"
+          id="folderSearch"
+          placeholder="Filter department views..."
+          aria-label="Filter department views"
+        />
+        <a
+          class="drive-link-btn"
+          id="driveFolderLink"
+          href="https://drive.google.com/drive/folders/1z3gtJ_HcF48_Ibnf6l_XSQFyEZEu49Dc?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open BizHub Google Drive Folder
+        </a>
+      </div>
+      <div class="folder-list" id="folderList"></div>
     </section>
   </main>
 
   <script src="js/app.js"></script>
-  <script>
-    const BIZHUB_DRIVE_FOLDERS = [
-      { title: "BOD members (The Core Members)", tag: "Core & HR", url: "https://drive.google.com/drive/folders/1vFIF_VTl1o4FXKRIvpfqfLrn5RYJKq7S" },
-      { title: "The Aryan's Bizhub Logo", tag: "Brand & Media", url: "https://drive.google.com/drive/folders/1LAydW2jlzPGQ4ifgkW8x61WS3YteQkQ1" },
-      { title: "EDP 2026", tag: "Events & Ops", url: "https://drive.google.com/drive/folders/1DufGwn8KcohYrgaa621B1jFVik9B1Ham" },
-      { title: "Eureka! The Pitching Competition-", tag: "NEC & Pitching", url: "https://drive.google.com/drive/folders/1CgxAC5EQIoEAwiawmvBHKR6ADU9WmvKW" },
-      { title: "AIPPM (Mun-The Politics Of Freebies)", tag: "MUN", url: "https://drive.google.com/drive/folders/1sn6UNCJWWNKUEJFoJEfDqu-DWsSh9vPX" },
-      { title: "Group Discussion(Is Income Inequality a Major Threat to India's Economic Development)", tag: "Debates & GD", url: "https://drive.google.com/drive/folders/1X-6ST4PS2N0vntP4E5frecn5FE8E9S99" },
-      { title: "GD (Is income In.Equality a Major Threat to India's Economic Development?)", tag: "Debates & GD", url: "https://drive.google.com/drive/folders/1itQbDoBXoisZZQe0FZTRXQhMmJAiix9f" },
-      { title: "GD_on_ModernRelationships-", tag: "Debates & GD", url: "https://drive.google.com/drive/folders/1lfc2tHl10fxZnj4gxNtB4soSrFIoDx0E" },
-      { title: "GD_on_IranWar-A Group Disscussion", tag: "Debates & GD", url: "https://drive.google.com/drive/folders/1m__daAj8_YL4p4J7X9P6kQXiaHyJh80z" },
-      { title: "Old Debates", tag: "Debates & GD", url: "https://drive.google.com/drive/folders/1qoA9M6z0fNEAZ7g2A6aLbB71c78HDaja" },
-      { title: "AI.prompt.design_competition-", tag: "Tech & PR", url: "https://drive.google.com/drive/folders/1yoblW0OkU3H2On1BWjGzXZD0BkNcE0T1" },
-      { title: "Business SRT-", tag: "Research & PR", url: "https://drive.google.com/drive/folders/11AUtKRyDWJ7daHQLgfvWX-IYCKWFIplL" },
-      { title: "Grow_Green_indrustrial_visit", tag: "Events & Ops", url: "https://drive.google.com/drive/folders/1YCsz0iuYr5uCZIt0giuphTwRzpczBs12" },
-      { title: "News_to_Money.", tag: "Media & Comms", url: "https://drive.google.com/drive/folders/1VQgmlNC2bUnyCTkmafOAGoe_SP3P2PPD" }
-    ];
-
-    const ROLE_FOLDER_ACCESS = {
-      "BOD-001": "ALL",
-      "BOD-002": "ALL",
-      "BOD-003": "ALL",
-      "BOD-012": "ALL",
-      "BOD-004": ["AIPPM (Mun-The Politics Of Freebies)", "Old Debates"],
-      "BOD-005": ["AI.prompt.design_competition-", "The Aryan's Bizhub Logo"],
-      "BOD-006": ["Business SRT-", "AI.prompt.design_competition-", "News_to_Money."],
-      "BOD-007": ["News_to_Money.", "EDP 2026", "Group Discussion(Is Income Inequality a Major Threat to India's Economic Development)"],
-      "BOD-008": ["EDP 2026", "Grow_Green_indrustrial_visit", "BOD members (The Core Members)", "Eureka! The Pitching Competition-"],
-      "BOD-009": ["BOD members (The Core Members)", "EDP 2026"],
-      "BOD-010": ["Business SRT-", "News_to_Money.", "EDP 2026"],
-      "BOD-011": ["The Aryan's Bizhub Logo", "News_to_Money.", "EDP 2026"]
-    };
-
-    const foldersGrid = document.getElementById("foldersGrid");
-    const folderSearch = document.getElementById("folderSearch");
-    const folderAccessCount = document.getElementById("folderAccessCount");
-
-    function getAllowedTitles(member) {
-      const rule = ROLE_FOLDER_ACCESS[member.id];
-      if (rule === "ALL") {
-        return new Set(BIZHUB_DRIVE_FOLDERS.map((f) => f.title));
-      }
-      return new Set(rule || ["EDP 2026"]);
-    }
-
-    function renderDriveFolders(member, query = "") {
-      const allowed = getAllowedTitles(member);
-      const q = query.trim().toLowerCase();
-
-      folderAccessCount.textContent = `${allowed.size} / ${BIZHUB_DRIVE_FOLDERS.length}`;
-
-      const filtered = BIZHUB_DRIVE_FOLDERS.filter(
-        (f) => f.title.toLowerCase().includes(q) || f.tag.toLowerCase().includes(q)
-      );
-
-      foldersGrid.innerHTML = filtered
-        .map((folder) => {
-          const canOpen = allowed.has(folder.title);
-          return `
-            <article class="folder-card ${canOpen ? "" : "locked"}">
-              <div>
-                <div class="folder-title">${folder.title}</div>
-                <div class="folder-meta">${folder.tag}</div>
-              </div>
-              ${
-                canOpen
-                  ? `<a class="folder-link" href="${folder.url}" target="_blank" rel="noopener noreferrer">Open Folder</a>`
-                  : `<span class="folder-locked-pill">Restricted for ${member.role}</span>`
-              }
-            </article>
-          `;
-        })
-        .join("");
-    }
-
-    window.renderDriveFolders = renderDriveFolders;
-
-    folderSearch.addEventListener("input", () => {
-      try {
-        const session = JSON.parse(sessionStorage.getItem("bizhub_bod_session") || "null");
-        if (session) renderDriveFolders(session, folderSearch.value);
-      } catch (_) {}
-    });
-
-    const bootSession = sessionStorage.getItem("bizhub_bod_session");
-    if (bootSession) {
-      try {
-        renderDriveFolders(JSON.parse(bootSession));
-      } catch (_) {}
-    }
-  </script>
 </body>
 </html>
