@@ -9,7 +9,7 @@ const BOD_MEMBERS = [
   { id: "BOD-008", name: "Muskan Gangwani", role: "Operations Head", department: "NEC", username: "Muskan Gangwani Operations Head", password: "bizhubop2026", status: "Active" },
   { id: "BOD-009", name: "Krishang Dagdi", role: "Discipline Head", department: "Discipline", username: "Krishang Dagdi Discipline Head", password: "bizhubdp2026", status: "Active" },
   { id: "BOD-010", name: "Mahendra Pratap", role: "Networking Head", department: "Networking", username: "Mahendra Pratap Networking Head", password: "bizhubnw2026", status: "Active" },
-  {id: "BOD-011", name: "Piyush Tolani", role: "Multimedia Head", department: "Multimedia", username: "Piyush Tolani Multimedia Head", password: "bizhubmm2026", status: "Active" },
+  { id: "BOD-011", name: "Piyush Tolani", role: "Multimedia Head", department: "Multimedia", username: "Piyush Tolani Multimedia Head", password: "bizhubmm2026", status: "Active" },
   { id: "BOD-012", name: "Dr. Mrs. Tabassum Parveen", role: "Advisor / Coordinator", department: "Faculty Advisory", username: "Dr. Mrs. Tabassum Parveen Advisor / Coordinator", password: "bizhubcr", status: "Advisor" }
 ];
 
@@ -62,6 +62,11 @@ function renderDashboard(member) {
 
   loginView.style.display = "none";
   dashboardView.style.display = "block";
+
+  if (typeof window.renderDriveFolders === "function") {
+    const searchVal = document.getElementById("folderSearch")?.value || "";
+    window.renderDriveFolders(member, searchVal);
+  }
 }
 
 function renderLogin() {
@@ -92,7 +97,7 @@ loginForm.addEventListener("submit", (event) => {
 });
 
 forgotBtn.addEventListener("click", () => {
-  showMessage("Contact HR / Admin to reset your individual access code.", "info");
+  showMessage("Contact Coordinator / HR to reset your individual access code.", "info");
 });
 
 logoutBtn.addEventListener("click", () => {
