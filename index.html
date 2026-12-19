@@ -327,8 +327,8 @@
       #hero .hero-badge-float span:first-child { background: var(--yellow) !important; }
       #hero h1 {
         max-width: 900px;
-        font-size: clamp(3rem, 7.2vw, 6.8rem) !important;
-        line-height: .98 !important;
+        font-size: clamp(2.2rem, 6.5vw, 5.5rem) !important;
+        line-height: 1.05 !important;
         letter-spacing: -.055em !important;
         font-weight: 700 !important;
         margin-bottom: 1.7rem !important;
@@ -450,11 +450,45 @@
       .reveal-item { transform: translateY(12px) !important; }
       .reveal-item.is-visible { transform: none !important; }
       @media (max-width: 767px) {
+        #hero {
+          padding-top: 2.5rem !important;
+          padding-bottom: 3rem !important;
+        }
         #hero > .text-center { text-align: left !important; }
-        #hero .grid.grid-cols-2 > div { padding: 1rem !important; }
-        #vision > div { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; }
+        #hero h1 {
+          font-size: clamp(2.15rem, 9.5vw, 3rem) !important;
+          line-height: 1.08 !important;
+          letter-spacing: -0.03em !important;
+          margin-bottom: 1.1rem !important;
+        }
+        #hero h1 span {
+          white-space: normal !important;
+          display: inline !important;
+        }
+        #hero p {
+          font-size: 0.95rem !important;
+          line-height: 1.65 !important;
+          margin-bottom: 1.75rem !important;
+        }
+        #hero .grid.grid-cols-2 { gap: 0.65rem !important; }
+        #hero .grid.grid-cols-2 > div { padding: 0.9rem !important; }
+        #hero .grid.grid-cols-2 .text-3xl { font-size: 1.65rem !important; }
+        #vision { margin-top: 2.75rem !important; }
+        #vision > div { border-right: 0 !important; border-bottom: 1px solid var(--line) !important; padding: 1.4rem 1rem !important; }
         #vision > div:last-child { border-bottom: 0 !important; }
+        #coordinator, #events, #team, #initiatives {
+          padding-top: 2.75rem !important;
+          padding-bottom: 2.75rem !important;
+        }
+        #coordinator h2, #events h2, #team h2, #initiatives h2 {
+          font-size: clamp(1.85rem, 7.5vw, 2.4rem) !important;
+          line-height: 1.1 !important;
+        }
         #team .overflow-x-auto { justify-content: flex-start !important; }
+        .member-avatar-wrap {
+          width: 6.75rem !important;
+          height: 6.75rem !important;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -761,7 +795,7 @@
         </div>
 
         <!-- Core Leadership Grid -->
-        <div id="core-team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div id="core-team-grid" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
             <!-- Populated via JS -->
         </div>
     </section>
@@ -1451,12 +1485,12 @@
             const items = category === 'All' ? eventPhotosData : eventPhotosData.filter(item => item.category === category);
 
             grid.innerHTML = items.map((ev, idx) => `
-                <div onclick="openEventLightbox('${ev.id}')" class="group relative aspect-[3/4] sm:h-64 sm:aspect-auto rounded-2xl overflow-hidden border-2 border-black hover:shadow-[0_12px_0_#facc15] bg-black cursor-pointer transition-all duration-300 hover:-translate-y-1.5 reveal-item" style="--reveal-delay: ${idx * 65}ms;">
+                <div onclick="openEventLightbox('${ev.id}')" class="group relative aspect-[4/3] sm:aspect-[4/3] lg:h-64 lg:aspect-auto rounded-2xl overflow-hidden border-2 border-black hover:shadow-[0_12px_0_#facc15] bg-black cursor-pointer transition-all duration-300 hover:-translate-y-1.5 reveal-item" style="--reveal-delay: ${idx * 65}ms;">
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-white/50 p-4 text-center">
                         <i class="fa-regular fa-image text-2xl mb-2 text-yellow-400"></i>
                         <span class="font-mono text-[10px]">${ev.photo}</span>
                     </div>
-                    <img src="${ev.photo}" alt="${ev.title}" loading="lazy" onerror="this.classList.add('hidden')" class="absolute inset-0 w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500">
+                    <img src="${ev.photo}" alt="${ev.title}" loading="lazy" onerror="this.classList.add('hidden')" class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
                     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black via-black/85 to-transparent"></div>
                     <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-yellow-400 text-black border border-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                         <i class="fa-solid fa-expand text-[10px]"></i>
@@ -1501,7 +1535,7 @@
             const list = dept === 'All' ? coreTeamData : coreTeamData.filter(m => m.dept === dept);
 
             grid.innerHTML = list.map((m, idx) => `
-                <div class="member-card relative overflow-hidden glass rounded-3xl p-5 glass-card-hover flex flex-col justify-between text-center reveal-item" style="--reveal-delay: ${idx * 65}ms;">
+                <div class="member-card relative overflow-hidden glass rounded-3xl p-4 sm:p-5 glass-card-hover flex flex-col justify-between text-center reveal-item" style="--reveal-delay: ${idx * 65}ms;">
                     <div>
                         <div class="member-avatar-wrap">
                             <div class="member-avatar-inner">
