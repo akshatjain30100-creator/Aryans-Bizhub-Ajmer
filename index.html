@@ -523,13 +523,18 @@
         <header class="max-w-6xl mx-auto glass-strong rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.1)]">
             <div class="px-3 sm:px-6">
                 <div class="flex items-center justify-between gap-2 h-14 md:h-16">
+                    <!-- Mobile Hamburger (Left on mobile/tablet only) -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="order-first lg:hidden w-9 h-9 rounded-full bg-black text-yellow-400 flex items-center justify-center hover:bg-yellow-400 hover:text-black border border-black transition shrink-0">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
+                    </button>
+
                     <!-- Brand & College Logos -->
-                    <a href="#hero" class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 group order-last lg:order-none justify-end lg:justify-start">
+                    <a href="#hero" class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 group">
                         <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-black p-1 border border-black flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-300 group-hover:rotate-6">
                             <img src="216d4ad4-b409-4a6e-9fa1-a888b780223a.png" alt="Aryan's BizHub Logo" class="w-full h-full object-contain">
                         </div>
-                        <div class="min-w-0 text-right lg:text-left">
-                            <span class="font-display font-bold text-xs sm:text-base tracking-tight text-black flex items-center justify-end lg:justify-start gap-1 leading-none whitespace-nowrap">
+                        <div class="min-w-0">
+                            <span class="font-display font-bold text-xs sm:text-base tracking-tight text-black flex items-center gap-1 leading-none whitespace-nowrap">
                                 <span>Aryan's</span>
                                 <span class="bg-yellow-400 px-1.5 py-0.5 rounded shrink-0">BizHub</span>
                             </span>
@@ -550,16 +555,12 @@
                         <a href="#initiatives" class="hover:underline decoration-2 underline-offset-4">Initiatives</a>
                     </nav>
 
-                    <!-- Quick Action & Mobile Hamburger -->
-                    <div class="flex items-center gap-2 shrink-0 order-first lg:order-none">
+                    <!-- Login (Stays on Right) -->
+                    <div class="flex items-center gap-2 shrink-0">
                         <a href="portal.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold btn-black-solid flex items-center gap-1.5 whitespace-nowrap">
                             <i class="fa-solid fa-right-to-bracket text-[10px]"></i>
                             <span>Login</span>
                         </a>
-
-                        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden w-9 h-9 rounded-full bg-black text-yellow-400 flex items-center justify-center hover:bg-yellow-400 hover:text-black border border-black transition">
-                            <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
-                        </button>
                     </div>
                 </div>
             </div>
