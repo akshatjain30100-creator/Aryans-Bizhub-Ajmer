@@ -21,9 +21,9 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'sans-serif'],
-                        display: ['Space Grotesk', '-apple-system', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
+                        sans: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+                        display: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
+                        mono: ['Cambria', 'Georgia', 'Times New Roman', 'serif'],
                     },
                     colors: {
                         brand: {
@@ -45,6 +45,7 @@
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            font-family: 'Cambria', Georgia, 'Times New Roman', serif;
         }
 
         /* Crisp NASA Blueprint Grid on White Background */
@@ -284,12 +285,15 @@
       body {
         background: var(--paper) !important;
         color: var(--ink) !important;
-        font-family: Inter, Arial, sans-serif !important;
+        font-family: Cambria, Georgia, "Times New Roman", serif !important;
+      }
+      button, input, select, textarea {
+        font-family: Cambria, Georgia, "Times New Roman", serif !important;
       }
       body.bg-telemetry-grid { background-image: none !important; }
       .hero-spotlight { display: none !important; }
-      .font-display, h1, h2, h3 { font-family: Georgia, "Times New Roman", serif !important; }
-      .font-mono { font-family: "Courier New", monospace !important; }
+      .font-display, h1, h2, h3 { font-family: Cambria, Georgia, "Times New Roman", serif !important; }
+      .font-mono { font-family: Cambria, Georgia, "Times New Roman", serif !important; }
       .glass, .glass-strong {
         background: rgba(245,242,233,.97) !important;
         border: 1px solid var(--line) !important;
@@ -534,7 +538,7 @@
                             </span>
                             <span class="font-mono text-[11px] sm:text-[14px] text-black/75 tracking-wider uppercase block truncate mt-1">
                                 <span class="sm:hidden">Aryan College</span>
-                                <span class="hidden sm:inline">E-CELL // AJMER, Rajasthan</span>
+                                <span class="hidden sm:inline">AJMER, Rajasthan</span>
                             </span>
                         </div>
                         <img src="Aryannewlogo1-1.png" alt="Aryan College Logo" class="hidden sm:block w-8 h-8 rounded-full border border-black p-0.5 object-contain shrink-0 transition-transform duration-300 group-hover:-rotate-6">
