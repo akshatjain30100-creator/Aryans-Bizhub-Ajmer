@@ -523,11 +523,6 @@
         <header class="max-w-6xl mx-auto glass-strong rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.1)]">
             <div class="px-3 sm:px-6">
                 <div class="flex items-center justify-between gap-2 h-14 md:h-16">
-                    <!-- Mobile Hamburger (Left on mobile/tablet only) -->
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="order-first lg:hidden w-9 h-9 rounded-full bg-black text-yellow-400 flex items-center justify-center hover:bg-yellow-400 hover:text-black border border-black transition shrink-0">
-                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
-                    </button>
-
                     <!-- Brand & College Logos -->
                     <a href="#hero" class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 group">
                         <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-black p-1 border border-black flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-300 group-hover:rotate-6">
@@ -555,21 +550,25 @@
                         <a href="#initiatives" class="hover:underline decoration-2 underline-offset-4">Initiatives</a>
                     </nav>
 
-                    <!-- Login (Stays on Right) -->
+                    <!-- Quick Action & Mobile Hamburger -->
                     <div class="flex items-center gap-2 shrink-0">
                         <a href="portal.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-[11px] sm:text-xs font-bold btn-black-solid flex items-center gap-1.5 whitespace-nowrap">
                             <i class="fa-solid fa-right-to-bracket text-[10px]"></i>
                             <span>Login</span>
                         </a>
+
+                        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden w-9 h-9 rounded-full bg-black text-yellow-400 flex items-center justify-center hover:bg-yellow-400 hover:text-black border border-black transition">
+                            <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
+                        </button>
                     </div>
                 </div>
             </div>
         </header>
     </div>
 
-    <!-- Mobile Left Slide-In Drawer & Backdrop -->
+    <!-- Mobile Top Slide-Down Drawer & Backdrop -->
     <div id="mobile-menu-backdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 z-[65] bg-black/50 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
-    <aside id="mobile-menu" class="fixed top-0 left-0 bottom-0 z-[70] w-72 max-w-[82vw] bg-[#f5f2e9] border-r-2 border-black shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between lg:hidden">
+    <aside id="mobile-menu" class="fixed top-0 left-0 right-0 z-[70] max-h-[85vh] overflow-y-auto bg-[#f5f2e9] border-b-2 border-black shadow-2xl transform -translate-y-full transition-transform duration-300 ease-out flex flex-col justify-between lg:hidden">
         <div>
             <div class="flex items-center justify-between px-5 py-4 border-b border-[#d4cdbd]">
                 <div class="flex items-center gap-2.5">
@@ -1522,11 +1521,11 @@
             const menu = document.getElementById('mobile-menu');
             const backdrop = document.getElementById('mobile-menu-backdrop');
             const icon = document.getElementById('mobile-menu-icon');
-            const isCurrentlyClosed = menu.classList.contains('-translate-x-full');
+            const isCurrentlyClosed = menu.classList.contains('-translate-y-full');
             const shouldOpen = typeof forceState === 'boolean' ? forceState : isCurrentlyClosed;
 
-            menu.classList.toggle('-translate-x-full', !shouldOpen);
-            menu.classList.toggle('translate-x-0', shouldOpen);
+            menu.classList.toggle('-translate-y-full', !shouldOpen);
+            menu.classList.toggle('translate-y-0', shouldOpen);
             backdrop.classList.toggle('opacity-0', !shouldOpen);
             backdrop.classList.toggle('pointer-events-none', !shouldOpen);
             icon.classList.toggle('fa-bars', !shouldOpen);
